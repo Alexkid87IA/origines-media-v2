@@ -1,0 +1,205 @@
+/* ====== UNIVERSE SUB-NAV ====== */
+
+.universes {
+  border-top: 1px solid rgba(10, 10, 10, 0.08);
+  border-bottom: 1px solid rgba(10, 10, 10, 0.08);
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 24px,
+    black calc(100% - 24px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 24px,
+    black calc(100% - 24px),
+    transparent 100%
+  );
+}
+
+.universesInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0 var(--side);
+  scroll-padding-left: var(--side);
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  max-width: var(--max);
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.universesInner::-webkit-scrollbar {
+  display: none;
+}
+
+.universesLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--stone500);
+  padding: 12px 16px 12px 0;
+  flex-shrink: 0;
+  white-space: nowrap;
+  border-right: 1px solid rgba(10, 10, 10, 0.1);
+  margin-right: 8px;
+}
+
+.universesLabel::before {
+  content: "\2192"; /* → */
+  display: inline-block;
+  margin-right: 8px;
+  opacity: 0.5;
+  transform: translateY(-1px);
+}
+
+/* ----- Universe link ----- */
+
+.universeLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 14px;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--stone700);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.3s ease;
+}
+
+/* Dot separator between universe links */
+.universeLink + .universeLink::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  transform: translateY(-50%);
+}
+
+/* Underline reveal on hover (thin, category-colored) */
+.universeLink::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 7px;
+  height: 2px;
+  background: var(--univ-color, var(--ink));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.universeLink:hover,
+.universeLink:focus-visible {
+  color: var(--univ-color, var(--ink));
+  outline: none;
+}
+
+.universeLink:hover::after,
+.universeLink:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Active / current state */
+.isCurrent {
+  color: var(--univ-color, var(--ink));
+}
+
+.isCurrent::after {
+  transform: scaleX(1);
+}
+
+/* ----- Edge fades (toggled by scroll state) ----- */
+
+.universes::before,
+.universes::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.universes::before {
+  left: 0;
+  background: linear-gradient(to right, var(--paper) 0%, transparent 100%);
+}
+
+.universes::after {
+  right: 0;
+  background: linear-gradient(to left, var(--paper) 0%, transparent 100%);
+}
+
+.overflowLeft::before {
+  opacity: 1;
+}
+
+.overflowRight::after {
+  opacity: 1;
+}
+
+/* ====== RESPONSIVE ====== */
+
+/* Tablets (<=880px) */
+@media (max-width: 880px) {
+  .universesLabel {
+    padding: 10px 14px 10px 0;
+    margin-right: 4px;
+    font-size: 9px;
+  }
+
+  .universeLink {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Small phones (<=640px) */
+@media (max-width: 640px) {
+  .universesLabel {
+    display: none;
+  }
+
+  .universeLink {
+    padding: 10px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Tiny phones (<=480px) */
+@media (max-width: 480px) {
+  .universeLink {
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+
+  .universeLink + .universeLink::before {
+    left: -1px;
+  }
+}

@@ -1,0 +1,56 @@
+/* ===== Marquee ticker bottom ===== */
+
+.marquee {
+  margin-top: 120px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 14px 0;
+  overflow: hidden;
+  background: var(--paper);
+  position: relative;
+}
+
+.marqueeInner {
+  display: flex;
+  gap: 48px;
+  animation: marquee 60s linear infinite;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marqueeInner span {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.marqueeInner span::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dot-color, var(--ink));
+}
+
+/* Category dot colors */
+.psy::before { background: var(--c-psychologie) !important; }
+.art::before { background: var(--c-art) !important; }
+.voy::before { background: var(--c-voyage) !important; }
+.soc::before { background: var(--c-societe) !important; }
+.san::before { background: var(--c-sante) !important; }
+.tec::before { background: var(--c-tech) !important; }
+.car::before { background: var(--c-carriere) !important; }
+.spi::before { background: var(--c-spiritualite) !important; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeInner { animation: none !important; }
+}

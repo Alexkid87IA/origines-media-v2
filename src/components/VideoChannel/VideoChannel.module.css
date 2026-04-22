@@ -1,0 +1,427 @@
+/* ===== Section 06 -- "La Chaine" (V4 compact Big Think) ===== */
+
+/* ---- Chapter mark ---- */
+.chapterMark {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f7f5f0;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+.cNum { letter-spacing: 0.2em; font-weight: 500; color: rgba(247, 245, 240, 0.8); }
+.cSep { opacity: 0.3; color: rgba(247, 245, 240, 0.8); }
+.cLabel { opacity: 0.75; color: rgba(247, 245, 240, 0.8); }
+
+/* ---- Section wrapper (dark background) ---- */
+.vc {
+  margin-top: 96px;
+  position: relative;
+  z-index: 2;
+  background: #0e0d12;
+  padding: 72px var(--side) 64px;
+  margin-left: calc(-1 * var(--side));
+  margin-right: calc(-1 * var(--side));
+}
+
+/* ---- Header ---- */
+.vcHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 44px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(247, 245, 240, 0.15);
+}
+.vcLabel { max-width: 62ch; }
+
+.vcKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 240, 0.5);
+  margin-bottom: 18px;
+}
+
+.vcKickerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: #f7f5f0;
+  color: #0e0d12;
+  flex-shrink: 0;
+}
+.vcKickerIcon svg { width: 10px; height: 10px; margin-left: 1px; }
+
+.vcTitle {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: #f7f5f0;
+  margin: 0;
+  text-wrap: balance;
+}
+.vcTitle em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #f7f5f0;
+}
+
+.vcDeck {
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(247, 245, 240, 0.55);
+  margin: 18px 0 0;
+  max-width: 56ch;
+}
+
+.vcAll {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f7f5f0;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 0;
+  transition: opacity 0.3s ease;
+}
+.vcAll:hover { opacity: 0.6; }
+
+/* ---- Generic link ---- */
+.vdsLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---- Collection filters ---- */
+.vcFilters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.vcFilters::-webkit-scrollbar { display: none; }
+
+.vcFilter {
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 240, 0.5);
+  background: transparent;
+  border: 1.5px solid rgba(247, 245, 240, 0.15);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+.vcFilter:hover {
+  color: #f7f5f0;
+  border-color: rgba(247, 245, 240, 0.4);
+}
+.vcFilter.isActive {
+  color: #0e0d12;
+  background: #f7f5f0;
+  border-color: #f7f5f0;
+}
+
+/* ---- Grid 5x2 ---- */
+.vcGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px 16px;
+  margin-bottom: 32px;
+}
+
+/* ---- Card ---- */
+.vcCard {
+  background: #16151c;
+  border: 1px solid rgba(247, 245, 240, 0.08);
+  border-radius: 0;
+}
+
+/* Thumbnail */
+.vcCardThumb {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  margin: 0;
+  background: #1a1920;
+}
+.vcCardImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.vcCard:hover .vcCardImg { transform: scale(1.04); }
+
+/* Play icon -- bottom-left */
+.vcCardPlay {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  color: rgba(247, 245, 240, 0.9);
+  transition: transform 0.3s ease;
+}
+.vcCardPlay svg { width: 16px; height: 16px; }
+.vcCard:hover .vcCardPlay { transform: scale(1.15); }
+
+/* Duration -- bottom-right */
+.vcCardDur {
+  position: absolute;
+  bottom: 16px;
+  right: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(247, 245, 240, 0.85);
+  z-index: 3;
+}
+
+/* Body -- text below image */
+.vcCardBody { padding: 16px 20px 20px; }
+
+/* Title */
+.vcCardH {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #f7f5f0;
+  margin: 0 0 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Author */
+.vcCardAuthor {
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 700;
+  color: #f7f5f0;
+  margin: 0 0 2px;
+}
+
+/* Role */
+.vcCardRole {
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(247, 245, 240, 0.5);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ---- Collections carousel ---- */
+.vcCollections {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(247, 245, 240, 0.12);
+}
+
+.vcCollectionsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.vcCollectionsTitle {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: #f7f5f0;
+  margin: 0;
+}
+
+.vcCollectionsNav {
+  display: flex;
+  gap: 8px;
+}
+
+.vcCollNavBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f7f5f0;
+  color: #0e0d12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+.vcCollNavBtn:hover { opacity: 0.75; }
+.vcCollNavBtn svg { width: 16px; height: 16px; }
+
+.vcCollectionsTrack {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.vcCollectionsTrack::-webkit-scrollbar { display: none; }
+
+.vcCollCard {
+  min-width: 280px;
+  flex: 0 0 calc((100% - 60px) / 4);
+  scroll-snap-align: start;
+  background: #16151c;
+  border: 1px solid rgba(247, 245, 240, 0.08);
+  border-top: 3px solid var(--coll-color, #f7f5f0);
+  transition: border-color 0.3s ease;
+}
+
+.vcCollPosters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2px;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.vcCollPosterImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vcCollBody {
+  padding: 16px;
+}
+
+.vcCollCount {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--coll-color, rgba(247, 245, 240, 0.5));
+  margin-bottom: 6px;
+  display: block;
+}
+
+.vcCollName {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: #f7f5f0;
+  margin: 0 0 6px;
+}
+
+.vcCollDesc {
+  font-family: var(--body);
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(247, 245, 240, 0.5);
+  margin: 0;
+}
+
+/* ================================================================ */
+/*  RESPONSIVE                                                       */
+/* ================================================================ */
+
+/* Laptops (<=1280px) */
+@media (max-width: 1280px) {
+  .vcGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; }
+  .vcCardH { font-size: 15px; }
+  .vcTitle { font-size: clamp(26px, 3.5vw, 44px); }
+  .vc { padding: 56px var(--side) 48px; }
+  .vcCollCard { flex: 0 0 calc((100% - 40px) / 3); }
+}
+
+/* Narrow laptops (<=1080px) -- same grid kept */
+@media (max-width: 1080px) {
+  .vcGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; }
+  .vcCardH { font-size: 15px; }
+}
+
+/* Tablets (<=880px) */
+@media (max-width: 880px) {
+  .vcGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
+  .vcCardH { font-size: 15px; }
+  .vcCardRole { display: none; }
+  .vcHead { grid-template-columns: 1fr; gap: 20px; }
+  .vcFilters { gap: 6px; }
+  .vcCollCard { flex: 0 0 calc((100% - 20px) / 2); }
+}
+
+/* Small phones (<=640px) */
+@media (max-width: 640px) {
+  .vc { margin-top: 0; padding: 48px var(--side) 40px; }
+  .vcGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .vcCardH { font-size: 14px; }
+  .vcCardAuthor { font-size: 12px; }
+  .vcCardRole { display: none; }
+  .vcCardPlay { bottom: 10px; left: 10px; width: 22px; height: 22px; }
+  .vcCardPlay svg { width: 12px; height: 12px; }
+  .vcCardDur { bottom: 12px; right: 10px; font-size: 11px; }
+  .vcCardBody { padding: 10px 2px 6px; }
+  .vcHead { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; padding-bottom: 14px; }
+  .vcAll { display: none; }
+  .vcDeck { display: none; }
+  .vcFilter { font-size: 12px; padding: 6px 14px; }
+  .chapterMark { margin-bottom: 40px; flex-wrap: wrap; }
+  .vcCollCard { flex: 0 0 75%; min-width: 220px; }
+  .vcCollectionsTitle { font-size: 18px; }
+  .vcCollections { margin-top: 32px; padding-top: 28px; }
+}
+
+/* Very small phones (<=480px) */
+@media (max-width: 480px) {
+  .vcCardH { font-size: 13px; }
+  .vcCardAuthor { font-size: 11px; }
+  .chapterMark { font-size: 10px; gap: 8px; }
+  .vcCollCard { flex: 0 0 80%; }
+  .vcCollName { font-size: 15px; }
+}
+
+/* Tiny screens (<=360px) */
+@media (max-width: 360px) {
+  .vcTitle { font-size: 20px !important; }
+}

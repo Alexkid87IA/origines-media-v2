@@ -1,0 +1,262 @@
+/* ===== Widget C — Strip auteurs =====
+   5 cards auteurs avec monogramme typographique (pas de photo). */
+.team {
+  margin-top: 88px;
+  position: relative;
+  z-index: 2;
+}
+.teamHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ink);
+}
+.teamKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--stone700);
+  margin-bottom: 14px;
+}
+.teamKickerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.teamTitle {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.teamTitle em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+}
+.teamAll {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone500);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.teamAll:hover {
+  color: var(--ink);
+}
+.teamAllArrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.teamAll:hover .teamAllArrow {
+  transform: translateX(4px);
+}
+
+.teamGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+.teamAuthor {
+  position: relative;
+}
+.teamAuthorLink {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 20px 22px;
+  background: var(--pure);
+  border: 1px solid var(--stone100);
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.teamAuthorLink:hover {
+  border-color: var(--cat-dark, var(--ink));
+  transform: translateY(-3px);
+}
+
+/* Monogramme typographique */
+.teamMono {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cat-color, var(--ink));
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.teamAuthorLink:hover .teamMono {
+  background: var(--cat-dark, var(--ink));
+  transform: scale(1.05);
+}
+
+.teamAuthorName {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  transition: color 0.3s ease;
+}
+.teamAuthorLink:hover .teamAuthorName {
+  color: var(--cat-dark, var(--ink));
+}
+.teamAuthorRole {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--stone700);
+  line-height: 1.3;
+}
+.teamAuthorStats {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--stone100);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.teamAuthorStat strong {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.teamMetaSep {
+  opacity: 0.5;
+}
+
+.teamAuthorFollow {
+  margin-top: auto;
+  padding-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cat-dark, var(--ink));
+  transition: gap 0.3s ease;
+}
+.teamAuthorLink:hover .teamAuthorFollow {
+  gap: 8px;
+}
+
+/* ====== RESPONSIVE ====== */
+
+/* Laptops (<=1080px) */
+@media (max-width: 1080px) {
+  .teamGrid {
+    gap: 14px;
+  }
+  .teamAuthorLink {
+    padding: 18px;
+  }
+  .teamAuthorName {
+    font-size: 15px;
+  }
+}
+
+/* Tablets (<=880px) */
+@media (max-width: 880px) {
+  .teamGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .teamAuthor:nth-child(n+4) {
+    display: none;
+  }
+}
+
+/* Phones (<=640px) */
+@media (max-width: 640px) {
+  .team {
+    margin-top: 56px;
+  }
+  .teamHead {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .teamGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .teamAuthor:nth-child(n+5) {
+    display: none;
+  }
+  .teamAuthorLink {
+    padding: 16px;
+  }
+  .teamMono {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+/* Small phones (<=480px) */
+@media (max-width: 480px) {
+  .teamTitle {
+    font-size: clamp(20px, 5vw, 26px);
+  }
+  .teamGrid {
+    gap: 8px;
+  }
+  .teamAuthorLink {
+    padding: 14px;
+    gap: 6px;
+  }
+  .teamMono {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+  .teamAuthorName {
+    font-size: 14px;
+  }
+  .teamAuthorRole {
+    font-size: 12px;
+  }
+}

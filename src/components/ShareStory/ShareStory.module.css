@@ -1,0 +1,496 @@
+/* ===== Section 07 — Raconte ton histoire =====
+   Bannière full-bleed ink cinématographique.
+   Grande guillemet décorative + timeline verticale + citation éditoriale. */
+
+.sharestory {
+  margin: 96px calc(var(--side) * -1) 0;
+  background: var(--ink);
+  color: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Layered background gradients for depth */
+.sharestory::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 20%, rgba(247,245,240,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 10% 80%, rgba(247,245,240,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 120% 80% at 50% 120%, rgba(247,245,240,0.03) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Top accent line — subtle warm gradient */
+.sharestory::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(247,245,240,0.25), transparent);
+  pointer-events: none;
+}
+
+/* Large decorative quotation mark */
+.sharestoryDeco {
+  position: absolute;
+  top: -40px;
+  right: 5%;
+  font-family: var(--serif);
+  font-size: clamp(280px, 32vw, 480px);
+  line-height: 1;
+  color: rgba(247,245,240,0.025);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* Inner grid */
+.sharestoryInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 80px;
+  align-items: start;
+  padding: 104px var(--side) 96px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ── Left column : pitch ── */
+
+.sharestoryPitch {
+  display: flex;
+  flex-direction: column;
+}
+
+.sharestoryKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(247,245,240,0.55);
+  margin-bottom: 28px;
+}
+.sharestoryKickerDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(247,245,240,0.4);
+  flex-shrink: 0;
+}
+
+.sharestoryH {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(34px, 4.8vw, 64px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+  margin: 0 0 28px;
+  text-wrap: balance;
+}
+.sharestoryH em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: rgba(247,245,240,0.85);
+}
+
+.sharestoryDeck {
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(247,245,240,0.7);
+  margin: 0 0 48px;
+  max-width: 50ch;
+}
+
+/* ── Steps — vertical timeline ── */
+
+.sharestorySteps {
+  list-style: none;
+  margin: 0 0 44px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sharestoryStep {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.sharestoryStepIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 32px;
+}
+
+.sharestoryStepNum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(247,245,240,0.25);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(247,245,240,0.7);
+  flex-shrink: 0;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.sharestoryStep:hover .sharestoryStepNum {
+  border-color: rgba(247,245,240,0.5);
+  color: var(--paper);
+}
+
+.sharestoryStepLine {
+  display: block;
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(to bottom, rgba(247,245,240,0.2), rgba(247,245,240,0.05));
+  flex-shrink: 0;
+}
+
+.sharestoryStepText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0 28px;
+}
+
+/* Last step — no bottom padding */
+.sharestoryStep:last-child .sharestoryStepText {
+  padding-bottom: 0;
+}
+
+.sharestoryStepTitle {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.015em;
+  color: var(--paper);
+}
+.sharestoryStepDesc {
+  font-family: var(--body);
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(247,245,240,0.5);
+}
+
+/* ── CTAs ── */
+
+.sharestoryCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.sharestoryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 15px 22px;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.sharestoryCta:hover {
+  gap: 13px;
+}
+
+.sharestoryCtaArrow {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.sharestoryCta:hover .sharestoryCtaArrow {
+  transform: translateX(4px);
+}
+
+/* Primary CTA */
+.sharestoryCtaPrimary {
+  background: var(--paper);
+  color: var(--ink);
+}
+.sharestoryCtaPrimary:hover {
+  background: var(--stone50);
+  color: var(--ink);
+  box-shadow: 0 4px 24px rgba(247,245,240,0.12);
+}
+
+/* Ghost CTA */
+.sharestoryCtaGhost {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid rgba(247,245,240,0.2);
+}
+.sharestoryCtaGhost:hover {
+  border-color: rgba(247,245,240,0.5);
+  background: rgba(247,245,240,0.06);
+}
+.sharestoryCtaCount {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(247,245,240,0.55);
+  padding: 2px 8px;
+  background: rgba(247,245,240,0.08);
+  letter-spacing: 0.08em;
+}
+
+/* Trust row */
+.sharestoryTrust {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247,245,240,0.4);
+  margin: 14px 0 0;
+}
+
+/* ── Right column : citation + stats ── */
+
+.sharestoryProof {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 44px 36px;
+  background: rgba(247,245,240,0.03);
+  border: 1px solid rgba(247,245,240,0.07);
+}
+
+/* Subtle top accent on proof card */
+.sharestoryProof::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(247,245,240,0.3), transparent);
+}
+
+.sharestoryQuote {
+  margin: 0 0 36px;
+  position: relative;
+}
+.sharestoryQuoteMark {
+  display: block;
+  width: 44px;
+  height: 44px;
+  color: rgba(247,245,240,0.15);
+  margin-bottom: 20px;
+}
+.sharestoryQuoteMark svg {
+  width: 100%;
+  height: 100%;
+}
+.sharestoryQuoteText {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.5;
+  color: rgba(247,245,240,0.9);
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.sharestoryQuoteText em {
+  font-weight: 600;
+  color: var(--paper);
+}
+.sharestoryQuoteFooter {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247,245,240,0.55);
+}
+.sharestoryQuoteAuthor {
+  font-style: normal;
+  color: var(--paper);
+}
+.sharestoryQuoteSep {
+  opacity: 0.4;
+}
+.sharestoryQuoteSource {
+  color: rgba(247,245,240,0.4);
+}
+
+/* Stats — card grid */
+.sharestoryStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin: 0;
+  background: rgba(247,245,240,0.08);
+}
+
+.sharestoryStat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 16px;
+  background: var(--ink);
+  text-align: center;
+}
+.sharestoryStat dt {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+}
+.sharestoryStat dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247,245,240,0.45);
+  line-height: 1.45;
+}
+
+/* ====== RESPONSIVE ====== */
+
+/* Laptops (<=1080px) */
+@media (max-width: 1080px) {
+  .sharestoryInner {
+    gap: 56px;
+    padding: 80px var(--side) 72px;
+  }
+  .sharestoryH {
+    font-size: clamp(30px, 3.8vw, 46px);
+  }
+  .sharestoryDeco {
+    font-size: clamp(200px, 24vw, 340px);
+    top: -20px;
+  }
+  .sharestoryProof {
+    padding: 36px 28px;
+  }
+}
+
+/* Tablets (<=880px) */
+@media (max-width: 880px) {
+  .sharestoryInner {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    padding: 64px var(--side) 56px;
+  }
+  .sharestoryDeco {
+    font-size: 240px;
+    top: -10px;
+    right: 0;
+    opacity: 0.6;
+  }
+  .sharestoryProof {
+    padding: 36px 28px;
+  }
+  /* Steps stay vertical — already vertical */
+}
+
+/* Phones (<=640px) */
+@media (max-width: 640px) {
+  .sharestory {
+    margin-top: 64px;
+  }
+  .sharestoryInner {
+    padding: 52px var(--side) 48px;
+    gap: 40px;
+  }
+  .sharestoryDeco {
+    font-size: 180px;
+    top: 0;
+  }
+  .sharestoryProof {
+    padding: 28px 20px;
+  }
+  .sharestoryQuoteText {
+    font-size: 18px;
+  }
+  .sharestoryStats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+  }
+  .sharestoryStat {
+    padding: 16px 10px;
+  }
+  .sharestoryStat dt {
+    font-size: 22px;
+  }
+  .sharestoryCtas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sharestoryCtas .sharestoryCta {
+    justify-content: center;
+  }
+}
+
+/* Small phones (<=480px) */
+@media (max-width: 480px) {
+  .sharestoryInner {
+    padding: 44px var(--side) 40px;
+    gap: 32px;
+  }
+  .sharestoryH {
+    font-size: clamp(24px, 6.5vw, 32px);
+  }
+  .sharestoryDeck {
+    font-size: 14px;
+  }
+  .sharestoryDeco {
+    font-size: 140px;
+  }
+  .sharestoryProof {
+    padding: 24px 16px;
+  }
+  .sharestoryQuoteText {
+    font-size: 16px;
+  }
+  .sharestoryStat dt {
+    font-size: 20px;
+  }
+}
+
+/* Tiny phones (<=360px) */
+@media (max-width: 360px) {
+  .sharestoryH {
+    font-size: 22px !important;
+  }
+  .sharestoryStat {
+    padding: 12px 8px;
+  }
+}

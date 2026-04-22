@@ -1,0 +1,292 @@
+/* ===== Widget B — Calendrier de la semaine =====
+   7 jours = 7 formats qui paraissent. Pattern agenda éditorial. */
+.weekcal {
+  margin-top: 88px;
+  position: relative;
+  z-index: 2;
+}
+.weekcalHead {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ink);
+}
+.weekcalKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--stone700);
+}
+.weekcalKickerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.weekcalTitle {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(26px, 3.2vw, 40px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.weekcalTitle em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.weekcalLegend {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+
+/* Grille 7 jours */
+.weekcalGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--stone100);
+}
+.weekcalDay {
+  position: relative;
+  padding: 18px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-right: 1px solid var(--stone100);
+  border-bottom: 1px solid var(--stone100);
+  background: var(--pure);
+  transition: background 0.25s ease, transform 0.25s ease;
+  min-height: 160px;
+}
+.weekcalDay:last-child {
+  border-right: none;
+}
+.weekcalDay:hover {
+  background: var(--stone50);
+}
+
+/* Ligne couleur catégorie en haut de chaque case */
+.weekcalDay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--cat-color, var(--stone300));
+}
+
+.weekcalDayLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.weekcalDayNum {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.weekcalDayFormat {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cat-dark, var(--stone700));
+  margin-top: 4px;
+}
+.weekcalDayTitle {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-top: 2px;
+}
+.weekcalDayStatus {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+
+/* États */
+.dayPast {
+  opacity: 0.72;
+}
+.dayPast:hover {
+  opacity: 1;
+}
+.dayPast .weekcalDayNum {
+  color: var(--stone500);
+}
+
+.dayToday {
+  background: var(--ink);
+  color: var(--paper);
+}
+.dayToday:hover {
+  background: var(--stone900);
+}
+.dayToday .weekcalDayLabel,
+.dayToday .weekcalDayFormat,
+.dayToday .weekcalDayTitle,
+.dayToday .weekcalDayNum {
+  color: var(--paper);
+}
+.dayToday .weekcalDayStatus {
+  color: var(--cat-color, var(--paper));
+  font-weight: 500;
+}
+
+.dayHighlight {
+  background: var(--cat-color, var(--stone50));
+  color: var(--paper);
+}
+.dayHighlight .weekcalDayLabel,
+.dayHighlight .weekcalDayFormat,
+.dayHighlight .weekcalDayTitle,
+.dayHighlight .weekcalDayNum,
+.dayHighlight .weekcalDayStatus {
+  color: var(--paper);
+}
+
+.weekcalFoot {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--stone100);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.weekcalFootPitch {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--stone700);
+}
+.weekcalFootCta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone500);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.2s ease, gap 0.3s ease;
+}
+.weekcalFootCta:hover {
+  color: var(--ink);
+  gap: 14px;
+}
+
+/* ====== RESPONSIVE ====== */
+
+/* Laptops (<=1080px) */
+@media (max-width: 1080px) {
+  .weekcalDay {
+    padding: 14px 12px 16px;
+    min-height: 140px;
+  }
+  .weekcalDayNum {
+    font-size: 24px;
+  }
+  .weekcalDayTitle {
+    font-size: 13px;
+  }
+}
+
+/* Tablets (<=880px) */
+@media (max-width: 880px) {
+  .weekcalGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .weekcalDay {
+    min-height: 130px;
+    padding: 14px 12px 14px;
+  }
+  .weekcalDay:nth-child(4) {
+    border-right: none;
+  }
+  .weekcalDayNum {
+    font-size: 22px;
+  }
+}
+
+/* Phones (<=640px) */
+@media (max-width: 640px) {
+  .weekcal {
+    margin-top: 56px;
+  }
+  .weekcalGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .weekcalDay {
+    min-height: 120px;
+  }
+  .weekcalDay:nth-child(2n) {
+    border-right: none;
+  }
+}
+
+/* Small phones (<=480px) */
+@media (max-width: 480px) {
+  .weekcalTitle {
+    font-size: clamp(20px, 5vw, 28px);
+  }
+  .weekcalDay {
+    padding: 12px 10px;
+    min-height: 110px;
+  }
+  .weekcalDayNum {
+    font-size: 20px;
+  }
+  .weekcalDayTitle {
+    font-size: 12px;
+  }
+  .weekcalDayLabel,
+  .weekcalDayFormat,
+  .weekcalDayStatus {
+    font-size: 9px;
+  }
+}
+
+/* Tiny phones (<=360px) */
+@media (max-width: 360px) {
+  .weekcalTitle {
+    font-size: 20px !important;
+  }
+}

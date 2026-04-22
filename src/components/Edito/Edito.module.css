@@ -1,0 +1,325 @@
+/* ===== Widget A — Lettre du dimanche (edito hebdo) =====
+   Edito hebdomadaire signe Alex. Pattern press magazine :
+   extrait en Fraunces italique + signature monogramme
+   + archive des 3 dernieres lettres. */
+
+.edito {
+  margin: 88px 0 96px;
+  padding: 0 var(--side);
+}
+.inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 0 48px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+/* Header : kicker + numero + date */
+.kickerRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--stone700);
+}
+.kickerLine {
+  display: inline-block;
+  width: 28px;
+  height: 1.5px;
+  background: var(--ink);
+}
+.kickerLabel {
+  color: var(--ink);
+}
+.kickerNum {
+  color: var(--stone500);
+  padding-left: 10px;
+  border-left: 1px solid var(--stone100);
+  margin-left: 2px;
+}
+.date {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.dateDay {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Titre de l'edito */
+.title {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 0 28px;
+  text-wrap: balance;
+  max-width: 18ch;
+}
+.title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* Extrait en Fraunces italique (2 paragraphes) */
+.extract {
+  margin: 0 0 40px;
+  max-width: 780px;
+  position: relative;
+  padding-left: 20px;
+  border-left: 3px solid var(--ink);
+}
+.text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(19px, 2.2vw, 26px);
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: pretty;
+}
+.text em {
+  font-weight: 700;
+}
+.textTwo {
+  margin-top: 14px;
+  font-size: clamp(17px, 1.8vw, 22px);
+  color: var(--stone700);
+}
+
+/* Footer : signature + CTA */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--stone100);
+}
+.sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.signLine {
+  display: inline-block;
+  width: 32px;
+  height: 1.5px;
+  background: var(--ink);
+}
+.signAuthor {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Monogramme AQ en cercle ink */
+.signMono {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+.signText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.signName {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.signRole {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.25s ease, gap 0.3s ease;
+}
+.cta:hover {
+  background: var(--stone900);
+  gap: 14px;
+}
+.ctaArrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.cta:hover .ctaArrow {
+  transform: translateX(3px);
+}
+
+/* Archive des 3 dernieres lettres */
+.archive {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.archiveLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.archiveList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.archiveList li + li {
+  border-top: 1px solid var(--stone100);
+}
+.archiveList a {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  text-decoration: none;
+  color: var(--stone700);
+  transition: color 0.25s ease, padding-left 0.25s ease;
+}
+.archiveList a:hover {
+  color: var(--ink);
+  padding-left: 6px;
+}
+.archiveNum {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--stone500);
+}
+.archiveTitle {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.archiveList time {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone500);
+  white-space: nowrap;
+}
+.archiveAll {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone500);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  transition: color 0.2s ease, gap 0.3s ease;
+}
+.archiveAll:hover {
+  color: var(--ink);
+  gap: 14px;
+}
+
+/* ====== RESPONSIVE ====== */
+
+/* Narrow laptops (<=1080px) */
+@media (max-width: 1080px) {
+  .inner { padding: 48px 0 40px; }
+  .title { font-size: clamp(26px, 3vw, 36px); }
+}
+
+/* Tablets (<=880px) */
+@media (max-width: 880px) {
+  .edito { margin: 64px 0 72px; }
+  .inner { padding: 40px 0 36px; }
+  .title { font-size: clamp(24px, 4vw, 32px); }
+  .kickerRow { gap: 12px; }
+  .foot { flex-direction: column; align-items: stretch; gap: 20px; }
+  .cta { justify-content: center; }
+}
+
+/* Small phones (<=640px) */
+@media (max-width: 640px) {
+  .edito { margin: 48px 0 56px; }
+  .inner { padding: 32px 0 28px; }
+  .title { font-size: 24px; margin-bottom: 22px; }
+  .text { font-size: 18px; }
+  .textTwo { font-size: 16px; }
+  .extract { padding-left: 14px; margin-bottom: 28px; }
+  .kickerRow { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .archiveList a { grid-template-columns: 50px 1fr; }
+  .archiveList a time { grid-column: 1 / -1; grid-row: 2; padding-left: 66px; }
+}
+
+/* Tiny phones (<=480px) */
+@media (max-width: 480px) {
+  .title { font-size: 22px; }
+  .text { font-size: 17px; }
+  .textTwo { font-size: 15px; }
+  .kicker { font-size: 10px; gap: 8px; }
+  .signMono { width: 32px; height: 32px; font-size: 12px; }
+}
+
+/* Very small phones (<=360px) */
+@media (max-width: 360px) {
+  .title { font-size: 20px !important; }
+}

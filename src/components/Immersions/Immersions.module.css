@@ -1,0 +1,559 @@
+/* ===== Section 06.5 -- Immersions (paywall) ===== */
+
+/* ---- Chapter mark ---- */
+.chapterMark {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+.cNum { letter-spacing: 0.2em; font-weight: 500; }
+.cSep { opacity: 0.3; }
+.cLabel { opacity: 0.75; }
+
+/* ---- Section wrapper ---- */
+.immersions {
+  margin-top: 96px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- Header ---- */
+.immersionsHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 44px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ink);
+}
+.immersionsLabel { max-width: 62ch; }
+
+.immersionsKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--stone700);
+  margin-bottom: 18px;
+}
+.immersionsKickerDot {
+  width: 6px;
+  height: 6px;
+  background: var(--ink);
+}
+
+.immersionsTitle {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.immersionsTitle em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.immersionsDeck {
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--stone700);
+  margin: 18px 0 0;
+  max-width: 58ch;
+}
+
+.immersionsAll {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone500);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.immersionsAll:hover { color: var(--ink); }
+.immersionsAllArrow {
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+.immersionsAll:hover .immersionsAllArrow { transform: translateX(4px); }
+
+/* ---- Grid ---- */
+.immersionsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+/* ---- Card (shared) ---- */
+.immersionCard {
+  position: relative;
+  background: var(--pure);
+  border: 1px solid var(--stone100);
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.immersionCard:hover {
+  border-color: var(--cat-dark, var(--ink));
+  transform: translateY(-3px);
+}
+
+.immersionLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+/* Stamp */
+.immersionStamp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--cat-color, var(--ink));
+  color: var(--paper);
+  font-family: var(--mono);
+}
+.immersionStampNum {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+.immersionStampDate {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.immersionStampSm { padding: 8px 12px; }
+
+/* Body */
+.immersionBody {
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.immersionBodySm { padding: 18px 22px 22px; gap: 10px; }
+
+/* Meta row */
+.immersionMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Category chip */
+.immersionChip {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--cat-color, var(--ink));
+  padding: 4px 9px;
+}
+
+/* Format label */
+.immersionFormat {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cat-dark, var(--stone500));
+}
+
+/* Paywall badge */
+.immersionPaywall {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--stone50);
+  border: 1px solid var(--stone100);
+}
+.immersionPaywallFree {
+  color: var(--cat-dark, var(--ink));
+  background: var(--paper);
+  border-color: var(--cat-color, var(--stone300));
+}
+
+/* Headline */
+.immersionH {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 38px;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+  transition: color 0.3s ease;
+}
+.immersionHSm {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.immersionH em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+}
+.immersionCard:hover .immersionH { color: var(--cat-dark, var(--ink)); }
+
+/* Deck -- featured */
+.immersionDeckText {
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--stone700);
+  margin: 0;
+  max-width: 58ch;
+}
+
+/* Deck -- secondary */
+.immersionDeckSm {
+  font-family: var(--body);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--stone700);
+  margin: 0;
+}
+
+/* Pull quote */
+.immersionPullquote {
+  margin: 4px 0 0;
+  padding: 18px 0 18px 24px;
+  border-left: 3px solid var(--cat-color, var(--ink));
+}
+.immersionPullquote p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.immersionPullquote em {
+  font-weight: 700;
+  color: var(--cat-dark, var(--ink));
+}
+
+/* Footer -- featured */
+.immersionFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--stone100);
+}
+
+/* Footer -- secondary */
+.immersionFooterSm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--stone100);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+
+/* Byline */
+.immersionByline {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone500);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.immersionBylineSep { opacity: 0.5; }
+
+/* Stats */
+.immersionStats {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.immersionStat strong {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-right: 2px;
+}
+.immersionStatSep { opacity: 0.45; }
+
+/* CTA button */
+.immersionCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 12px 16px;
+  align-self: flex-start;
+  margin-top: 4px;
+  transition: background 0.25s ease, gap 0.3s ease;
+}
+.immersionCta:hover,
+.immersionCard:hover .immersionCta {
+  background: var(--cat-dark, var(--stone900));
+  gap: 14px;
+}
+.immersionCta svg { flex-shrink: 0; }
+.immersionCtaArrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* ---- Stack (2 secondary cards) ---- */
+.immersionsStack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ---- Section footer ---- */
+.immersionsFooter {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--stone100);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+/* Sub-types */
+.immersionsSubtypes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.immersionsSubtypesLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.immersionsSubtypesChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.immersionsSubtypeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--pure);
+  border: 1px solid var(--stone100);
+  text-decoration: none;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.immersionsSubtypeChipDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--chip-color, var(--ink));
+  flex-shrink: 0;
+}
+.immersionsSubtypeChipCount {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--stone500);
+  padding-left: 6px;
+  border-left: 1px solid var(--stone100);
+  margin-left: 2px;
+}
+.immersionsSubtypeChip:hover {
+  border-color: var(--chip-color, var(--ink));
+  background: var(--stone50);
+  transform: translateY(-1px);
+}
+.immersionsSubtypeChip:hover .immersionsSubtypeChipCount {
+  color: var(--chip-color, var(--ink));
+  border-left-color: var(--chip-color, var(--ink));
+}
+
+/* Subscribe box */
+.immersionsSubscribe {
+  padding: 24px 26px;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.immersionsSubscribePitch {
+  font-family: var(--body);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(247, 245, 240, 0.85);
+  margin: 0;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.immersionsSubscribePitch strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+.immersionsSubscribePitch svg {
+  color: rgba(247, 245, 240, 0.8);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.immersionsSubscribeCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 13px 16px;
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+.immersionsSubscribeCta:hover { background: var(--stone50); }
+.immersionsSubscribeCtaArrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.immersionsSubscribeCta:hover .immersionsSubscribeCtaArrow {
+  transform: translateX(4px);
+}
+
+/* Featured card modifier (no extra rules needed beyond base) */
+.immersionCardFeatured {}
+
+/* ================================================================ */
+/*  RESPONSIVE                                                       */
+/* ================================================================ */
+
+/* Laptops (<=1080px) */
+@media (max-width: 1080px) {
+  .immersionsGrid { gap: 28px; }
+  .immersionH { font-size: 32px; }
+  .immersionsFooter { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* Tablets (<=880px) */
+@media (max-width: 880px) {
+  .immersionsHead {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+  }
+  .immersionsGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .immersionsStack {
+    grid-template-rows: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .immersionH { font-size: 28px; }
+}
+
+/* Small phones (<=640px) */
+@media (max-width: 640px) {
+  .immersions { margin-top: 64px; }
+  .immersionsStack { grid-template-columns: 1fr; gap: 16px; }
+  .immersionBody { padding: 20px 22px 22px; gap: 14px; }
+  .immersionH { font-size: 26px; }
+  .immersionPullquote p { font-size: 16px; }
+  .immersionStats { gap: 8px; font-size: 9px; }
+  .immersionCta { width: 100%; justify-content: center; }
+  .immersionsSubscribe { padding: 20px 22px; }
+  .chapterMark { margin-bottom: 40px; flex-wrap: wrap; }
+}
+
+/* Very small phones (<=480px) */
+@media (max-width: 480px) {
+  .immersionsTitle { font-size: clamp(22px, 6vw, 32px); }
+  .immersionH { font-size: 22px; }
+  .immersionBody { padding: 18px; gap: 12px; }
+  .immersionPullquote { padding: 14px 0 14px 16px; }
+  .immersionPullquote p { font-size: 15px; }
+  .immersionsSubscribe { padding: 18px; }
+  .chapterMark { font-size: 10px; gap: 8px; }
+  /* Sub-type chips */
+  .immersionsSubtypeChip { font-size: 11px; padding: 7px 10px; }
+}
+
+/* Tiny screens (<=360px) */
+@media (max-width: 360px) {
+  .immersionsTitle { font-size: 20px !important; }
+}

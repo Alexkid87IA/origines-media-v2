@@ -1,0 +1,562 @@
+/* ===== Section 08 — Vos histoires (V2 — vitrine typographique) =====
+   100% typographique. Aucune image. Pattern magazine avec pullquotes
+   en Fraunces italique + accents couleur catégorie en filets fins. */
+
+.voix {
+  margin-top: 96px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Header */
+.voixHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 44px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ink);
+}
+.voixLabel {
+  max-width: 62ch;
+}
+.voixKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--stone700);
+  margin-bottom: 18px;
+}
+.voixKickerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.voixTitle {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.voixTitle em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.voixDeck {
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--stone700);
+  margin: 18px 0 0;
+  max-width: 56ch;
+}
+.voixAll {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone500);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.voixAll:hover {
+  color: var(--ink);
+}
+.voixAllArrow {
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+.voixAll:hover .voixAllArrow {
+  transform: translateX(4px);
+}
+
+/* ===== FEATURED : grande citation magazine ===== */
+.voixFeatured {
+  position: relative;
+  background: var(--pure);
+  border: 1px solid var(--stone100);
+  border-left: 3px solid var(--cat-color, var(--ink));
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.3, 0, 0.2, 1);
+  margin-bottom: 56px;
+}
+.voixFeatured:hover {
+  border-color: var(--cat-dark, var(--ink));
+  border-left-color: var(--cat-dark, var(--ink));
+  transform: translateY(-3px);
+}
+.voixFeaturedLink {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  text-decoration: none;
+  color: inherit;
+  padding: 44px 56px 40px;
+  position: relative;
+}
+
+/* Tampon */
+.voixFeaturedStamp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--stone100);
+  font-family: var(--mono);
+}
+.voixFeaturedStampLabel {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cat-dark, var(--ink));
+}
+.voixFeaturedStampNum {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--stone500);
+}
+
+/* Citation magazine */
+.voixFeaturedQuote {
+  margin: 0;
+  position: relative;
+  padding-left: 56px;
+}
+.voixFeaturedMark {
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 40px;
+  height: 40px;
+  color: var(--cat-color, var(--stone300));
+  opacity: 0.45;
+}
+.voixFeaturedMark svg {
+  width: 100%;
+  height: 100%;
+}
+.voixFeaturedText {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(24px, 2.8vw, 36px);
+  line-height: 1.22;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.voixFeaturedText em {
+  font-weight: 700;
+  color: var(--cat-dark, var(--ink));
+  font-style: italic;
+}
+
+/* Footer */
+.voixFeaturedFoot {
+  margin-top: 32px;
+  padding-top: 20px;
+  padding-left: 56px;
+  border-top: 1px solid var(--stone100);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  justify-content: space-between;
+}
+.voixFeaturedAuthor {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.voixFeaturedAuthorLine {
+  display: inline-block;
+  width: 32px;
+  height: 1.5px;
+  background: var(--cat-color, var(--ink));
+}
+.voixFeaturedAuthorName {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.voixFeaturedMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.voixMetaSep {
+  opacity: 0.5;
+}
+
+/* Chip catégorie */
+.voixChip {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cat-dark, var(--ink));
+  padding: 4px 0 3px;
+  border-bottom: 1.5px solid var(--cat-color, var(--ink));
+}
+
+.voixFeaturedCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cat-dark, var(--ink));
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--cat-dark, var(--ink));
+  transition: gap 0.3s ease;
+}
+.voixFeatured:hover .voixFeaturedCta {
+  gap: 14px;
+}
+.voixFeaturedCtaArrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.voixFeatured:hover .voixFeaturedCtaArrow {
+  transform: translateX(4px);
+}
+
+/* ===== Row head des 3 secondaires ===== */
+.voixRowHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--stone100);
+}
+.voixRowTitle {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+.voixRowCount {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+
+/* ===== Grille 3 citations secondaires ===== */
+.voixGrid {
+  list-style: none;
+  margin: 0 0 56px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.voixCard {
+  position: relative;
+}
+.voixCardLink {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-decoration: none;
+  color: inherit;
+  padding: 28px 28px 26px;
+  background: var(--pure);
+  border: 1px solid var(--stone100);
+  height: 100%;
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.voixCardLink:hover {
+  border-color: var(--cat-dark, var(--ink));
+  transform: translateY(-3px);
+}
+.voixCardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.voixCardReadtime {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.voixCardQuote {
+  margin: 0;
+}
+.voixCardText {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+  transition: color 0.3s ease;
+}
+.voixCardText em {
+  font-weight: 700;
+  color: var(--cat-dark, var(--ink));
+  font-style: italic;
+}
+.voixCardLink:hover .voixCardText {
+  color: var(--cat-dark, var(--ink));
+}
+
+.voixCardFoot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--stone100);
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.voixCardAuthorLine {
+  display: inline-block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--cat-color, var(--ink));
+}
+.voixCardAuthor {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ===== Sub-nav thématiques ===== */
+.voixThemes {
+  padding-top: 24px;
+  border-top: 1px solid var(--stone100);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.voixThemesLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.voixThemesChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.voixThemeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--pure);
+  border: 1px solid var(--stone100);
+  text-decoration: none;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.voixThemeChipDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--chip-color, var(--ink));
+  flex-shrink: 0;
+}
+.voixThemeChipCount {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--stone500);
+  padding-left: 6px;
+  border-left: 1px solid var(--stone100);
+  margin-left: 2px;
+}
+.voixThemeChip:hover {
+  border-color: var(--chip-color, var(--ink));
+  background: var(--stone50);
+  transform: translateY(-1px);
+}
+.voixThemeChip:hover .voixThemeChipCount {
+  color: var(--chip-color, var(--ink));
+  border-left-color: var(--chip-color, var(--ink));
+}
+
+/* ====== RESPONSIVE ====== */
+
+/* Laptops (<=1080px) */
+@media (max-width: 1080px) {
+  .voixFeaturedLink {
+    padding: 36px 42px 32px;
+  }
+  .voixFeaturedText {
+    font-size: clamp(22px, 2.4vw, 30px);
+  }
+  .voixGrid {
+    gap: 20px;
+  }
+  .voixCardLink {
+    padding: 24px;
+  }
+  .voixCardText {
+    font-size: 17px;
+  }
+}
+
+/* Tablets (<=880px) */
+@media (max-width: 880px) {
+  .voixHead {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+  }
+  .voixFeaturedLink {
+    padding: 32px 32px 28px;
+  }
+  .voixFeaturedQuote {
+    padding-left: 40px;
+  }
+  .voixFeaturedMark {
+    width: 32px;
+    height: 32px;
+  }
+  .voixFeaturedFoot {
+    padding-left: 40px;
+    gap: 18px;
+  }
+  .voixGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .voixGrid .voixCard:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Phones (<=640px) */
+@media (max-width: 640px) {
+  .voix {
+    margin-top: 64px;
+  }
+  .voixFeaturedLink {
+    padding: 26px 22px 24px;
+  }
+  .voixFeaturedQuote {
+    padding-left: 0;
+  }
+  .voixFeaturedMark {
+    position: static;
+    width: 30px;
+    height: 30px;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .voixFeaturedText {
+    font-size: 20px;
+  }
+  .voixFeaturedFoot {
+    padding-left: 0;
+    gap: 14px;
+  }
+  .voixGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .voixGrid .voixCard:nth-child(3) {
+    grid-column: auto;
+  }
+  .voixCardLink {
+    padding: 22px;
+  }
+  .voixCardText {
+    font-size: 17px;
+  }
+  .voixThemesChips {
+    gap: 6px;
+  }
+  .voixThemeChip {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+}
+
+/* Small phones (<=480px) */
+@media (max-width: 480px) {
+  .voixTitle {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+  .voixFeaturedLink {
+    padding: 22px 18px 20px;
+  }
+  .voixFeaturedText {
+    font-size: 18px;
+  }
+  .voixCardLink {
+    padding: 18px;
+  }
+  .voixCardText {
+    font-size: 15px;
+  }
+  .voixThemeChip {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+}
+
+/* Tiny phones (<=360px) */
+@media (max-width: 360px) {
+  .voixTitle {
+    font-size: 20px !important;
+  }
+}

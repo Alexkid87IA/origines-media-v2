@@ -1,0 +1,469 @@
+/* ===== Section 10 — Boutique & Academy ===== */
+
+.shop {
+  margin-top: 96px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Header */
+.shopHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 44px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ink);
+}
+.shopLabel { max-width: 62ch; }
+.shopKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--stone700);
+  margin-bottom: 18px;
+}
+.shopKickerIcon { display: inline-flex; color: var(--ink); }
+.shopTitle {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.shopTitle em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.shopDeck {
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--stone700);
+  margin: 18px 0 0;
+  max-width: 58ch;
+}
+.shopAll {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone500);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.shopAll:hover { color: var(--ink); }
+.shopAllArrow { transition: transform 0.3s ease; display: inline-block; }
+.shopAll:hover .shopAllArrow { transform: translateX(4px); }
+
+/* ===== Grille principale : 1 featured gratuit + stack 3 payants ===== */
+.shopGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+/* ===== Card generique ===== */
+.shopCard {
+  position: relative;
+  background: var(--pure);
+  border: 1px solid var(--stone100);
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.3, 0, 0.2, 1);
+  height: 100%;
+}
+.shopCard:hover {
+  border-color: var(--cat-dark, var(--ink));
+  transform: translateY(-3px);
+}
+.shopCardLink {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+/* ===== Visual : editorial mark graphique ===== */
+.shopCardVisual {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--stone100);
+}
+.shopCardVisualSm {
+  aspect-ratio: auto;
+  min-height: 120px;
+}
+.shopCardVisualBg {
+  position: absolute;
+  inset: 0;
+  background: var(--cat-color, var(--stone50));
+  opacity: 0.08;
+}
+.shopCardVisualMark {
+  position: relative;
+  width: 40%;
+  max-width: 120px;
+  color: var(--cat-dark, var(--ink));
+  transition: transform 0.5s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.shopCardVisualSm .shopCardVisualMark {
+  width: 80px;
+  max-width: 80px;
+}
+.shopCardVisualMark svg {
+  width: 100%; height: 100%;
+}
+.shopCard:hover .shopCardVisualMark {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+/* Badge coin haut-gauche */
+.shopCardBadge {
+  position: absolute;
+  top: 0; left: 0;
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+  background: var(--paper);
+  color: var(--cat-dark, var(--ink));
+  border-right: 1px solid rgba(10,10,10,0.08);
+  border-bottom: 1px solid rgba(10,10,10,0.08);
+}
+.shopCardBadgeFree {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: transparent;
+}
+.shopCardBadgePromo {
+  background: var(--cat-dark, var(--ink));
+  color: var(--paper);
+  border-color: transparent;
+}
+.shopCardBadgeNew {
+  background: var(--paper);
+  color: var(--cat-dark, var(--ink));
+}
+.shopCardBadgeBestseller {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: transparent;
+}
+
+/* ===== Body ===== */
+.shopCardBody {
+  padding: 24px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.shopCardType {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cat-dark, var(--stone500));
+}
+.shopCardH {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+  transition: color 0.3s ease;
+}
+.shopCardHSm {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.shopCardH em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+}
+.shopCard:hover .shopCardH { color: var(--cat-dark, var(--ink)); }
+.shopCardDesc {
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--stone700);
+  margin: 0;
+}
+.shopCardDescSm {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* Liste de benefices (featured gratuit uniquement) */
+.shopCardBenefits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.shopCardBenefits li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--stone700);
+}
+.shopCardBenefits svg {
+  color: var(--cat-dark, var(--ink));
+  flex-shrink: 0;
+}
+
+/* Footer : prix + CTA */
+.shopCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--stone100);
+}
+.shopCardPrices {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.shopCardPrice {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1;
+}
+.shopCardPriceFree {
+  color: var(--cat-dark, var(--ink));
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 22px;
+}
+.shopCardPriceStrike {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--stone500);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.shopCardCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cat-dark, var(--ink));
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--cat-dark, var(--ink));
+  transition: gap 0.3s ease;
+}
+.shopCardCtaArrow { display: inline-block; transition: transform 0.3s ease; }
+.shopCard:hover .shopCardCta { gap: 12px; }
+.shopCard:hover .shopCardCtaArrow { transform: translateX(4px); }
+
+/* ===== Featured gratuit : plus grand, padding augmente ===== */
+.shopCardFree .shopCardBody {
+  padding: 28px 30px 30px;
+  gap: 16px;
+}
+
+/* ===== Stack 3 payants a droite ===== */
+.shopPaidStack {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 16px;
+}
+.shopPaidStack .shopCardLink {
+  flex-direction: row;
+  align-items: stretch;
+}
+.shopPaidStack .shopCardVisualSm {
+  flex: 0 0 160px;
+  aspect-ratio: auto;
+  border-bottom: none;
+  border-right: 1px solid var(--stone100);
+}
+.shopPaidStack .shopCardBody {
+  flex: 1;
+  padding: 18px 22px 20px;
+  gap: 10px;
+}
+.shopPaidStack .shopCardFooter {
+  padding-top: 12px;
+}
+/* Hero (best-seller) — accent visuel plus fort */
+.shopCardHero {
+  border: 1.5px solid var(--cat-color, var(--ink));
+}
+.shopCardHero:hover {
+  border-color: var(--cat-dark, var(--ink));
+}
+
+/* ===== Footer : assurances ===== */
+.shopFooter {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--stone100);
+}
+.shopAssurances {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+.shopAssurance {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--body);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--stone700);
+}
+.shopAssurance svg {
+  color: var(--ink);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.shopAssurance strong {
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* ====== RESPONSIVE ====== */
+
+@media (max-width: 1080px) {
+  .shopGrid { gap: 24px; }
+  .shopCardH { font-size: 26px; }
+  .shopPaidStack .shopCardVisualSm { flex-basis: 130px; }
+  .shopAssurances { gap: 20px; }
+}
+
+@media (max-width: 880px) {
+  .shopHead {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+  }
+  .shopGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .shopCardFree .shopCardLink {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 0;
+  }
+  .shopCardFree .shopCardVisual {
+    aspect-ratio: auto;
+    border-bottom: none;
+    border-right: 1px solid var(--stone100);
+    min-height: 280px;
+  }
+  .shopPaidStack {
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .shopPaidStack .shopCardLink {
+    flex-direction: column;
+  }
+  .shopPaidStack .shopCardVisualSm {
+    flex: none;
+    min-height: 110px;
+    border-right: none;
+    border-bottom: 1px solid var(--stone100);
+  }
+  .shopAssurances { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+}
+
+@media (max-width: 640px) {
+  .shop { margin-top: 64px; }
+  .shopCardFree .shopCardLink {
+    grid-template-columns: 1fr;
+  }
+  .shopCardFree .shopCardVisual {
+    border-right: none;
+    border-bottom: 1px solid var(--stone100);
+    min-height: 200px;
+    aspect-ratio: 16/10;
+  }
+  .shopCardFree .shopCardBody { padding: 22px 20px 24px; }
+  .shopPaidStack { grid-template-columns: 1fr; gap: 14px; }
+  .shopCardH { font-size: 24px; }
+  .shopCardHSm { font-size: 20px; }
+  .shopAssurances { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .shopAssurance { font-size: 11.5px; }
+}
+
+@media (max-width: 480px) {
+  .shopTitle { font-size: clamp(22px, 6vw, 32px); }
+  .shopCardH { font-size: 22px; }
+  .shopCardHSm { font-size: 18px; }
+  .shopCardBody { padding: 20px 18px 22px; }
+  .shopCardFree .shopCardBody { padding: 20px 18px 22px; }
+  .shopAssurances { grid-template-columns: 1fr; gap: 12px; }
+  .shopCardPrice { font-size: 22px; }
+}
+
+@media (max-width: 360px) {
+  .shopTitle { font-size: 20px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shopCardVisualMark,
+  .shopCard,
+  .shopCardCta,
+  .shopCardCtaArrow,
+  .shopAllArrow {
+    transition: none !important;
+  }
+}
