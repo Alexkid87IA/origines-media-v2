@@ -1,10 +1,9 @@
-/* ====== FOOTER EDITORIAL DENSE (SEO-critical sitemap) ======
-   Fond ink, grille 6 colonnes avec toutes les sous-categories. */
+/* ====== FOOTER ====== */
 
 .footer {
   background: var(--ink);
   color: var(--paper);
-  padding: 96px 0 0;
+  padding: 80px 0 0;
   position: relative;
   margin-top: 120px;
   border-top: 1px solid rgba(247,245,240,0.08);
@@ -19,23 +18,24 @@
   pointer-events: none;
 }
 
+/* ── Manifesto ── */
 .footerHead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
   gap: 48px;
-  align-items: end;
-  padding-bottom: 56px;
-  border-bottom: 1px solid rgba(247,245,240,0.12);
-  margin-bottom: 64px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(247,245,240,0.1);
+  margin-bottom: 48px;
 }
 .big {
   font-family: var(--display);
   font-weight: 900;
-  font-size: clamp(40px, 5.5vw, 84px);
-  line-height: 0.9;
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 0.95;
   letter-spacing: -0.035em;
-  text-wrap: balance;
   margin: 0;
+  flex-shrink: 0;
 }
 .big em {
   font-family: var(--serif);
@@ -44,29 +44,22 @@
   letter-spacing: -0.015em;
 }
 .lead {
-  font-size: 16px;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 450;
   line-height: 1.55;
-  color: rgba(247,245,240,0.65);
-  max-width: 380px;
-  text-wrap: pretty;
-}
-.leadSub {
-  display: block;
-  margin-top: 24px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(247,245,240,0.4);
+  color: rgba(247,245,240,0.5);
+  max-width: 340px;
+  margin: 0;
 }
 
-/* 6-column sitemap grid */
-.footerMap {
+/* ── Nav 3 colonnes ── */
+.footerNav {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 40px 32px;
-  padding-bottom: 72px;
-  border-bottom: 1px solid rgba(247,245,240,0.12);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(247,245,240,0.1);
   margin-bottom: 40px;
 }
 .footerCol h4 {
@@ -74,65 +67,31 @@
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(247,245,240,0.55);
-  margin: 0 0 18px 0;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(247,245,240,0.1);
+  color: rgba(247,245,240,0.4);
+  margin: 0 0 16px 0;
   font-weight: 500;
-}
-.footerColAbout {
-  composes: footerCol;
-}
-.footerColAbout h4:nth-of-type(2) {
-  margin-top: 32px;
 }
 .footerCol ul {
   list-style: none;
-  margin: 0; padding: 0;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-.footerCol li { margin: 0; }
 .footerCol a {
-  display: inline-block;
   font-family: var(--body);
-  font-size: 13px;
-  font-weight: 400;
-  color: rgba(247,245,240,0.82);
-  letter-spacing: -0.005em;
-  position: relative;
-  padding-right: 0;
-  transition: color 0.25s ease, padding-right 0.25s ease;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(247,245,240,0.7);
+  text-decoration: none;
+  transition: color 0.25s ease;
 }
-.footerCol a::after {
-  content: '\2192';
-  display: inline-block;
-  margin-left: 6px;
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-.footerCol a:hover,
-.footerCol a:focus-visible {
+.footerCol a:hover {
   color: var(--paper);
-  outline: none;
-}
-.footerCol a:hover::after,
-.footerCol a:focus-visible::after {
-  opacity: 0.7;
-  transform: translateX(0);
-}
-.price {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 10px;
-  color: rgba(247,245,240,0.45);
-  margin-left: 6px;
-  letter-spacing: 0.1em;
 }
 
-/* Bottom strip — legal, social */
+/* ── Bottom strip (preserved) ── */
 .footerStrip {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -197,7 +156,35 @@
 }
 .footerSocial svg { width: 14px; height: 14px; }
 
-/* Footer signature — giant outlined wordmark */
+/* ── Back to top ── */
+.backToTop {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+.backToTopBtn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(247,245,240,0.2);
+  color: rgba(247,245,240,0.5);
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.backToTopBtn:hover {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+  transform: translateY(-2px);
+}
+.backToTopBtn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Signature wordmark (preserved) ── */
 .footerSignature {
   border-top: 1px solid rgba(247,245,240,0.1);
   overflow: hidden;
@@ -226,7 +213,6 @@
 /* ====== RESPONSIVE ====== */
 
 @media (max-width: 1200px) {
-  .footerMap { grid-template-columns: repeat(3, 1fr); gap: 48px 32px; }
   .footerStrip { grid-template-columns: 1fr; gap: 24px; text-align: center; }
   .left { justify-content: center; }
   .legal { justify-content: center; }
@@ -234,18 +220,23 @@
 }
 
 @media (max-width: 640px) {
-  .footer { padding-top: 64px; margin-top: 80px; }
-  .footerHead { grid-template-columns: 1fr; gap: 24px; padding-bottom: 40px; margin-bottom: 40px; }
-  .footerMap { grid-template-columns: repeat(2, 1fr); gap: 36px 20px; padding-bottom: 48px; margin-bottom: 32px; }
-  .footerCol a { font-size: 14px; }
+  .footer { padding-top: 56px; margin-top: 80px; }
+  .footerHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 36px;
+    margin-bottom: 36px;
+  }
+  .big { font-size: clamp(28px, 7vw, 40px); }
+  .lead { max-width: 100%; }
+  .footerNav { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; padding-bottom: 36px; margin-bottom: 32px; }
   .left { flex-direction: column; gap: 12px; }
   .copy { border: none; padding: 0; }
-  .legal { gap: 16px 20px; font-size: 9px; }
+  .legal { gap: 16px 20px; }
   .footerSignature { padding: 28px 0 20px; }
 }
 
 @media (max-width: 480px) {
-  .big { font-size: clamp(26px, 7vw, 40px) !important; }
-  .footerCol h4 { font-size: 13px; }
-  .footerCol a { font-size: 13px; }
+  .big { font-size: clamp(24px, 7vw, 32px) !important; }
 }

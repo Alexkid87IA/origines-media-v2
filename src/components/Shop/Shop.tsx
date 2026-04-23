@@ -1,320 +1,289 @@
-import styles from "./Shop.module.css";
+import s from "./Shop.module.css";
 
-/* ---- Reusable SVG icons ---- */
+/* ------------------------------------------------------------------ */
+/*  Data                                                               */
+/* ------------------------------------------------------------------ */
 
-const BagIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="11" height="11">
-    <path d="M3 7h18l-2 13H5z" /><path d="M8 7V4a4 4 0 0 1 8 0v3" />
-  </svg>
-);
+interface Course {
+  id: string;
+  href: string;
+  badge?: string;
+  format: string;
+  title: string;
+  titleEm: string;
+  description: string;
+  price: string;
+  priceStrike?: string;
+  cta: string;
+  color: string;
+}
 
-const StarSmall = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10" aria-hidden="true">
-    <path d="M12 2l2.5 7.5H22l-6 4.5 2.3 7.5L12 17l-6.3 4.5 2.3-7.5-6-4.5h7.5z" />
-  </svg>
-);
+interface Product {
+  id: string;
+  href: string;
+  badge?: string;
+  format: string;
+  title: string;
+  titleEm: string;
+  description: string;
+  price: string;
+  cta: string;
+  color: string;
+}
 
-const CheckIcon = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" width="11" height="11" aria-hidden="true">
-    <path d="M3 8l3.5 3.5L13 5" />
-  </svg>
-);
+const COURSES: Course[] = [
+  {
+    id: "masterclass-storytelling",
+    href: "/academy/masterclass-storytelling",
+    badge: "Best-seller",
+    format: "Masterclass · 3h · Vidéo + Workbook",
+    title: "L'art du ",
+    titleEm: "storytelling",
+    description:
+      "Structurer une histoire qui tient, donner envie d'écouter jusqu'au bout. 12 modules vidéo, exercices pratiques, feedback personnalisé.",
+    price: "29 €",
+    priceStrike: "49 €",
+    cta: "Voir le cours",
+    color: "#D64C90",
+  },
+  {
+    id: "programme-complet",
+    href: "/academy/programme-complet",
+    badge: "Accès à vie",
+    format: "Pass intégral · Tous les cours",
+    title: "Programme ",
+    titleEm: "complet",
+    description:
+      "Tous nos cours et masterclass en un seul pass. Mises à jour à vie, communauté privée, 2 live par mois avec la rédac.",
+    price: "79 €",
+    priceStrike: "147 €",
+    cta: "Tout débloquer",
+    color: "#3E7DD6",
+  },
+  {
+    id: "atelier-ecriture",
+    href: "/academy/atelier-ecriture",
+    badge: "Nouveau",
+    format: "Atelier · 6 semaines · En ligne",
+    title: "Écrire pour ",
+    titleEm: "se comprendre",
+    description:
+      "Un atelier d'écriture thérapeutique guidé par notre rédaction. 6 exercices par semaine, relecture collective, restitution finale.",
+    price: "39 €",
+    cta: "S'inscrire",
+    color: "#5B7BA5",
+  },
+];
 
-const BestsellerStar = () => (
-  <svg viewBox="0 0 16 16" fill="currentColor" width="10" height="10" aria-hidden="true">
-    <path d="M8 1l2 5h5l-4 3 1.5 5L8 11l-4.5 3L5 9 1 6h5z" />
-  </svg>
-);
+const PRODUCTS: Product[] = [
+  {
+    id: "kit-introspection",
+    href: "/boutique/kit-introspection",
+    badge: "Gratuit",
+    format: "Kit · 24 pages · PDF",
+    title: "Kit d'",
+    titleEm: "introspection",
+    description:
+      "30 exercices guidés pour commencer un vrai travail sur soi. Le point d'entrée idéal.",
+    price: "Gratuit",
+    cta: "Télécharger",
+    color: "#7B5CD6",
+  },
+  {
+    id: "guide-mindset",
+    href: "/boutique/guide-mindset",
+    format: "Guide · 78 pages · PDF + Audio",
+    title: "Guide ",
+    titleEm: "mindset",
+    description:
+      "Douze exercices pour changer la façon dont on se parle à soi. PDF + méditations guidées.",
+    price: "19 €",
+    cta: "Lire un extrait",
+    color: "#5AA352",
+  },
+  {
+    id: "carnet-origines",
+    href: "/boutique/carnet-origines",
+    badge: "Nouveau",
+    format: "Carnet · 192 pages · Pointillé",
+    title: "Carnet ",
+    titleEm: "Origines",
+    description:
+      "Notre carnet maison, papier 100g, couverture lin, pages pointillées. Conçu pour écrire, pas pour décorer.",
+    price: "24 €",
+    cta: "Commander",
+    color: "#A07850",
+  },
+  {
+    id: "pack-affiches",
+    href: "/boutique/pack-affiches",
+    format: "Pack · 5 affiches · A3",
+    title: "Les ",
+    titleEm: "affiches",
+    description:
+      "Cinq citations tirées de nos articles, illustrées par notre studio. Papier mat 250g.",
+    price: "35 €",
+    cta: "Voir le pack",
+    color: "#9B6B8D",
+  },
+];
 
-/* ---- SVG marks for product visuals ---- */
-
-const CirclesMark = () => (
-  <svg viewBox="0 0 120 120" fill="none">
-    <circle cx="60" cy="60" r="48" stroke="currentColor" strokeWidth="2" opacity="0.3" />
-    <circle cx="60" cy="60" r="30" stroke="currentColor" strokeWidth="2" opacity="0.5" />
-    <circle cx="60" cy="60" r="12" fill="currentColor" />
-  </svg>
-);
-
-const LinesMark = () => (
-  <svg viewBox="0 0 120 120" fill="none">
-    <rect x="28" y="30" width="64" height="60" rx="2" stroke="currentColor" strokeWidth="2" opacity="0.3" />
-    <rect x="38" y="40" width="44" height="2" fill="currentColor" opacity="0.6" />
-    <rect x="38" y="48" width="44" height="2" fill="currentColor" opacity="0.5" />
-    <rect x="38" y="56" width="32" height="2" fill="currentColor" opacity="0.4" />
-    <rect x="38" y="64" width="44" height="2" fill="currentColor" opacity="0.5" />
-    <rect x="38" y="72" width="28" height="2" fill="currentColor" opacity="0.4" />
-  </svg>
-);
-
-const HeartMark = () => (
-  <svg viewBox="0 0 120 120" fill="none">
-    <path d="M60 25c-15 0-28 12-28 28 0 18 28 42 28 42s28-24 28-42c0-16-13-28-28-28z" stroke="currentColor" strokeWidth="2" opacity="0.4" />
-    <circle cx="60" cy="52" r="10" fill="currentColor" opacity="0.6" />
-  </svg>
-);
-
-const CheckMark = () => (
-  <svg viewBox="0 0 120 120" fill="none">
-    <circle cx="60" cy="60" r="36" stroke="currentColor" strokeWidth="2" opacity="0.3" />
-    <path d="M40 60l14 14 28-28" stroke="currentColor" strokeWidth="3" opacity="0.6" />
-  </svg>
-);
-
-/* ---- Assurance icons ---- */
-
-const ShieldIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="16" height="16" aria-hidden="true">
-    <path d="M12 2l8 4v6c0 5-4 9-8 10-4-1-8-5-8-10V6z" /><path d="M9 12l2 2 4-4" />
-  </svg>
-);
-
-const BoxIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="16" height="16" aria-hidden="true">
-    <path d="M3 8l9-5 9 5v8l-9 5-9-5z" /><path d="M12 3v18" /><path d="M3 8l9 5 9-5" />
-  </svg>
-);
-
-const DollarIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="16" height="16" aria-hidden="true">
-    <path d="M12 2v20" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14.5a3.5 3.5 0 0 1 0 7H7" />
-  </svg>
-);
-
-const ClockIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="16" height="16" aria-hidden="true">
-    <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
-  </svg>
-);
+/* ------------------------------------------------------------------ */
+/*  Component                                                          */
+/* ------------------------------------------------------------------ */
 
 export default function Shop() {
   return (
-    <section className={styles.shop} aria-labelledby="shop-heading">
-      {/* ---- Header ---- */}
-      <header className={styles.shopHead}>
-        <div className={styles.shopLabel}>
-          <span className={styles.shopKicker}>
-            <span className={styles.shopKickerIcon} aria-hidden="true">
-              <BagIcon />
-            </span>
-            Boutique &amp; Academy &middot; 4 programmes
+    <section className={s.shop} aria-labelledby="shop-heading">
+      <div className={`${s.chapterMark} mono`}>
+        <span className={s.cNum}>Ch.10</span>
+        <span className={s.cSep}>/</span>
+        <span className={s.cLabel}>Boutique &amp; Academy</span>
+      </div>
+
+      {/* ═══ Section intro ═══ */}
+      <header className={s.sectionHead}>
+        <div className={s.sectionLabel}>
+          <span className={s.sectionKicker}>
+            <span className={s.sectionKickerDot} aria-hidden="true" />
+            Boutique &amp; Academy &middot; 7 produits
           </span>
-          <h2 id="shop-heading" className={styles.shopTitle}>
-            Prolonger la lecture, <em>en pratique</em>.
+          <h2 id="shop-heading" className={s.sectionTitle}>
+            Prolonger la lecture, <em>en pratique.</em>
           </h2>
-          <p className={styles.shopDeck}>
+          <p className={s.sectionDeck}>
             Des kits, des masterclass, des guides produits par la r&eacute;dac &mdash;
-            pour ceux qui veulent aller plus loin que la lecture.
-            Aucun interm&eacute;diaire, aucun abonnement cach&eacute;&nbsp;: vous achetez, vous gardez.
+            pour ceux qui veulent aller plus loin. Aucun interm&eacute;diaire, aucun
+            abonnement cach&eacute;.
           </p>
         </div>
-        <a className={styles.shopAll} href="/boutique" aria-label="Voir toute la boutique">
-          Voir toute la boutique
-          <span className={styles.shopAllArrow} aria-hidden="true">&rarr;</span>
+        <a className={s.sectionAll} href="/boutique" aria-label="Voir toute la boutique">
+          Toute la boutique
+          <span className={s.sectionAllArrow} aria-hidden="true">&rarr;</span>
         </a>
       </header>
 
-      {/* ---- Grille 4 produits ---- */}
-      <div className={styles.shopGrid}>
-
-        {/* Kit Introspection -- Gratuit (featured) */}
-        <article
-          className={`${styles.shopCard} ${styles.shopCardFree}`}
-          itemScope
-          itemType="https://schema.org/Product"
-          style={{ "--cat-color": "#7B5CD6", "--cat-dark": "#4A2FA8" } as React.CSSProperties}
-        >
-          <a href="/boutique/kit-introspection" className={styles.shopCardLink} itemProp="url">
-            <figure className={styles.shopCardVisual}>
-              <span className={styles.shopCardVisualBg} aria-hidden="true" />
-              <span className={styles.shopCardVisualMark} aria-hidden="true">
-                <CirclesMark />
-              </span>
-              <span className={`${styles.shopCardBadge} ${styles.shopCardBadgeFree}`}>
-                <StarSmall />
-                Gratuit
-              </span>
-            </figure>
-
-            <div className={styles.shopCardBody}>
-              <span className={styles.shopCardType} itemProp="category">Kit &middot; 24 pages</span>
-              <h3 className={styles.shopCardH} itemProp="name">
-                Kit d&apos;<em>introspection</em>.
-              </h3>
-              <p className={styles.shopCardDesc} itemProp="description">
-                Un cahier de 24 pages &agrave; t&eacute;l&eacute;charger, avec 30 exercices guid&eacute;s
-                pour commencer un vrai travail sur soi. Le point d&apos;entr&eacute;e id&eacute;al
-                avant d&apos;explorer nos formations payantes.
-              </p>
-              <ul className={styles.shopCardBenefits}>
-                <li><CheckIcon /> 30 exercices pratiques</li>
-                <li><CheckIcon /> PDF imprimable</li>
-                <li><CheckIcon /> T&eacute;l&eacute;chargement imm&eacute;diat</li>
-              </ul>
-              <div className={styles.shopCardFooter} itemProp="offers" itemScope itemType="https://schema.org/Offer">
-                <meta itemProp="price" content="0" />
-                <meta itemProp="priceCurrency" content="EUR" />
-                <meta itemProp="availability" content="https://schema.org/InStock" />
-                <span className={`${styles.shopCardPrice} ${styles.shopCardPriceFree}`}>Gratuit</span>
-                <span className={styles.shopCardCta}>
-                  T&eacute;l&eacute;charger
-                  <span className={styles.shopCardCtaArrow} aria-hidden="true">&rarr;</span>
-                </span>
-              </div>
-            </div>
+      {/* ═══ Academy ═══ */}
+      <div className={s.block}>
+        <div className={s.blockHead}>
+          <div className={s.blockLeft}>
+            <span className={s.blockDot} aria-hidden="true" />
+            <h3 className={s.blockTitle}>Academy</h3>
+            <span className={s.blockCount}>{COURSES.length} cours</span>
+          </div>
+          <a href="/academy" className={s.blockAll}>
+            Tous les cours
+            <span aria-hidden="true">&rarr;</span>
           </a>
-        </article>
-
-        {/* Stack des 3 programmes payants */}
-        <div className={styles.shopPaidStack}>
-
-          {/* Masterclass Storytelling */}
-          <article
-            className={`${styles.shopCard} ${styles.shopCardPaid}`}
-            itemScope
-            itemType="https://schema.org/Product"
-            style={{ "--cat-color": "#D64C90", "--cat-dark": "#A01A5F" } as React.CSSProperties}
-          >
-            <a href="/boutique/masterclass-storytelling" className={styles.shopCardLink} itemProp="url">
-              <figure className={`${styles.shopCardVisual} ${styles.shopCardVisualSm}`}>
-                <span className={styles.shopCardVisualBg} aria-hidden="true" />
-                <span className={styles.shopCardVisualMark} aria-hidden="true">
-                  <LinesMark />
-                </span>
-                <span className={`${styles.shopCardBadge} ${styles.shopCardBadgePromo}`}>
-                  &minus;40%
-                </span>
-              </figure>
-              <div className={styles.shopCardBody}>
-                <span className={styles.shopCardType}>Masterclass &middot; 3h</span>
-                <h3 className={`${styles.shopCardH} ${styles.shopCardHSm}`} itemProp="name">
-                  L&apos;art du <em>storytelling</em>.
-                </h3>
-                <p className={`${styles.shopCardDesc} ${styles.shopCardDescSm}`} itemProp="description">
-                  Structurer une histoire qui tient, donner envie d&apos;&eacute;couter
-                  jusqu&apos;au bout. Masterclass vid&eacute;o + workbook.
-                </p>
-                <div className={styles.shopCardFooter} itemProp="offers" itemScope itemType="https://schema.org/Offer">
-                  <meta itemProp="priceCurrency" content="EUR" />
-                  <meta itemProp="availability" content="https://schema.org/InStock" />
-                  <div className={styles.shopCardPrices}>
-                    <span className={styles.shopCardPriceStrike}>49&nbsp;&euro;</span>
-                    <span className={styles.shopCardPrice} itemProp="price" content="29">29&nbsp;&euro;</span>
-                  </div>
-                  <span className={styles.shopCardCta}>
-                    Voir le cours
-                    <span className={styles.shopCardCtaArrow} aria-hidden="true">&rarr;</span>
-                  </span>
+        </div>
+        <div className={s.courseGrid}>
+          {COURSES.map((c) => (
+            <article
+              key={c.id}
+              className={s.card}
+              style={{ "--c-color": c.color } as React.CSSProperties}
+            >
+              <a href={c.href} className={s.cardLink}>
+                <div className={s.cardTop}>
+                  <span className={s.cardFormat}>{c.format}</span>
+                  {c.badge && <span className={s.cardBadge}>{c.badge}</span>}
                 </div>
-              </div>
-            </a>
-          </article>
-
-          {/* Guide Mindset */}
-          <article
-            className={`${styles.shopCard} ${styles.shopCardPaid}`}
-            itemScope
-            itemType="https://schema.org/Product"
-            style={{ "--cat-color": "#5AA352", "--cat-dark": "#2A6F22" } as React.CSSProperties}
-          >
-            <a href="/boutique/guide-mindset" className={styles.shopCardLink} itemProp="url">
-              <figure className={`${styles.shopCardVisual} ${styles.shopCardVisualSm}`}>
-                <span className={styles.shopCardVisualBg} aria-hidden="true" />
-                <span className={styles.shopCardVisualMark} aria-hidden="true">
-                  <HeartMark />
-                </span>
-                <span className={`${styles.shopCardBadge} ${styles.shopCardBadgeNew}`}>
-                  Nouveau
-                </span>
-              </figure>
-              <div className={styles.shopCardBody}>
-                <span className={styles.shopCardType}>Guide &middot; 78 pages</span>
-                <h3 className={`${styles.shopCardH} ${styles.shopCardHSm}`} itemProp="name">
-                  Guide <em>mindset</em>.
-                </h3>
-                <p className={`${styles.shopCardDesc} ${styles.shopCardDescSm}`} itemProp="description">
-                  Douze exercices pour changer la fa&ccedil;on dont on se parle &agrave; soi.
-                  PDF + audio m&eacute;ditations guid&eacute;es.
-                </p>
-                <div className={styles.shopCardFooter} itemProp="offers" itemScope itemType="https://schema.org/Offer">
-                  <meta itemProp="priceCurrency" content="EUR" />
-                  <meta itemProp="availability" content="https://schema.org/InStock" />
-                  <div className={styles.shopCardPrices}>
-                    <span className={styles.shopCardPrice} itemProp="price" content="19">19&nbsp;&euro;</span>
+                <h4 className={s.cardH}>
+                  {c.title}<em>{c.titleEm}</em>.
+                </h4>
+                <p className={s.cardDesc}>{c.description}</p>
+                <footer className={s.cardFoot}>
+                  <div className={s.cardPrices}>
+                    {c.priceStrike && (
+                      <span className={s.cardPriceStrike}>{c.priceStrike}</span>
+                    )}
+                    <span className={s.cardPrice}>{c.price}</span>
                   </div>
-                  <span className={styles.shopCardCta}>
-                    Lire un extrait
-                    <span className={styles.shopCardCtaArrow} aria-hidden="true">&rarr;</span>
+                  <span className={s.cardCta}>
+                    {c.cta}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                      <path d="M5 12h14M13 5l7 7-7 7" />
+                    </svg>
                   </span>
-                </div>
-              </div>
-            </a>
-          </article>
-
-          {/* Programme Complet -- Best-seller */}
-          <article
-            className={`${styles.shopCard} ${styles.shopCardPaid} ${styles.shopCardHero}`}
-            itemScope
-            itemType="https://schema.org/Product"
-            style={{ "--cat-color": "#3E7DD6", "--cat-dark": "#1A4FA0" } as React.CSSProperties}
-          >
-            <a href="/boutique/programme-complet" className={styles.shopCardLink} itemProp="url">
-              <figure className={`${styles.shopCardVisual} ${styles.shopCardVisualSm}`}>
-                <span className={styles.shopCardVisualBg} aria-hidden="true" />
-                <span className={styles.shopCardVisualMark} aria-hidden="true">
-                  <CheckMark />
-                </span>
-                <span className={`${styles.shopCardBadge} ${styles.shopCardBadgeBestseller}`}>
-                  <BestsellerStar />
-                  Best-seller
-                </span>
-              </figure>
-              <div className={styles.shopCardBody}>
-                <span className={styles.shopCardType}>Pass int&eacute;gral &middot; Acc&egrave;s &agrave; vie</span>
-                <h3 className={`${styles.shopCardH} ${styles.shopCardHSm}`} itemProp="name">
-                  Programme <em>complet</em>.
-                </h3>
-                <p className={`${styles.shopCardDesc} ${styles.shopCardDescSm}`} itemProp="description">
-                  Tous nos guides et masterclass en un seul pass. Mises &agrave; jour
-                  &agrave; vie, communaut&eacute; priv&eacute;e, 2 live par mois avec la r&eacute;dac.
-                </p>
-                <div className={styles.shopCardFooter} itemProp="offers" itemScope itemType="https://schema.org/Offer">
-                  <meta itemProp="priceCurrency" content="EUR" />
-                  <meta itemProp="availability" content="https://schema.org/InStock" />
-                  <div className={styles.shopCardPrices}>
-                    <span className={styles.shopCardPriceStrike}>147&nbsp;&euro;</span>
-                    <span className={styles.shopCardPrice} itemProp="price" content="79">79&nbsp;&euro;</span>
-                  </div>
-                  <span className={styles.shopCardCta}>
-                    Tout d&eacute;bloquer
-                    <span className={styles.shopCardCtaArrow} aria-hidden="true">&rarr;</span>
-                  </span>
-                </div>
-              </div>
-            </a>
-          </article>
+                </footer>
+              </a>
+            </article>
+          ))}
         </div>
       </div>
 
-      {/* ---- Footer rassurance ---- */}
-      <footer className={styles.shopFooter}>
-        <div className={styles.shopAssurances}>
-          <div className={styles.shopAssurance}>
-            <ShieldIcon />
-            <span><strong>Paiement s&eacute;curis&eacute;</strong><br />Stripe &middot; TVA incluse</span>
+      {/* ═══ Boutique ═══ */}
+      <div className={s.block}>
+        <div className={s.blockHead}>
+          <div className={s.blockLeft}>
+            <span className={s.blockDot} aria-hidden="true" />
+            <h3 className={s.blockTitle}>Boutique</h3>
+            <span className={s.blockCount}>{PRODUCTS.length} produits</span>
           </div>
-          <div className={styles.shopAssurance}>
-            <BoxIcon />
-            <span><strong>Acc&egrave;s &agrave; vie</strong><br />Pas d&apos;abonnement cach&eacute;</span>
-          </div>
-          <div className={styles.shopAssurance}>
-            <DollarIcon />
-            <span><strong>Satisfait ou rembours&eacute;</strong><br />30 jours, sans question</span>
-          </div>
-          <div className={styles.shopAssurance}>
-            <ClockIcon />
-            <span><strong>T&eacute;l&eacute;chargement instantan&eacute;</strong><br />Tout est &agrave; vous en 30 sec</span>
-          </div>
+          <a href="/boutique" className={s.blockAll}>
+            Tous les produits
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <div className={s.prodGrid}>
+          {PRODUCTS.map((p) => (
+            <article
+              key={p.id}
+              className={s.card}
+              style={{ "--c-color": p.color } as React.CSSProperties}
+            >
+              <a href={p.href} className={s.cardLink}>
+                <div className={s.cardTop}>
+                  <span className={s.cardFormat}>{p.format}</span>
+                  {p.badge && <span className={s.cardBadge}>{p.badge}</span>}
+                </div>
+                <h4 className={s.cardH}>
+                  {p.title}<em>{p.titleEm}</em>.
+                </h4>
+                <p className={s.cardDesc}>{p.description}</p>
+                <footer className={s.cardFoot}>
+                  <span className={s.cardPrice}>{p.price}</span>
+                  <span className={s.cardCta}>
+                    {p.cta}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                      <path d="M5 12h14M13 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </footer>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* ═══ Assurances ═══ */}
+      <footer className={s.assurances}>
+        <div className={s.assurance}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M12 2l8 4v6c0 5-4 9-8 10-4-1-8-5-8-10V6z" /><path d="M9 12l2 2 4-4" />
+          </svg>
+          <span>Paiement s&eacute;curis&eacute;</span>
+        </div>
+        <div className={s.assuranceSep} aria-hidden="true" />
+        <div className={s.assurance}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M3 8l9-5 9 5v8l-9 5-9-5z" /><path d="M12 3v18" /><path d="M3 8l9 5 9-5" />
+          </svg>
+          <span>Acc&egrave;s &agrave; vie</span>
+        </div>
+        <div className={s.assuranceSep} aria-hidden="true" />
+        <div className={s.assurance}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M12 2v20" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14.5a3.5 3.5 0 0 1 0 7H7" />
+          </svg>
+          <span>Satisfait ou rembours&eacute;</span>
+        </div>
+        <div className={s.assuranceSep} aria-hidden="true" />
+        <div className={s.assurance}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+          </svg>
+          <span>T&eacute;l&eacute;chargement instantan&eacute;</span>
         </div>
       </footer>
     </section>

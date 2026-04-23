@@ -94,6 +94,7 @@ export default function IntroOverlay() {
 
     return () => {
       clearTimers();
+      document.body.classList.remove("intro-playing");
     };
   }, [clearTimers]);
 
@@ -130,6 +131,8 @@ export default function IntroOverlay() {
       ref={introRef}
       className={introClasses}
       aria-hidden="true"
+      onClick={doSkip}
+      role="presentation"
     >
       <div className={styles.introMono}>
         <span>Origines — Media Editorial</span>

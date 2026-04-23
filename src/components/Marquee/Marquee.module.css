@@ -36,15 +36,12 @@
   background: var(--dot-color, var(--ink));
 }
 
-/* Category dot colors */
-.psy::before { background: var(--c-psychologie) !important; }
-.art::before { background: var(--c-art) !important; }
-.voy::before { background: var(--c-voyage) !important; }
-.soc::before { background: var(--c-societe) !important; }
-.san::before { background: var(--c-sante) !important; }
-.tec::before { background: var(--c-tech) !important; }
-.car::before { background: var(--c-carriere) !important; }
-.spi::before { background: var(--c-spiritualite) !important; }
+/* Univers dot colors */
+.esprit::before { background: var(--c-esprit) !important; }
+.corps::before { background: var(--c-corps) !important; }
+.liens::before { background: var(--c-liens) !important; }
+.monde::before { background: var(--c-monde) !important; }
+.avenir::before { background: var(--c-avenir) !important; }
 
 @keyframes marquee {
   from { transform: translateX(0); }

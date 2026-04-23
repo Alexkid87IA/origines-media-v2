@@ -1,215 +1,268 @@
-import styles from "./Voix.module.css";
+import s from "./Voix.module.css";
 
-/* ── Data ── */
+/* ------------------------------------------------------------------ */
+/*  Data — histoires publiées                                          */
+/* ------------------------------------------------------------------ */
 
-interface SecondaryCard {
+interface Story {
   href: string;
-  category: string;
-  readtime: string;
-  quote: React.ReactNode;
+  img: string;
+  quote: string;
+  quoteEm: string;
+  quoteSuffix: string;
   author: string;
+  age: number;
+  category: string;
+  readTime: string;
   date: string;
   datetime: string;
-  catColor: string;
-  catDark: string;
 }
 
-const SECONDARY_CARDS: SecondaryCard[] = [
+interface Theme {
+  id: string;
+  name: string;
+  count: number;
+  color: string;
+}
+
+const THEMES: Theme[] = [
+  { id: "emotions-bien-etre", name: "Émotions & Bien-être", count: 84, color: "#E6594F" },
+  { id: "developpement", name: "Développement", count: 62, color: "#2E9B74" },
+  { id: "parcours-resilience", name: "Parcours & Résilience", count: 71, color: "#5A66D6" },
+  { id: "relations-famille", name: "Relations & Famille", count: 58, color: "#E67839" },
+  { id: "sante-mentale", name: "Santé mentale", count: 47, color: "#2E94B5" },
+  { id: "epreuves-inspiration", name: "Épreuves & Inspiration", count: 90, color: "#7B5CD6" },
+];
+
+const FEATURED: Story = {
+  href: "/histoire/la-lettre-que-j-ai-jamais-envoyee",
+  img: "/histoires/histoire_relations_famille.png",
+  quote: "J'ai écrit cette lettre à 22 ans. Je ne l'ai postée qu'à 34. ",
+  quoteEm: "Et ma mère ne l'a jamais lue.",
+  quoteSuffix: "",
+  author: "Mathilde",
+  age: 34,
+  category: "Relations & Famille",
+  readTime: "12 min",
+  date: "Il y a 2 jours",
+  datetime: "2026-04-21",
+};
+
+const STORIES: Story[] = [
   {
     href: "/histoire/procrastination-honte",
-    category: "Émotions & Bien-être",
-    readtime: "7 min",
-    quote: (
-      <>
-        Ce n&rsquo;est pas la paresse. C&rsquo;est la <em>honte</em>. Et je ne l&rsquo;ai
-        compris qu&rsquo;à 38 ans, en thérapie.
-      </>
-    ),
-    author: "Sarah, 38 ans",
+    img: "/histoires/histoire_emotions_bienetre.png",
+    quote: "Ce n'est pas la paresse. C'est la ",
+    quoteEm: "honte",
+    quoteSuffix: ". Et je ne l'ai compris qu'à 38 ans, en thérapie.",
+    author: "Sarah",
+    age: 38,
+    category: "Émotions",
+    readTime: "7 min",
     date: "Hier",
-    datetime: "2026-04-20",
-    catColor: "#7B5CD6",
-    catDark: "#4A2FA8",
+    datetime: "2026-04-22",
   },
   {
     href: "/histoire/partir-seul-a-50",
-    category: "Parcours & Résilience",
-    readtime: "9 min",
-    quote: (
-      <>
-        À 52 ans, après le divorce, j&rsquo;ai vendu la maison.
-        Je suis partie <em>seule</em>. Et quelque chose s&rsquo;est réparé.
-      </>
-    ),
-    author: "Hélène, 52 ans",
+    img: "/histoires/histoire_parcours_resilience.png",
+    quote: "À 52 ans, après le divorce, j'ai vendu la maison. Je suis partie ",
+    quoteEm: "seule",
+    quoteSuffix: ". Et quelque chose s'est réparé.",
+    author: "Hélène",
+    age: 52,
+    category: "Parcours",
+    readTime: "9 min",
     date: "Il y a 4 jours",
-    datetime: "2026-04-17",
-    catColor: "#2E9B74",
-    catDark: "#0A6848",
+    datetime: "2026-04-19",
   },
   {
     href: "/histoire/la-depression-de-mon-frere",
+    img: "/histoires/histoire_sante_mentale.png",
+    quote: "Mon frère ne parle presque plus. Je ne sais plus comment ",
+    quoteEm: "entrer",
+    quoteSuffix: " dans sa chambre — alors j'ai décidé d'écrire.",
+    author: "Théo",
+    age: 29,
     category: "Santé mentale",
-    readtime: "11 min",
-    quote: (
-      <>
-        Mon frère ne parle presque plus. Je ne sais plus comment{" "}
-        <em>entrer</em> dans sa chambre — alors j&rsquo;ai décidé d&rsquo;écrire.
-      </>
-    ),
-    author: "Théo, 29 ans",
+    readTime: "11 min",
     date: "Il y a 6 jours",
-    datetime: "2026-04-15",
-    catColor: "#2E94B5",
-    catDark: "#0A6383",
+    datetime: "2026-04-17",
   },
 ];
 
-interface ThemeChip {
-  href: string;
-  label: string;
-  count: number;
-  chipColor: string;
-}
-
-const THEME_CHIPS: ThemeChip[] = [
-  { href: "/histoires?categorie=emotions", label: "Émotions & Bien-être", count: 94, chipColor: "#7B5CD6" },
-  { href: "/histoires?categorie=developpement", label: "Développement", count: 78, chipColor: "#5AA352" },
-  { href: "/histoires?categorie=parcours", label: "Parcours & Résilience", count: 67, chipColor: "#2E9B74" },
-  { href: "/histoires?categorie=relations", label: "Relations & Famille", count: 109, chipColor: "#C99B1E" },
-  { href: "/histoires?categorie=sante", label: "Santé mentale", count: 41, chipColor: "#2E94B5" },
-  { href: "/histoires?categorie=epreuves", label: "Épreuves & Inspiration", count: 23, chipColor: "#5A66D6" },
-];
-
-/* ── Component ── */
+/* ------------------------------------------------------------------ */
+/*  Component (server — no "use client")                               */
+/* ------------------------------------------------------------------ */
 
 export default function Voix() {
   return (
-    <section className={styles.voix} aria-labelledby="voix-heading">
+    <section className={s.voix} aria-labelledby="voix-heading">
+      <div className={`${s.chapterMark} mono`}>
+        <span className={s.cNum}>Ch.07</span>
+        <span className={s.cSep}>/</span>
+        <span className={s.cLabel}>Vos histoires</span>
+      </div>
 
-      <header className={styles.voixHead}>
-        <div className={styles.voixLabel}>
-          <span className={styles.voixKicker}>
-            <span className={styles.voixKickerDot} aria-hidden="true" />
-            Vos histoires &middot; 412 publiées
+      {/* ═══ Section intro ═══ */}
+      <header className={s.sectionHead}>
+        <div className={s.sectionLabel}>
+          <span className={s.sectionKicker}>
+            <span className={s.sectionKickerDot} aria-hidden="true" />
+            Vos histoires &middot; 412 publi&eacute;es
           </span>
-          <h2 id="voix-heading" className={styles.voixTitle}>
-            La parole est <em>à vous</em>.
+          <h2 id="voix-heading" className={s.sectionTitle}>
+            Vous avez une histoire<br />
+            <em>qui m&eacute;rite d&rsquo;&ecirc;tre entendue.</em>
           </h2>
-          <p className={styles.voixDeck}>
-            Des récits écrits par des lecteurs, publiés avec eux.
-            Des voix qui se ressemblent, qui se cherchent, qui se reconnaissent.
+          <p className={s.sectionDeck}>
+            Un r&eacute;cit, un t&eacute;moignage, un moment-pivot. Quelque chose que vous
+            n&rsquo;avez jamais dit &agrave; voix haute. On vous lit, on vous appelle, et
+            si l&rsquo;histoire le demande &mdash; on la publie avec vous.
           </p>
         </div>
-        <a className={styles.voixAll} href="/histoires" aria-label="Parcourir toutes les histoires">
+        <a className={s.sectionAll} href="/histoires" aria-label="Toutes les histoires">
           Toutes les histoires
-          <span className={styles.voixAllArrow} aria-hidden="true">&rarr;</span>
+          <span className={s.sectionAllArrow} aria-hidden="true">&rarr;</span>
         </a>
       </header>
 
-      {/* ====== FEATURED : 1 grande citation magazine ====== */}
+      {/* ═══ Theme chips ═══ */}
+      <nav className={s.themes} aria-label="Th&egrave;mes d&rsquo;histoires">
+        {THEMES.map((t) => (
+          <a
+            key={t.id}
+            href={`/histoires/${t.id}`}
+            className={s.theme}
+            style={{ "--t-color": t.color } as React.CSSProperties}
+          >
+            <span className={s.themeDot} aria-hidden="true" />
+            <span className={s.themeName}>{t.name}</span>
+            <span className={s.themeCount}>{t.count}</span>
+          </a>
+        ))}
+      </nav>
+
+      {/* ═══ Featured story ═══ */}
       <article
-        className={styles.voixFeatured}
+        className={s.featured}
         itemScope
-        itemType="https://schema.org/SocialMediaPosting"
-        style={{ "--cat-color": "#C99B1E", "--cat-dark": "#8A6700" } as React.CSSProperties}
+        itemType="https://schema.org/Article"
       >
-        <a href="/histoire/la-lettre-que-j-ai-jamais-envoyee" className={styles.voixFeaturedLink} itemProp="url">
-          <div className={styles.voixFeaturedStamp}>
-            <span className={styles.voixFeaturedStampLabel}>Histoire de la semaine</span>
-            <span className={styles.voixFeaturedStampNum}>N&deg; 412</span>
+        <a href={FEATURED.href} className={s.featLink} itemProp="url">
+          <div className={s.featImgWrap}>
+            <img
+              src={FEATURED.img}
+              alt={`Histoire de ${FEATURED.author}`}
+              className={s.featImg}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className={s.featBadge}>Histoire de la semaine</span>
           </div>
 
-          <blockquote className={styles.voixFeaturedQuote}>
-            <span className={styles.voixFeaturedMark} aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M7 7c-2 0-4 1-4 4v6h6v-6H6c0-1.5.5-2 1.5-3zm10 0c-2 0-4 1-4 4v6h6v-6h-3c0-1.5.5-2 1.5-3z" />
-              </svg>
-            </span>
-            <p className={styles.voixFeaturedText} itemProp="headline">
-              J&rsquo;ai écrit cette lettre à 22 ans. Je ne l&rsquo;ai postée qu&rsquo;à <em>34</em>.
-              Et ma mère ne l&rsquo;a jamais lue.
-            </p>
-          </blockquote>
-
-          <footer className={styles.voixFeaturedFoot}>
-            <div className={styles.voixFeaturedAuthor}>
-              <span className={styles.voixFeaturedAuthorLine} />
-              <cite className={styles.voixFeaturedAuthorName} itemProp="author" itemScope itemType="https://schema.org/Person">
-                <span itemProp="name">Mathilde, 34 ans</span>
-              </cite>
-            </div>
-            <div className={styles.voixFeaturedMeta}>
-              <span className={styles.voixChip} itemProp="articleSection">Relations &amp; Famille</span>
-              <span className={styles.voixMetaSep} aria-hidden="true">&middot;</span>
-              <time itemProp="datePublished" dateTime="2026-04-19">Publiée il y a 2 jours</time>
-              <span className={styles.voixMetaSep} aria-hidden="true">&middot;</span>
-              <span>12 min de lecture</span>
-            </div>
-            <span className={styles.voixFeaturedCta}>
-              Lire l&rsquo;histoire complète
-              <span className={styles.voixFeaturedCtaArrow} aria-hidden="true">&rarr;</span>
-            </span>
-          </footer>
+          <div className={s.featBody}>
+            <span className={s.featCategory}>{FEATURED.category}</span>
+            <blockquote className={s.featQuote}>
+              <span className={s.featQuoteMark} aria-hidden="true">&ldquo;</span>
+              <p className={s.featQuoteText} itemProp="headline">
+                {FEATURED.quote}<em>{FEATURED.quoteEm}</em>{FEATURED.quoteSuffix}
+              </p>
+            </blockquote>
+            <footer className={s.featFoot}>
+              <div className={s.featAuthor}>
+                <span className={s.featAuthorLine} aria-hidden="true" />
+                <cite itemProp="author">{FEATURED.author}, {FEATURED.age} ans</cite>
+              </div>
+              <div className={s.featMeta}>
+                <time itemProp="datePublished" dateTime={FEATURED.datetime}>{FEATURED.date}</time>
+                <span className={s.featMetaSep}>&middot;</span>
+                <span>{FEATURED.readTime}</span>
+              </div>
+              <span className={s.featCta}>
+                Lire l&rsquo;histoire
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            </footer>
+          </div>
         </a>
       </article>
 
-      {/* ====== 3 CITATIONS SECONDAIRES ====== */}
-      <div className={styles.voixRowHead}>
-        <h3 className={styles.voixRowTitle}>Également cette semaine</h3>
-        <span className={styles.voixRowCount}>3 voix sur 412</span>
+      {/* ═══ Grid — 3 stories ═══ */}
+      <div className={s.grid}>
+        {STORIES.map((story) => (
+          <article
+            key={story.href}
+            className={s.card}
+            itemScope
+            itemType="https://schema.org/Article"
+          >
+            <a href={story.href} className={s.cardLink} itemProp="url">
+              <div className={s.cardImgWrap}>
+                <img
+                  src={story.img}
+                  alt={`Histoire de ${story.author}`}
+                  className={s.cardImg}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className={s.cardBody}>
+                <span className={s.cardCategory}>{story.category}</span>
+                <blockquote className={s.cardQuote}>
+                  <p className={s.cardQuoteText} itemProp="headline">
+                    {story.quote}<em>{story.quoteEm}</em>{story.quoteSuffix}
+                  </p>
+                </blockquote>
+                <footer className={s.cardFoot}>
+                  <span className={s.cardAuthorLine} aria-hidden="true" />
+                  <cite className={s.cardAuthor} itemProp="author">
+                    {story.author}, {story.age} ans
+                  </cite>
+                  <span className={s.cardFootSep}>&middot;</span>
+                  <time dateTime={story.datetime}>{story.date}</time>
+                </footer>
+              </div>
+            </a>
+          </article>
+        ))}
       </div>
 
-      <ul className={styles.voixGrid} aria-label="Autres histoires de la semaine">
-        {SECONDARY_CARDS.map((card) => (
-          <li
-            key={card.href}
-            className={styles.voixCard}
-            itemScope
-            itemType="https://schema.org/SocialMediaPosting"
-            style={{ "--cat-color": card.catColor, "--cat-dark": card.catDark } as React.CSSProperties}
-          >
-            <a href={card.href} className={styles.voixCardLink} itemProp="url">
-              <div className={styles.voixCardMeta}>
-                <span className={styles.voixChip} itemProp="articleSection">{card.category}</span>
-                <span className={styles.voixCardReadtime}>{card.readtime}</span>
-              </div>
-              <blockquote className={styles.voixCardQuote}>
-                <p className={styles.voixCardText} itemProp="headline">
-                  {card.quote}
-                </p>
-              </blockquote>
-              <footer className={styles.voixCardFoot}>
-                <span className={styles.voixCardAuthorLine} />
-                <span className={styles.voixCardAuthor} itemProp="author" itemScope itemType="https://schema.org/Person">
-                  <span itemProp="name">{card.author}</span>
-                </span>
-                <span className={styles.voixMetaSep} aria-hidden="true">&middot;</span>
-                <time itemProp="datePublished" dateTime={card.datetime}>{card.date}</time>
-              </footer>
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      {/* ====== SUB-NAV : 6 thématiques en chips ====== */}
-      <nav className={styles.voixThemes} aria-label="Parcourir par thématique">
-        <span className={styles.voixThemesLabel}>Parcourir par thématique</span>
-        <div className={styles.voixThemesChips}>
-          {THEME_CHIPS.map((chip) => (
-            <a
-              key={chip.href}
-              href={chip.href}
-              className={styles.voixThemeChip}
-              style={{ "--chip-color": chip.chipColor } as React.CSSProperties}
-            >
-              <span className={styles.voixThemeChipDot} />
-              {chip.label}
-              <span className={styles.voixThemeChipCount}>{chip.count}</span>
-            </a>
-          ))}
+      {/* ═══ Submit pitch ═══ */}
+      <div className={s.submit}>
+        <div className={s.submitLeft}>
+          <h3 className={s.submitTitle}>
+            Racontez <em>la v&ocirc;tre.</em>
+          </h3>
+          <p className={s.submitDesc}>
+            10 minutes suffisent. Aucune forme impos&eacute;e. Anonyme ou sign&eacute;
+            &mdash; vous d&eacute;cidez.
+          </p>
         </div>
-      </nav>
+
+        <ol className={s.submitSteps}>
+          <li className={s.submitStep}>
+            <span className={s.submitStepNum}>01</span>
+            <span className={s.submitStepLabel}>Vous &eacute;crivez</span>
+          </li>
+          <li className={s.submitStep}>
+            <span className={s.submitStepNum}>02</span>
+            <span className={s.submitStepLabel}>On vous lit</span>
+          </li>
+          <li className={s.submitStep}>
+            <span className={s.submitStepNum}>03</span>
+            <span className={s.submitStepLabel}>On publie ensemble</span>
+          </li>
+        </ol>
+
+        <a href="/share-story" className={s.submitCta}>
+          Raconter mon histoire
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
     </section>
   );
 }

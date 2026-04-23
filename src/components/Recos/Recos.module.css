@@ -1,4 +1,4 @@
-/* ===== Section 09 — Recommandations culturelles ===== */
+/* ===== Ch.09 — Recos ===== */
 
 .recos {
   margin-top: 96px;
@@ -6,8 +6,23 @@
   z-index: 2;
 }
 
-/* Header */
-.recosHead {
+/* ── Chapter mark ── */
+.chapterMark {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 32px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stone500);
+}
+.cNum { font-weight: 700; color: var(--ink); }
+.cSep { opacity: 0.35; }
+.cLabel { font-weight: 400; }
+
+/* ── Section intro ── */
+.sectionHead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
@@ -16,8 +31,8 @@
   padding-bottom: 24px;
   border-bottom: 1px solid var(--ink);
 }
-.recosLabel { max-width: 62ch; }
-.recosKicker {
+.sectionLabel { max-width: 62ch; }
+.sectionKicker {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -29,11 +44,13 @@
   color: var(--stone700);
   margin-bottom: 18px;
 }
-.recosKickerStars {
-  display: inline-flex;
-  color: var(--ink);
+.sectionKickerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
 }
-.recosTitle {
+.sectionTitle {
   font-family: var(--display);
   font-weight: 900;
   font-size: clamp(30px, 4vw, 52px);
@@ -43,14 +60,13 @@
   margin: 0;
   text-wrap: balance;
 }
-.recosTitle em {
+.sectionTitle em {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 500;
   letter-spacing: -0.015em;
-  color: var(--ink);
 }
-.recosDeck {
+.sectionDeck {
   font-family: var(--body);
   font-size: 15px;
   line-height: 1.55;
@@ -58,7 +74,7 @@
   margin: 18px 0 0;
   max-width: 56ch;
 }
-.recosAll {
+.sectionAll {
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -71,44 +87,107 @@
   transition: color 0.2s ease;
   white-space: nowrap;
 }
-.recosAll:hover { color: var(--ink); }
-.recosAllArrow { transition: transform 0.3s ease; display: inline-block; }
-.recosAll:hover .recosAllArrow { transform: translateX(4px); }
-
-/* ===== Featured coup de coeur ===== */
-.recoFeatured {
-  margin-bottom: 56px;
+.sectionAll:hover { color: var(--ink); }
+.sectionAllArrow {
+  transition: transform 0.3s ease;
+  display: inline-block;
 }
-.recoFeaturedLink {
+.sectionAll:hover .sectionAllArrow {
+  transform: translateX(4px);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Category navigation — 10 chips
+   ══════════════════════════════════════════════════════════════ */
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 44px;
+}
+.cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--pure);
+  border: 1px solid var(--stone100);
+  text-decoration: none;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.cat:hover {
+  border-color: var(--cat-color, var(--ink));
+  background: var(--stone50);
+  transform: translateY(-1px);
+}
+.catDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cat-color, var(--ink));
+  flex-shrink: 0;
+}
+.catName {}
+.catCount {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--stone500);
+  padding-left: 6px;
+  border-left: 1px solid var(--stone100);
+  margin-left: 2px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.cat:hover .catCount {
+  color: var(--cat-color, var(--ink));
+  border-left-color: var(--cat-color, var(--ink));
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Featured coup de coeur
+   ══════════════════════════════════════════════════════════════ */
+.featured {
+  margin-bottom: 40px;
+}
+.featLink {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-columns: 1fr 1.3fr;
   gap: 48px;
   align-items: center;
   text-decoration: none;
   color: inherit;
 }
-.recoFeaturedVisual {
-  margin: 0;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-  background: var(--stone50);
-  position: relative;
-  border: 1px solid rgba(10,10,10,0.08);
-}
-.recoFeaturedVisual img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
-}
-.recoFeatured:hover .recoFeaturedVisual img { transform: scale(1.03); }
 
-/* Badge coup de coeur coin haut-gauche */
-.recoFeaturedBadge {
+/* Image */
+.featImgWrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--stone50);
+  border: 1px solid rgba(10, 10, 10, 0.08);
+}
+.featImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.featLink:hover .featImg {
+  transform: scale(1.03);
+}
+.featBadge {
   position: absolute;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   padding: 10px 14px;
   background: var(--paper);
-  color: var(--cat-dark, var(--ink));
+  color: #A01A5F;
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 500;
@@ -118,43 +197,24 @@
   align-items: center;
   gap: 8px;
   z-index: 2;
-  border-right: 1px solid rgba(10,10,10,0.08);
-  border-bottom: 1px solid rgba(10,10,10,0.08);
+  border-right: 1px solid rgba(10, 10, 10, 0.08);
+  border-bottom: 1px solid rgba(10, 10, 10, 0.08);
 }
-.recoFeaturedBadge svg { flex-shrink: 0; }
 
-.recoFeaturedBody {
+/* Body */
+.featBody {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
-.recoFeaturedMeta {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.recoChip {
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--paper);
-  background: var(--cat-color, var(--ink));
-  padding: 4px 9px;
-}
-.recoType {
+.featCategory {
   font-family: var(--mono);
   font-size: 10px;
+  font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--cat-dark, var(--stone500));
-  border-bottom: 1.5px solid var(--cat-dark, var(--stone500));
-  padding-bottom: 2px;
 }
-
-.recoFeaturedH {
+.featH {
   font-family: var(--display);
   font-weight: 900;
   font-size: 34px;
@@ -163,17 +223,13 @@
   color: var(--ink);
   margin: 0;
   text-wrap: balance;
-  transition: color 0.3s ease;
 }
-.recoFeaturedH em {
+.featH em {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 500;
-  color: var(--ink);
 }
-.recoFeatured:hover .recoFeaturedH { color: var(--cat-dark, var(--ink)); }
-
-.recoFeaturedDeck {
+.featExcerpt {
   font-family: var(--body);
   font-size: 15px;
   line-height: 1.6;
@@ -181,8 +237,7 @@
   margin: 0;
   max-width: 54ch;
 }
-
-.recoFeaturedFooter {
+.featFoot {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
@@ -193,141 +248,96 @@
   text-transform: uppercase;
   color: var(--stone500);
 }
-.recoRating {
+.featReviewer { color: var(--stone500); }
+.featReviewer strong { color: var(--ink); font-weight: 600; }
+.featMetaSep { opacity: 0.45; }
+.featCta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: var(--cat-dark, var(--ink));
-}
-.recoRatingStars {
-  display: inline-flex;
-  gap: 1px;
-}
-.recoRatingLabel {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  gap: 8px;
   color: var(--ink);
-}
-.recoMetaSep { opacity: 0.45; color: var(--stone500); }
-.recoReviewer { color: var(--stone500); }
-
-.recoFeaturedCta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--mono);
-  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--cat-dark, var(--ink));
-  padding: 8px 0 6px;
-  border-bottom: 1.5px solid var(--cat-dark, var(--ink));
-  align-self: flex-start;
+  margin-left: auto;
+  padding-left: 12px;
+  border-left: 1px solid var(--stone200);
   transition: gap 0.3s ease;
 }
-.recoFeaturedCtaArrow { display: inline-block; transition: transform 0.3s ease; }
-.recoFeatured:hover .recoFeaturedCta { gap: 14px; }
-.recoFeatured:hover .recoFeaturedCtaArrow { transform: translateX(4px); }
-
-/* ===== Sub-header ===== */
-.recosSecondaryHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 28px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--stone100);
+.featLink:hover .featCta { gap: 12px; }
+.featCta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s ease;
 }
-.recosSecondaryTitle {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin: 0;
-}
-.recosSecondaryCount {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--stone500);
+.featLink:hover .featCta svg {
+  transform: translateX(3px);
 }
 
-/* ===== Grille 3 recos ===== */
-.recosGrid {
+/* ══════════════════════════════════════════════════════════════
+   3-card grid
+   ══════════════════════════════════════════════════════════════ */
+.grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  margin-bottom: 56px;
+  gap: 24px;
 }
-.recoCard { position: relative; }
-.recoCardLink {
-  display: block;
+.card { position: relative; }
+.cardLink {
+  display: flex;
+  flex-direction: column;
   text-decoration: none;
   color: inherit;
   background: var(--pure);
   border: 1px solid var(--stone100);
-  overflow: hidden;
-  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.3, 0, 0.2, 1);
   height: 100%;
-}
-.recoCardLink:hover {
-  border-color: var(--cat-dark, var(--ink));
-  transform: translateY(-3px);
-}
-.recoCardVisual {
-  position: relative;
-  margin: 0;
-  aspect-ratio: 4/3;
   overflow: hidden;
-  background: var(--stone50);
-  border-bottom: 1px solid var(--stone100);
+  transition: border-color 0.3s ease, box-shadow 0.35s ease;
 }
-.recoCardVisual img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+.cardLink:hover {
+  border-color: var(--stone300);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
 }
-.recoCardLink:hover .recoCardVisual img { transform: scale(1.04); }
 
-/* Tag type coin bas-gauche sur visual */
-.recoCardTypeTag {
+/* Card image */
+.cardImgWrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--stone50);
+}
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.cardLink:hover .cardImg {
+  transform: scale(1.04);
+}
+.cardType {
   position: absolute;
-  bottom: 10px; left: 10px;
-  padding: 5px 9px;
+  bottom: 10px;
+  left: 10px;
+  padding: 5px 10px;
   font-family: var(--mono);
   font-size: 9px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--paper);
-  background: var(--cat-dark, rgba(10,10,10,0.85));
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   backdrop-filter: blur(4px);
   z-index: 2;
 }
 
-.recoCardBody {
-  padding: 18px 20px 20px;
+/* Card body */
+.cardBody {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 22px;
   gap: 10px;
 }
-.recoCardSeries {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--cat-dark, var(--stone500));
-}
-.recoCardH {
+.cardH {
   font-family: var(--display);
   font-weight: 700;
   font-size: 20px;
@@ -336,152 +346,103 @@
   color: var(--ink);
   margin: 0;
   text-wrap: balance;
-  transition: color 0.3s ease;
 }
-.recoCardH em {
+.cardH em {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 500;
 }
-.recoCardLink:hover .recoCardH { color: var(--cat-dark, var(--ink)); }
-.recoCardExcerpt {
+.cardExcerpt {
   font-family: var(--body);
   font-size: 14px;
   line-height: 1.5;
   color: var(--stone700);
   margin: 0;
 }
-.recoCardFooter {
+.cardFoot {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
   font-family: var(--mono);
   font-size: 10px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--stone500);
   margin-top: auto;
-  padding-top: 6px;
-}
-
-/* ===== Types chips ===== */
-.recosTypes {
-  padding-top: 32px;
+  padding-top: 12px;
   border-top: 1px solid var(--stone100);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }
-.recosTypesLabel {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--stone500);
-}
-.recosTypesChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.recosTypeChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  font-family: var(--body);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
-  background: var(--pure);
-  border: 1px solid var(--stone100);
-  text-decoration: none;
-  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
-}
-.recosTypeChipDot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--chip-color, var(--ink));
-  flex-shrink: 0;
-}
-.recosTypeChipCount {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--stone500);
-  padding-left: 6px;
-  border-left: 1px solid var(--stone100);
-  margin-left: 2px;
-}
-.recosTypeChip:hover {
-  border-color: var(--chip-color, var(--ink));
-  background: var(--stone50);
-  transform: translateY(-1px);
-}
-.recosTypeChip:hover .recosTypeChipCount {
-  color: var(--chip-color, var(--ink));
-  border-left-color: var(--chip-color, var(--ink));
-}
+.cardFootSep { opacity: 0.45; }
 
-/* ====== RESPONSIVE ====== */
+/* ══════════════════════════════════════════════════════════════
+   Responsive
+   ══════════════════════════════════════════════════════════════ */
 
 @media (max-width: 1080px) {
-  .recoFeaturedLink { gap: 32px; }
-  .recoFeaturedH { font-size: 28px; }
-  .recosGrid { gap: 24px; }
-  .recoCardH { font-size: 18px; }
+  .featLink { gap: 32px; }
+  .featH { font-size: 28px; }
+  .grid { gap: 20px; }
+  .cardH { font-size: 18px; }
 }
 
 @media (max-width: 880px) {
-  .recosHead {
+  .sectionHead {
     grid-template-columns: 1fr;
     gap: 16px;
     align-items: start;
     margin-bottom: 32px;
     padding-bottom: 20px;
   }
-  .recoFeaturedLink {
+  .featLink {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .recoFeaturedVisual { aspect-ratio: 16/10; max-width: 420px; }
-  .recoFeaturedH { font-size: 26px; }
-  .recosGrid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .recosGrid .recoCard:nth-child(3) { grid-column: 1 / -1; max-width: 50%; margin: 0 auto; }
+  .featImgWrap { aspect-ratio: 16 / 10; max-width: 420px; }
+  .featH { font-size: 26px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .grid .card:nth-child(3) {
+    grid-column: 1 / -1;
+    max-width: 50%;
+  }
 }
 
 @media (max-width: 640px) {
   .recos { margin-top: 64px; }
-  .recoFeaturedLink { gap: 20px; }
-  .recoFeaturedVisual { max-width: 100%; aspect-ratio: 4/3; }
-  .recoFeaturedH { font-size: 24px; }
-  .recosGrid { grid-template-columns: 1fr; gap: 20px; margin-bottom: 40px; }
-  .recosGrid .recoCard:nth-child(3) { grid-column: auto; max-width: 100%; margin: 0; }
-  .recosTypesChips { gap: 6px; }
-  .recosTypeChip { font-size: 12px; padding: 8px 12px; }
+  .sectionTitle { font-size: clamp(24px, 6vw, 36px); }
+  .sectionDeck { font-size: 14px; }
+  .cats { gap: 6px; }
+  .cat { padding: 8px 12px; font-size: 10px; }
+  .featLink { gap: 20px; }
+  .featImgWrap { max-width: 100%; aspect-ratio: 4 / 3; }
+  .featH { font-size: 24px; }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .grid .card:nth-child(3) {
+    grid-column: auto;
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
-  .recosTitle { font-size: clamp(22px, 6vw, 32px); }
-  .recoFeaturedH { font-size: 22px; }
-  .recoFeaturedDeck { font-size: 14px; }
-  .recoCardBody { padding: 16px 18px 18px; }
-  .recoCardH { font-size: 16px; }
-}
-
-@media (max-width: 360px) {
-  .recosTitle { font-size: 20px !important; }
+  .sectionTitle { font-size: clamp(22px, 6vw, 30px); }
+  .cat { padding: 7px 10px; font-size: 10px; }
+  .catCount { font-size: 9px; }
+  .featH { font-size: 22px; }
+  .featExcerpt { font-size: 14px; }
+  .cardBody { padding: 16px 18px 18px; }
+  .cardH { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .recoFeaturedVisual img,
-  .recoCardVisual img,
-  .recoFeaturedCta,
-  .recosAllArrow,
-  .recoFeaturedCtaArrow,
-  .recoCardLink {
+  .featImg,
+  .cardImg,
+  .featCta,
+  .sectionAllArrow,
+  .cat,
+  .cardLink {
     transition: none !important;
   }
 }

@@ -1,169 +1,172 @@
 "use client";
 
+import { useState, useCallback, useRef } from "react";
 import Image from "next/image";
 import { useScrolled } from "@/hooks/useScrollDirection";
+import { UNIVERS } from "@/data/univers";
 import styles from "./SiteHeader.module.css";
 
-/* ---------- nav data ---------- */
+/* ---------- secondary nav with dropdowns ---------- */
+
 interface DropdownItem {
   href: string;
   label: string;
   color: string;
 }
 
-interface NavSection {
+interface SecondaryNav {
   href: string;
   label: string;
   num: string;
-  dataC: string;
-  colorClass: string;
+  hoverColor: string;
   dropdownLabel: string;
   allLabel: string;
   items: DropdownItem[];
 }
 
-const NAV_ITEMS: NavSection[] = [
+const SECONDARY: SecondaryNav[] = [
   {
     href: "/articles",
     label: "Articles",
     num: "01",
-    dataC: "articles",
-    colorClass: styles.navLinkArticles,
-    dropdownLabel: "Par univers",
+    hoverColor: "#7B5CD6",
+    dropdownLabel: "Par format",
     allLabel: "Tous les articles",
     items: [
-      { href: "/articles?verticale=psychologie", label: "Psychologie", color: "#7B5CD6" },
-      { href: "/articles?verticale=societe", label: "Societe", color: "#E67839" },
-      { href: "/articles?verticale=famille", label: "Famille", color: "#C99B1E" },
-      { href: "/articles?verticale=voyage", label: "Voyage", color: "#2E9B74" },
-      { href: "/articles?verticale=spiritualite", label: "Spiritualite", color: "#5A66D6" },
-      { href: "/articles?verticale=carriere", label: "Carriere", color: "#3E7DD6" },
-      { href: "/articles?verticale=art-creativite", label: "Art & Creativite", color: "#D64C90" },
-      { href: "/articles?verticale=sante", label: "Sante", color: "#5AA352" },
-      { href: "/articles?verticale=tech", label: "Tech", color: "#2E94B5" },
-      { href: "/articles?verticale=business", label: "Business", color: "#1EA0A3" },
+      { href: "/articles?format=recits", label: "Récits", color: "#7B5CD6" },
+      { href: "/articles?format=essais", label: "Essais", color: "#5A66D6" },
+      { href: "/articles?format=portraits", label: "Portraits", color: "#E67839" },
+      { href: "/articles?format=enquetes", label: "Enquêtes", color: "#2E94B5" },
+      { href: "/articles?format=immersions", label: "Immersions", color: "#2E9B74" },
+    ],
+  },
+  {
+    href: "/collections",
+    label: "Collections",
+    num: "02",
+    hoverColor: "#D64C90",
+    dropdownLabel: "Nos collections",
+    allLabel: "Toutes les collections",
+    items: [
+      { href: "/collections/le-divan", label: "Le Divan", color: "#7B5CD6" },
+      { href: "/collections/le-signal", label: "Le Signal", color: "#5AA352" },
+      { href: "/collections/la-lettre", label: "La Lettre", color: "#E67839" },
+      { href: "/collections/le-carnet", label: "Le Carnet", color: "#2E9B74" },
+      { href: "/collections/le-virage", label: "Le Virage", color: "#2E94B5" },
     ],
   },
   {
     href: "/videos",
-    label: "Videos",
-    num: "02",
-    dataC: "videos",
-    colorClass: styles.navLinkVideos,
+    label: "Vidéos",
+    num: "03",
+    hoverColor: "#2E94B5",
     dropdownLabel: "Par format",
-    allLabel: "Toutes les videos",
+    allLabel: "Toutes les vidéos",
     items: [
       { href: "/videos?format=reportages", label: "Reportages", color: "#2E94B5" },
-      { href: "/videos?format=temoignages", label: "Temoignages", color: "#7B5CD6" },
-      { href: "/videos?format=youtube", label: "Concept YouTube", color: "#E67839" },
+      { href: "/videos?format=documentaires", label: "Documentaires", color: "#7B5CD6" },
+      { href: "/videos?format=interviews", label: "Interviews", color: "#E67839" },
       { href: "/videos?format=shorts", label: "Shorts", color: "#D64C90" },
       { href: "/videos?format=live", label: "Live", color: "#5AA352" },
-      { href: "/videos?format=vlogs", label: "Vlogs", color: "#C99B1E" },
-      { href: "/videos?format=decryptages", label: "Decryptages", color: "#5A66D6" },
-      { href: "/videos?format=debats", label: "Debats", color: "#B04E15" },
-      { href: "/videos?format=portraits", label: "Portraits", color: "#1EA0A3" },
-      { href: "/videos?format=news", label: "News", color: "#3E7DD6" },
+      { href: "/videos/formats", label: "Nos formats", color: "#C99B1E" },
     ],
   },
   {
-    href: "/histoires",
-    label: "Histoires",
-    num: "03",
-    dataC: "histoires",
-    colorClass: styles.navLinkHistoires,
-    dropdownLabel: "Par thematique",
-    allLabel: "Toutes les histoires",
-    items: [
-      { href: "/histoires?categorie=emotions", label: "Emotions & Bien-etre", color: "#D64C90" },
-      { href: "/histoires?categorie=developpement", label: "Developpement", color: "#5AA352" },
-      { href: "/histoires?categorie=parcours", label: "Parcours & Resilience", color: "#7B5CD6" },
-      { href: "/histoires?categorie=relations", label: "Relations & Famille", color: "#C99B1E" },
-      { href: "/histoires?categorie=sante", label: "Sante mentale", color: "#2E94B5" },
-      { href: "/histoires?categorie=epreuves", label: "Epreuves & Inspiration", color: "#5A66D6" },
-    ],
-  },
-  {
-    href: "/immersions",
-    label: "Immersions",
+    href: "/guides",
+    label: "Guides",
     num: "04",
-    dataC: "immersions",
-    colorClass: styles.navLinkImmersions,
-    dropdownLabel: "Grands formats editoriaux",
-    allLabel: "Toutes les immersions",
+    hoverColor: "#E67839",
+    dropdownLabel: "Nos programmes",
+    allLabel: "Tous les guides",
     items: [
-      { href: "/immersions?type=enquetes", label: "Enquetes au long cours", color: "#B04E15" },
-      { href: "/immersions?type=portraits", label: "Portraits immersifs", color: "#7B5CD6" },
-      { href: "/immersions?type=essais", label: "Essais", color: "#5A66D6" },
-      { href: "/immersions?type=reportages", label: "Reportages de terrain", color: "#2E9B74" },
-      { href: "/immersions?type=confidences", label: "Confidences", color: "#C99B1E" },
+      { href: "/guides/masterclass", label: "Masterclass", color: "#D64C90" },
+      { href: "/guides/ateliers", label: "Ateliers", color: "#5A66D6" },
+      { href: "/guides/programmes", label: "Programmes", color: "#2E9B74" },
+      { href: "/guides/kits-gratuits", label: "Kits gratuits", color: "#5AA352" },
     ],
   },
   {
-    href: "/recommandations",
-    label: "Recos",
+    href: "/journal",
+    label: "Journal",
     num: "05",
-    dataC: "recos",
-    colorClass: styles.navLinkRecos,
-    dropdownLabel: "Par type",
-    allLabel: "Toutes les recos",
+    hoverColor: "#C99B1E",
+    dropdownLabel: "Vie du média",
+    allLabel: "Voir le journal",
     items: [
-      { href: "/recommandations?type=livre", label: "Livres", color: "#D64C90" },
-      { href: "/recommandations?type=film", label: "Films & Series", color: "#7B5CD6" },
-      { href: "/recommandations?type=musique", label: "Musique", color: "#5A66D6" },
-      { href: "/recommandations?type=podcast", label: "Podcasts", color: "#1EA0A3" },
-      { href: "/recommandations?type=reseaux-sociaux", label: "Reseaux sociaux", color: "#2E94B5" },
-      { href: "/recommandations?type=youtube", label: "YouTube", color: "#B04E15" },
-      { href: "/recommandations?type=activite", label: "Activites", color: "#5AA352" },
-      { href: "/recommandations?type=destination", label: "Destinations", color: "#3E7DD6" },
-      { href: "/recommandations?type=culture", label: "Culture", color: "#D64C90" },
-      { href: "/recommandations?type=produit", label: "Produits", color: "#C99B1E" },
+      { href: "/journal/lettre-du-dimanche", label: "La Lettre du dimanche", color: "#D64C90" },
+      { href: "/journal/question-de-la-semaine", label: "Question de la semaine", color: "#7B5CD6" },
+      { href: "/journal/sondages", label: "Sondages", color: "#2E94B5" },
+      { href: "/journal/calendrier", label: "Calendrier des parutions", color: "#E67839" },
     ],
   },
   {
     href: "/boutique",
     label: "Boutique",
     num: "06",
-    dataC: "boutique",
-    colorClass: styles.navLinkBoutique,
-    dropdownLabel: "Nos programmes",
+    hoverColor: "#5AA352",
+    dropdownLabel: "Nos produits",
     allLabel: "Voir la boutique",
     items: [
-      { href: "/boutique/kit-introspection", label: "Kit d'Introspection \u2014 Gratuit", color: "#5AA352" },
-      { href: "/boutique/masterclass-storytelling", label: "Masterclass Storytelling", color: "#E67839" },
+      { href: "/boutique/kit-introspection", label: "Kit d'Introspection — Gratuit", color: "#5AA352" },
       { href: "/boutique/guide-mindset", label: "Guide Mindset", color: "#7B5CD6" },
-      { href: "/boutique/programme-complet", label: "Programme Complet", color: "#D64C90" },
+      { href: "/boutique/carnet-origines", label: "Carnet Origines", color: "#A07850" },
+      { href: "/boutique/pack-affiches", label: "Pack Affiches", color: "#9B6B8D" },
     ],
   },
 ];
 
+const POPULAR_SEARCHES = [
+  "Développement personnel",
+  "Storytelling",
+  "Sommeil",
+  "Parentalité",
+  "Méditation",
+];
+
 export default function SiteHeader() {
   const scrolled = useScrolled();
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const headerClasses = [
-    styles.header,
-    scrolled ? styles.scrolled : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const openMega = useCallback(() => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setMegaOpen(true);
+  }, []);
+
+  const closeMega = useCallback(() => {
+    closeTimer.current = setTimeout(() => setMegaOpen(false), 150);
+  }, []);
+
+  const toggleSearch = useCallback(() => {
+    setSearchOpen((o) => {
+      if (!o) {
+        setMegaOpen(false);
+        requestAnimationFrame(() => searchRef.current?.focus());
+      }
+      return !o;
+    });
+  }, []);
 
   return (
-    <header className={headerClasses}>
+    <header
+      className={`${styles.header}${scrolled ? ` ${styles.scrolled}` : ""}`}
+    >
       <div className="container">
         <div className={styles.row}>
           {/* ---- Logo ---- */}
           <a href="#" className={styles.logo} aria-label="Origines — Accueil">
             <span className={styles.logoLockup} aria-hidden="true">
-              {/* State A: square logo */}
               <span className={`${styles.state} ${styles.stateSquare}`}>
                 <Image
                   src="/logos/logo-black.png"
                   alt=""
-                  width={44}
-                  height={44}
+                  width={64}
+                  height={64}
                   priority
                 />
               </span>
-              {/* State B: target O + wordmark */}
               <span className={`${styles.state} ${styles.stateTarget}`}>
                 <span className={styles.oMark}>
                   <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -174,27 +177,55 @@ export default function SiteHeader() {
                 <span className={styles.wordmark}>Origines</span>
               </span>
             </span>
-
-            <div className={styles.logoText}>
-              <span className={`${styles.sub} ${styles.subA}`} aria-hidden="true">
-                Media &middot; Edition quotidienne
-              </span>
-              <span className={`${styles.sub} ${styles.subB}`} aria-hidden="true">
-                Prod &middot; Videos hebdomadaires
-              </span>
-              <span className="sr-only">
-                Media, edition quotidienne. Prod, videos hebdomadaires.
-              </span>
-            </div>
           </a>
 
           {/* ---- Nav ---- */}
           <nav className={styles.nav} aria-label="Navigation principale">
-            {NAV_ITEMS.map((section) => (
-              <div key={section.dataC} className={styles.navItem}>
+            {/* Univers mega-menu trigger */}
+            <div
+              className={styles.megaTrigger}
+              onMouseEnter={openMega}
+              onMouseLeave={closeMega}
+            >
+              <button
+                type="button"
+                className={`${styles.megaBtn}${megaOpen ? ` ${styles.megaBtnActive}` : ""}`}
+                onClick={() => setMegaOpen((o) => !o)}
+                aria-expanded={megaOpen}
+                aria-controls="mega-univers"
+              >
+                <svg
+                  className={styles.megaIcon}
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <rect x="1" y="1" width="6" height="6" rx="1" />
+                  <rect x="9" y="1" width="6" height="6" rx="1" />
+                  <rect x="1" y="9" width="6" height="6" rx="1" />
+                  <rect x="9" y="9" width="6" height="6" rx="1" />
+                </svg>
+                Univers
+                <svg
+                  className={`${styles.megaChevron}${megaOpen ? ` ${styles.megaChevronOpen}` : ""}`}
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Secondary nav links with dropdowns */}
+            {SECONDARY.map((section) => (
+              <div key={section.num} className={styles.navItem}>
                 <a
                   href={section.href}
-                  className={`${styles.navLink} ${section.colorClass}`}
+                  className={styles.navLink}
+                  style={{ "--hover": section.hoverColor } as React.CSSProperties}
                 >
                   <span className={styles.num}>{section.num}</span>
                   {section.label}
@@ -226,7 +257,20 @@ export default function SiteHeader() {
 
           {/* ---- Actions ---- */}
           <div className={styles.headerActions}>
-            {/* Full CTA (desktop >= 1080px) */}
+            {/* Search */}
+            <button
+              className={`${styles.actionBtn}${searchOpen ? ` ${styles.actionBtnActive}` : ""}`}
+              type="button"
+              aria-label="Rechercher"
+              onClick={toggleSearch}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M16 16l5 5" />
+              </svg>
+            </button>
+
+            {/* CTA */}
             <button className={styles.cta} type="button">
               <span>Racontez votre histoire</span>
               <svg
@@ -239,43 +283,151 @@ export default function SiteHeader() {
               >
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
-              <span className={styles.kbd}>&#x21B5;</span>
             </button>
 
-            {/* Icon-only CTA (narrow screens < 1080px) */}
+            {/* CTA compact (tablet) */}
             <button
               className={styles.ctaIcon}
               type="button"
               aria-label="Racontez votre histoire"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                aria-hidden="true"
-              >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                 <path d="M16.5 3.5 20 7l-9.5 9.5L5 17l0.5-5.5 11-8Z" />
                 <path d="M14 6l3 3" />
               </svg>
             </button>
 
-            {/* Mobile menu (<= 880px) */}
+            {/* Mon compte */}
+            <div className={styles.accountWrap}>
+              <a href="/compte" className={styles.accountBtn}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21v-1a6 6 0 0 1 12 0v1" />
+                </svg>
+                <span className={styles.accountLabel}>Mon compte</span>
+                <svg className={styles.accountChevron} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </a>
+              <div className={styles.accountDropdown}>
+                <a href="/compte">Mon profil</a>
+                <a href="/compte/journales">Mes journales</a>
+                <a href="/compte/liste">Ma liste</a>
+                <a href="/compte/parametres">Param&egrave;tres</a>
+                <span className={styles.accountSep} />
+                <a href="/deconnexion" className={styles.accountLogout}>Se d&eacute;connecter</a>
+              </div>
+            </div>
+
+            {/* Menu burger (mobile) */}
             <button
               className={styles.menuBtn}
               type="button"
               aria-label="Ouvrir le menu"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                aria-hidden="true"
-              >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ---- Mega-menu ---- */}
+      <div
+        id="mega-univers"
+        className={`${styles.mega}${megaOpen ? ` ${styles.megaOpen}` : ""}`}
+        onMouseEnter={openMega}
+        onMouseLeave={closeMega}
+        aria-hidden={!megaOpen}
+      >
+        <div className="container">
+          <div className={styles.megaGrid}>
+            {UNIVERS.map((u) => (
+              <div
+                key={u.id}
+                className={styles.megaCol}
+                style={{ "--col-color": u.color } as React.CSSProperties}
+              >
+                <div className={styles.megaColAccent} aria-hidden="true" />
+                <a href={`/${u.id}`} className={styles.megaTitle}>
+                  <span
+                    className={styles.megaDot}
+                    style={{ background: u.color }}
+                    aria-hidden="true"
+                  />
+                  {u.name}
+                </a>
+                <p className={styles.megaTagline}>{u.tagline}</p>
+                <div className={styles.megaLinks}>
+                  {u.subtopics.map((st) => (
+                    <a
+                      key={st.slug}
+                      href={`/${u.id}/${st.slug}`}
+                      className={styles.megaLink}
+                    >
+                      {st.label}
+                    </a>
+                  ))}
+                </div>
+                <a href={`/${u.id}`} className={styles.megaAll}>
+                  Explorer {u.name.toLowerCase()}
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ---- Search overlay ---- */}
+      <div
+        className={`${styles.search}${searchOpen ? ` ${styles.searchOpen}` : ""}`}
+        aria-hidden={!searchOpen}
+      >
+        <div className="container">
+          <div className={styles.searchInner}>
+            <svg className={styles.searchIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M16 16l5 5" />
+            </svg>
+            <input
+              ref={searchRef}
+              type="search"
+              className={styles.searchInput}
+              placeholder="Rechercher un article, un sujet, un auteur…"
+              aria-label="Rechercher"
+              onKeyDown={(e) => e.key === "Escape" && setSearchOpen(false)}
+            />
+            <button
+              type="button"
+              className={styles.searchClose}
+              onClick={() => setSearchOpen(false)}
+              aria-label="Fermer la recherche"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+
+          <div className={styles.searchSuggestions}>
+            <span className={styles.searchSugLabel}>Recherches populaires</span>
+            <div className={styles.searchChips}>
+              {POPULAR_SEARCHES.map((s) => (
+                <a key={s} href={`/recherche?q=${encodeURIComponent(s)}`} className={styles.searchChip}>
+                  {s}
+                </a>
+              ))}
+            </div>
+            <div className={styles.searchQuick}>
+              <a href="/articles" className={styles.searchQuickLink}>
+                Derniers articles <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="/videos" className={styles.searchQuickLink}>
+                Derni&egrave;res vid&eacute;os <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

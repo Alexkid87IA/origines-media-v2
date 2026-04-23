@@ -1,14 +1,16 @@
 import styles from "./Marquee.module.css";
 
 const ITEMS = [
-  { cls: styles.psy, text: "Nouveau \u00b7 Pourquoi on remet toujours \u00e0 demain" },
-  { cls: styles.voy, text: "R\u00e9cit \u00b7 2\u00a0200 km \u00e0 pied sur la via Francigena" },
-  { cls: styles.soc, text: "Enqu\u00eate \u00b7 La moiti\u00e9 des Fran\u00e7ais dort mal" },
-  { cls: styles.art, text: "Portfolio \u00b7 Les derniers vitraux de Pierre Soulages" },
-  { cls: styles.san, text: "Sant\u00e9 \u00b7 Ce que l\u2019alimentation change au sommeil" },
-  { cls: styles.tec, text: "Tech \u00b7 Le retour du num\u00e9rique lent" },
-  { cls: styles.car, text: "Carri\u00e8re \u00b7 J\u2019ai d\u00e9missionn\u00e9 \u00e0 29 ans" },
-  { cls: styles.spi, text: "Spiritualit\u00e9 \u00b7 Trois jours de silence \u00e0 l\u2019abbaye" },
+  { cls: styles.esprit, text: "L'Esprit \u00b7 Pourquoi on remet toujours \u00e0 demain" },
+  { cls: styles.esprit, text: "L'Esprit \u00b7 Le silence, dernier luxe collectif" },
+  { cls: styles.corps, text: "Le Corps \u00b7 Ce que l'alimentation change au sommeil" },
+  { cls: styles.corps, text: "Le Corps \u00b7 Respirer, d'abord" },
+  { cls: styles.liens, text: "Les Liens \u00b7 Le grand sommeil fran\u00e7ais" },
+  { cls: styles.liens, text: "Les Liens \u00b7 Six mois dans une famille qui ne se parlait plus" },
+  { cls: styles.monde, text: "Le Monde \u00b7 2 200 km \u00e0 pied sur la via Francigena" },
+  { cls: styles.monde, text: "Le Monde \u00b7 Les derniers vitraux de Pierre Soulages" },
+  { cls: styles.avenir, text: "L'Avenir \u00b7 Le retour du num\u00e9rique lent" },
+  { cls: styles.avenir, text: "L'Avenir \u00b7 J'ai d\u00e9missionn\u00e9 \u00e0 29 ans" },
 ];
 
 export default function Marquee() {

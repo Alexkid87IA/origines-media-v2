@@ -1,30 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { UNIVERS } from "@/data/univers";
 import styles from "./UniverseNav.module.css";
-
-/* ------------------------------------------------------------------ */
-/*  Universe links — 10 editorial categories with brand-coloured accent */
-/* ------------------------------------------------------------------ */
-
-interface UniverseLink {
-  label: string;
-  href: string;
-  color: string;
-}
-
-const UNIVERSES: UniverseLink[] = [
-  { label: "Psychologie",      href: "/univers/psychologie",    color: "#7B5CD6" },
-  { label: "Societe",          href: "/univers/societe",        color: "#E67839" },
-  { label: "Famille",          href: "/univers/famille",        color: "#C99B1E" },
-  { label: "Voyage",           href: "/univers/voyage",         color: "#2E9B74" },
-  { label: "Spiritualite",     href: "/univers/spiritualite",   color: "#5A66D6" },
-  { label: "Carriere",         href: "/univers/carriere",       color: "#3E7DD6" },
-  { label: "Art & Creativite", href: "/univers/art-creativite", color: "#D64C90" },
-  { label: "Sante",            href: "/univers/sante",          color: "#5AA352" },
-  { label: "Tech",             href: "/univers/tech",           color: "#2E94B5" },
-  { label: "Business",         href: "/univers/business",       color: "#1EA0A3" },
-];
 
 interface UniverseNavProps {
   /** slug of the current universe page, e.g. "psychologie" */
@@ -98,9 +76,8 @@ export default function UniverseNav({ currentSlug }: UniverseNavProps) {
           Univers
         </span>
 
-        {UNIVERSES.map((u) => {
-          const slug = u.href.split("/").pop() ?? "";
-          const isCurrent = slug === currentSlug;
+        {UNIVERS.map((u) => {
+          const isCurrent = u.id === currentSlug;
           const linkClasses = [
             styles.universeLink,
             isCurrent ? styles.isCurrent : "",
@@ -110,13 +87,13 @@ export default function UniverseNav({ currentSlug }: UniverseNavProps) {
 
           return (
             <a
-              key={slug}
+              key={u.id}
               className={linkClasses}
-              href={u.href}
+              href={`/${u.id}`}
               style={{ "--univ-color": u.color } as React.CSSProperties}
               aria-current={isCurrent ? "page" : undefined}
             >
-              {u.label}
+              {u.name}
             </a>
           );
         })}

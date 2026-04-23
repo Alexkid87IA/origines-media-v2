@@ -35,100 +35,50 @@ const FacebookIcon = () => (
   </svg>
 );
 
-/* ---- Sitemap data ---- */
+/* ---- Data ---- */
 
-const SITEMAP = [
+const NAV_SECTIONS = [
   {
-    title: "Articles",
+    title: "Lire",
     links: [
-      { href: "/articles?verticale=psychologie", label: "Psychologie" },
-      { href: "/articles?verticale=societe", label: "Soci\u00e9t\u00e9" },
-      { href: "/articles?verticale=famille", label: "Famille" },
-      { href: "/articles?verticale=voyage", label: "Voyage" },
-      { href: "/articles?verticale=spiritualite", label: "Spiritualit\u00e9" },
-      { href: "/articles?verticale=carriere", label: "Carri\u00e8re" },
-      { href: "/articles?verticale=art-creativite", label: "Art & Cr\u00e9ativit\u00e9" },
-      { href: "/articles?verticale=sante", label: "Sant\u00e9" },
-      { href: "/articles?verticale=tech", label: "Tech" },
-      { href: "/articles?verticale=business", label: "Business" },
+      { href: "/articles", label: "Articles" },
+      { href: "/collections", label: "Collections" },
+      { href: "/journal", label: "Journal" },
     ],
   },
   {
-    title: "Vid\u00e9os",
+    title: "Découvrir",
     links: [
-      { href: "/videos?format=reportages", label: "Reportages" },
-      { href: "/videos?format=temoignages", label: "T\u00e9moignages" },
-      { href: "/videos?format=youtube", label: "Concept YouTube" },
-      { href: "/videos?format=shorts", label: "Shorts" },
-      { href: "/videos?format=live", label: "Live" },
-      { href: "/videos?format=vlogs", label: "Vlogs" },
-      { href: "/videos?format=decryptages", label: "D\u00e9cryptages" },
-      { href: "/videos?format=debats", label: "D\u00e9bats" },
-      { href: "/videos?format=portraits", label: "Portraits" },
-      { href: "/videos?format=news", label: "News" },
+      { href: "/videos", label: "Vidéos" },
+      { href: "/guides", label: "Guides" },
+      { href: "/boutique", label: "Boutique" },
     ],
   },
   {
-    title: "Histoires",
+    title: "Origines",
     links: [
-      { href: "/histoires?categorie=emotions", label: "\u00c9motions & Bien-\u00eatre" },
-      { href: "/histoires?categorie=developpement", label: "D\u00e9veloppement" },
-      { href: "/histoires?categorie=parcours", label: "Parcours & R\u00e9silience" },
-      { href: "/histoires?categorie=relations", label: "Relations & Famille" },
-      { href: "/histoires?categorie=sante", label: "Sant\u00e9 mentale" },
-      { href: "/histoires?categorie=epreuves", label: "\u00c9preuves & Inspiration" },
-      { href: "/racontez-votre-histoire", label: "Racontez la v\u00f4tre" },
+      { href: "/a-propos", label: "Notre mission" },
+      { href: "/equipe", label: "L’équipe" },
+      { href: "/carriere", label: "Carrières" },
+      { href: "/contact", label: "Contact" },
+      { href: "/partenariats", label: "Partenariats" },
     ],
   },
   {
-    title: "Immersions",
+    title: "Suivre",
     links: [
-      { href: "/immersions?type=enquetes", label: "Enqu\u00eates au long cours" },
-      { href: "/immersions?type=portraits", label: "Portraits immersifs" },
-      { href: "/immersions?type=essais", label: "Essais" },
-      { href: "/immersions?type=reportages", label: "Reportages de terrain" },
-      { href: "/immersions?type=confidences", label: "Confidences" },
-      { href: "/abonnement", label: "S\u2019abonner \u00b7 7\u00a0\u20ac/mois" },
-      { href: "/immersions", label: "Toutes les immersions" },
+      { href: "/newsletter", label: "Newsletter" },
+      { href: "/podcast", label: "Podcast" },
+      { href: "https://youtube.com/@originesmedia", label: "YouTube" },
+      { href: "https://instagram.com/origines.media", label: "Instagram" },
     ],
   },
-  {
-    title: "Recos",
-    links: [
-      { href: "/recommandations?type=livre", label: "Livres" },
-      { href: "/recommandations?type=film", label: "Films & S\u00e9ries" },
-      { href: "/recommandations?type=musique", label: "Musique" },
-      { href: "/recommandations?type=podcast", label: "Podcasts" },
-      { href: "/recommandations?type=reseaux-sociaux", label: "R\u00e9seaux sociaux" },
-      { href: "/recommandations?type=youtube", label: "YouTube" },
-      { href: "/recommandations?type=activite", label: "Activit\u00e9s" },
-      { href: "/recommandations?type=destination", label: "Destinations" },
-      { href: "/recommandations?type=culture", label: "Culture" },
-      { href: "/recommandations?type=produit", label: "Produits" },
-    ],
-  },
-];
-
-const BOUTIQUE_LINKS = [
-  { href: "/boutique/kit-introspection", label: "Kit d\u2019Introspection", price: "Gratuit" },
-  { href: "/boutique/masterclass-storytelling", label: "Masterclass Storytelling", price: "29\u20ac" },
-  { href: "/boutique/guide-mindset", label: "Guide Mindset", price: "19\u20ac" },
-  { href: "/boutique/programme-complet", label: "Programme Complet", price: "79\u20ac" },
-];
-
-const ABOUT_LINKS = [
-  { href: "/a-propos", label: "Notre mission" },
-  { href: "/equipe", label: "L\u2019\u00e9quipe" },
-  { href: "/carriere", label: "Carri\u00e8res" },
-  { href: "/contact", label: "Contact presse" },
-  { href: "/partenariats", label: "Partenariats" },
-  { href: "/newsletter", label: "Newsletter" },
 ];
 
 const LEGAL_LINKS = [
-  { href: "/mentions-legales", label: "Mentions l\u00e9gales" },
+  { href: "/mentions-legales", label: "Mentions légales" },
   { href: "/cgu", label: "CGU" },
-  { href: "/confidentialite", label: "Confidentialit\u00e9" },
+  { href: "/confidentialite", label: "Confidentialité" },
   { href: "/cookies", label: "Cookies" },
   { href: "/sitemap.xml", label: "Plan du site" },
 ];
@@ -145,55 +95,40 @@ export default function Footer() {
   return (
     <footer className={styles.footer} role="contentinfo">
       <div className="container">
-        {/* ---- Head: manifesto + lead ---- */}
+        {/* ---- Manifesto ---- */}
         <div className={styles.footerHead}>
           <h2 className={styles.big}>
-            Des r&eacute;cits qui <em>restent</em>.<br />
-            Un m&eacute;dia qui <em>&eacute;coute</em>.
+            Des r&eacute;cits qui <em>restent</em>.
           </h2>
-          <div>
-            <p className={styles.lead}>
-              On &eacute;crit comme on parlerait &agrave; quelqu&apos;un d&apos;intelligent qui n&apos;a pas encore le contexte. Chaque semaine, une histoire longue, un podcast, une s&eacute;rie &mdash; pour comprendre ce qui nous arrive.
-              <span className={styles.leadSub}>Origines Media &middot; Paris &middot; Avril 2026</span>
-            </p>
-          </div>
+          <p className={styles.lead}>
+            Un m&eacute;dia ind&eacute;pendant. Des histoires longues.
+            Pas de publicit&eacute;, pas d&rsquo;algorithme &mdash; juste
+            ce qui m&eacute;rite votre temps.
+          </p>
         </div>
 
-        {/* ---- Sitemap 6-column grid ---- */}
-        <nav className={styles.footerMap} aria-label="Plan du site">
-          {SITEMAP.map((col) => (
-            <div key={col.title} className={styles.footerCol}>
-              <h4>{col.title}</h4>
+        {/* ---- Nav compact 3 colonnes ---- */}
+        <nav className={styles.footerNav} aria-label="Plan du site">
+          {NAV_SECTIONS.map((section) => (
+            <div key={section.title} className={styles.footerCol}>
+              <h4>{section.title}</h4>
               <ul>
-                {col.links.map((link) => (
-                  <li key={link.href}><a href={link.href}>{link.label}</a></li>
+                {section.links.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </div>
           ))}
-
-          {/* Boutique + A propos (combined column) */}
-          <div className={styles.footerCol}>
-            <h4>Boutique</h4>
-            <ul>
-              {BOUTIQUE_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href}>
-                    {link.label} <span className={styles.price}>{link.price}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <h4 style={{ marginTop: 32 }}>&Agrave; propos</h4>
-            <ul>
-              {ABOUT_LINKS.map((link) => (
-                <li key={link.href}><a href={link.href}>{link.label}</a></li>
-              ))}
-            </ul>
-          </div>
         </nav>
 
-        {/* ---- Bottom strip ---- */}
+        {/* ---- Bottom strip (preserved) ---- */}
         <div className={styles.footerStrip}>
           <div className={styles.left}>
             <Image
@@ -213,7 +148,7 @@ export default function Footer() {
               <a key={link.href} href={link.href}>{link.label}</a>
             ))}
           </div>
-          <div className={styles.footerSocial} aria-label="R\u00e9seaux sociaux">
+          <div className={styles.footerSocial} aria-label="Réseaux sociaux">
             {SOCIAL_LINKS.map((social) => (
               <a key={social.href} href={social.href} aria-label={social.label} rel="noopener">
                 {social.icon}
@@ -222,7 +157,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* ---- Signature wordmark ---- */}
+        {/* ---- Signature wordmark (preserved) ---- */}
         <div className={styles.footerSignature}>
           <div className={styles.wordmarkHuge}>Orig<em>ines</em></div>
         </div>

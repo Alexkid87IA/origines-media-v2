@@ -1,410 +1,316 @@
-"use client";
-
-import styles from "./Immersions.module.css";
+import s from "./Immersions.module.css";
 
 /* ------------------------------------------------------------------ */
-/*  Lock icon SVG (paywall)                                            */
+/*  Data — 5 guides immersifs                                          */
 /* ------------------------------------------------------------------ */
-const LockIcon = () => (
-  <svg
-    viewBox="0 0 16 16"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    width="10"
-    height="10"
-    aria-hidden="true"
-  >
-    <rect x="3" y="7" width="10" height="7" rx="1" />
-    <path d="M5 7V5a3 3 0 0 1 6 0v2" />
-  </svg>
-);
 
-/* Star icon (free access) */
-const StarIcon = () => (
-  <svg
-    viewBox="0 0 16 16"
-    fill="currentColor"
-    width="10"
-    height="10"
-    aria-hidden="true"
-  >
-    <path d="M8 1l2 5h5l-4 3 1.5 5L8 11l-4.5 3L5 9 1 6h5z" />
-  </svg>
-);
+interface Guide {
+  id: string;
+  href: string;
+  cover: string;
+  num: string;
+  date: string;
+  category: string;
+  format: string;
+  readTime: string;
+  wordCount: string;
+  headline: string;
+  headlineEm: string;
+  headlineSuffix: string;
+  description: string;
+  author: string;
+  isPaywall: boolean;
+  pullquote?: string;
+  pullquoteEm?: string;
+  fieldDays?: string;
+  interviews?: string;
+}
 
-/* Bookmark icon (CTA) */
-const BookmarkIcon = () => (
-  <svg
-    viewBox="0 0 16 16"
-    fill="currentColor"
-    width="11"
-    height="11"
-    aria-hidden="true"
-  >
-    <path d="M4 3v10l4-2 4 2V3z" />
-  </svg>
-);
-
-/* Lock icon for subscribe pitch */
-const LockIconLarge = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.6"
-    width="13"
-    height="13"
-    aria-hidden="true"
-  >
-    <rect x="3" y="7" width="18" height="14" rx="1" />
-    <path d="M8 7V5a4 4 0 0 1 8 0v2" />
-  </svg>
-);
+const GUIDES: Guide[] = [
+  {
+    id: "six-mois-famille-cisse",
+    href: "/immersions/six-mois-famille-cisse",
+    cover: "/series/01_transmission_poster.jpg",
+    num: "N° 128",
+    date: "Avril 2026",
+    category: "Société",
+    format: "Enquête",
+    readTime: "34 min",
+    wordCount: "4 200",
+    headline: "Six mois dans une famille qui ",
+    headlineEm: "ne se parlait plus",
+    headlineSuffix: ".",
+    description:
+      "Pendant six mois, nous avons suivi les Cissé — quatre personnes qui vivaient sous le même toit et n’avaient pas échangé un mot depuis 2019. Récit d’une fracture ordinaire, et de ce qui a fini par la réparer.",
+    author: "Camille Dufresne & Léo Marchand",
+    isPaywall: true,
+    pullquote:
+      "« Au début, elle ne voulait pas qu’on enregistre.",
+    pullquoteEm: "Puis elle a demandé qu’on filme.",
+    fieldDays: "182",
+    interviews: "12",
+  },
+  {
+    id: "portrait-esther-mandelstam",
+    href: "/immersions/portrait-esther-mandelstam",
+    cover: "/series/02_etat_esprit_poster.jpg",
+    num: "N° 127",
+    date: "Avril 2026",
+    category: "Psychologie",
+    format: "Portrait",
+    readTime: "22 min",
+    wordCount: "2 800",
+    headline: "Celle qui a gardé ",
+    headlineEm: "les lettres de tous",
+    headlineSuffix: ".",
+    description:
+      "Esther Mandelstam, 94 ans, vit à Belleville dans un appartement rempli de boîtes. À l’intérieur : 82 lettres qui n’ont jamais été envoyées.",
+    author: "Émilie Roux",
+    isPaywall: false,
+  },
+  {
+    id: "essai-silence-moderne",
+    href: "/immersions/essai-silence-moderne",
+    cover: "/series/03_il_etait_une_fois_poster.jpg",
+    num: "N° 126",
+    date: "Avril 2026",
+    category: "Spiritualité",
+    format: "Essai",
+    readTime: "18 min",
+    wordCount: "2 100",
+    headline: "Le silence est le dernier ",
+    headlineEm: "luxe collectif",
+    headlineSuffix: ".",
+    description:
+      "Nous avons perdu l’art de ne rien dire. Essai sur la disparition d’un espace mental — et sur ceux qui, encore, résistent.",
+    author: "Mathilde Aubry",
+    isPaywall: true,
+  },
+  {
+    id: "homme-qui-marchait-a-rebours",
+    href: "/immersions/homme-qui-marchait-a-rebours",
+    cover: "/series/04_secrets_professionnels_poster.jpg",
+    num: "N° 125",
+    date: "Mars 2026",
+    category: "Société",
+    format: "Reportage",
+    readTime: "28 min",
+    wordCount: "3 400",
+    headline: "L’homme qui marchait ",
+    headlineEm: "à rebours",
+    headlineSuffix: ".",
+    description:
+      "Il a traversé la France à pied, du sud au nord, en ne dormant que chez des inconnus. Journal de route d’un marcheur qui cherchait autre chose.",
+    author: "Thomas Renard",
+    isPaywall: true,
+  },
+  {
+    id: "quand-la-terre-ne-repond-plus",
+    href: "/immersions/quand-la-terre-ne-repond-plus",
+    cover: "/series/05_la_lettre_poster.jpg",
+    num: "N° 124",
+    date: "Mars 2026",
+    category: "Environnement",
+    format: "Enquête",
+    readTime: "26 min",
+    wordCount: "3 100",
+    headline: "Quand la terre ",
+    headlineEm: "ne répond plus",
+    headlineSuffix: ".",
+    description:
+      "Dans le Lot, des agriculteurs constatent que leurs sols ne produisent plus rien. Enquête sur un silence géologique.",
+    author: "Nora Belkacem",
+    isPaywall: false,
+  },
+];
 
 /* ------------------------------------------------------------------ */
-/*  Component                                                          */
+/*  Component (server — no "use client")                               */
 /* ------------------------------------------------------------------ */
+
 export default function Immersions() {
+  const featured = GUIDES[0];
+  const secondary = GUIDES.slice(1);
+
   return (
-    <section
-      className={styles.immersions}
-      aria-labelledby="immersions-heading"
-    >
-      {/* Chapter mark */}
-      <div className={`${styles.chapterMark} mono`}>
-        <span className={styles.cNum}>Ch.05</span>
-        <span className={styles.cSep}>/</span>
-        <span className={styles.cLabel}>Immersions</span>
+    <section className={s.immersions} aria-labelledby="immersions-heading">
+      <div className={`${s.chapterMark} mono`}>
+        <span className={s.cNum}>Ch.06</span>
+        <span className={s.cSep}>/</span>
+        <span className={s.cLabel}>Immersions</span>
       </div>
 
-      {/* ---- Header ---- */}
-      <header className={styles.immersionsHead}>
-        <div className={styles.immersionsLabel}>
-          <span className={styles.immersionsKicker}>
-            <span className={styles.immersionsKickerDot} aria-hidden="true" />
-            Immersions &middot; Grand format
+      {/* ═══ Section intro ═══ */}
+      <header className={s.sectionHead}>
+        <div className={s.sectionLabel}>
+          <span className={s.sectionKicker}>
+            <span className={s.sectionKickerDot} aria-hidden="true" />
+            Immersions &middot; Guides exclusifs
           </span>
-          <h2 id="immersions-heading" className={styles.immersionsTitle}>
-            Ce qu&rsquo;on a <em>&#233;crit longuement</em>.
+          <h2 id="immersions-heading" className={s.sectionTitle}>
+            Nos plus belles <em>plong&eacute;es.</em>
           </h2>
-          <p className={styles.immersionsDeck}>
-            Des enqu&ecirc;tes au long cours, des portraits immersifs, des essais.
-            On prend le temps &mdash; 1&nbsp;800 &agrave; 4&nbsp;000 mots &mdash; et parfois plusieurs mois
-            pass&eacute;s sur le terrain. C&rsquo;est notre signature.
+          <p className={s.sectionDeck}>
+            Des guides au long cours &mdash; enqu&ecirc;tes, portraits, essais.
+            De 2&nbsp;000 &agrave; 4&nbsp;000 mots, des mois d&rsquo;investigation.
+            R&eacute;serv&eacute;s &agrave; nos abonn&eacute;s.
           </p>
         </div>
-        <a
-          className={styles.immersionsAll}
-          href="/immersions"
-          aria-label="Toutes les immersions"
-        >
+        <a className={s.sectionAll} href="/immersions" aria-label="Toutes les immersions">
           Toutes les immersions
-          <span className={styles.immersionsAllArrow} aria-hidden="true">
-            &rarr;
-          </span>
+          <span className={s.sectionAllArrow} aria-hidden="true">&rarr;</span>
         </a>
       </header>
 
-      {/* ---- Grid: featured + stack ---- */}
-      <div className={styles.immersionsGrid}>
-        {/* --- Featured card --- */}
-        <article
-          className={`${styles.immersionCard} ${styles.immersionCardFeatured}`}
-          itemScope
-          itemType="https://schema.org/Article"
-          style={
-            { "--cat-color": "#E67839", "--cat-dark": "#B04E15" } as React.CSSProperties
-          }
-        >
-          <a
-            href="/immersions/six-mois-famille-cisse"
-            className={styles.immersionLink}
-            itemProp="url"
-          >
-            <div className={styles.immersionStamp}>
-              <span className={styles.immersionStampNum}>N&deg; 128</span>
-              <span className={styles.immersionStampDate}>Avril 2026</span>
+      {/* ═══ Featured guide ═══ */}
+      <article
+        className={s.featured}
+        itemScope
+        itemType="https://schema.org/Article"
+      >
+        <a href={featured.href} className={s.featLink} itemProp="url">
+          <div className={s.featCover}>
+            <img
+              src={featured.cover}
+              alt={`${featured.headline}${featured.headlineEm}`}
+              className={s.featImg}
+              loading="lazy"
+              decoding="async"
+            />
+            {featured.isPaywall && (
+              <span className={s.lockBadge} aria-label="Réservé aux abonnés">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <rect x="3" y="7" width="10" height="7" rx="1" />
+                  <path d="M5 7V5a3 3 0 0 1 6 0v2" />
+                </svg>
+              </span>
+            )}
+            <span className={s.featStamp}>
+              <span className={s.featStampNum}>{featured.num}</span>
+              <span className={s.featStampDate}>{featured.date}</span>
+            </span>
+          </div>
+
+          <div className={s.featBody}>
+            <div className={s.featMeta}>
+              <span className={s.featChip}>{featured.category}</span>
+              <span className={s.featFormat}>
+                {featured.format} &middot; {featured.readTime}
+              </span>
             </div>
 
-            <div className={styles.immersionBody}>
-              <div className={styles.immersionMeta}>
-                <span className={styles.immersionChip} itemProp="articleSection">
-                  Soci&eacute;t&eacute;
-                </span>
-                <span className={styles.immersionFormat}>
-                  Enqu&ecirc;te &middot; 34 min
-                </span>
-                <span className={styles.immersionPaywall}>
-                  <LockIcon />
-                  Abonn&eacute;
-                </span>
-              </div>
+            <h3 className={s.featH} itemProp="headline">
+              {featured.headline}<em>{featured.headlineEm}</em>{featured.headlineSuffix}
+            </h3>
 
-              <h3 className={styles.immersionH} itemProp="headline">
-                Six mois dans une famille qui <em>ne se parlait plus</em>.
-              </h3>
+            <p className={s.featDesc} itemProp="description">
+              {featured.description}
+            </p>
 
-              <p className={styles.immersionDeckText} itemProp="description">
-                Pendant six mois, nous avons suivi les Ciss&eacute; &mdash; quatre personnes
-                qui vivaient sous le m&ecirc;me toit et n&rsquo;avaient pas &eacute;chang&eacute; un mot
-                depuis 2019. R&eacute;cit d&rsquo;une fracture ordinaire, et de ce qui a fini
-                par la r&eacute;parer.
-              </p>
-
-              {/* Pull quote */}
-              <blockquote className={styles.immersionPullquote}>
+            {featured.pullquote && (
+              <blockquote className={s.featQuote}>
                 <p>
-                  &laquo;&nbsp;Au d&eacute;but, elle ne voulait pas qu&rsquo;on enregistre.{" "}
-                  <em>Puis elle a demand&eacute; qu&rsquo;on filme.</em>&nbsp;&raquo;
+                  {featured.pullquote}{" "}
+                  {featured.pullquoteEm && <em>{featured.pullquoteEm}</em>}
+                  &nbsp;&raquo;
                 </p>
               </blockquote>
+            )}
 
-              <footer className={styles.immersionFooter}>
-                <div className={styles.immersionByline}>
-                  <span
-                    itemProp="author"
-                    itemScope
-                    itemType="https://schema.org/Person"
-                  >
-                    Par{" "}
-                    <span itemProp="name">Camille Dufresne</span> &amp;{" "}
-                    <span itemProp="name">L&eacute;o Marchand</span>
+            <footer className={s.featFoot}>
+              <span className={s.featAuthor} itemProp="author">
+                Par {featured.author}
+              </span>
+              <div className={s.featStats}>
+                <span><strong>{featured.wordCount}</strong> mots</span>
+                {featured.fieldDays && (
+                  <><span className={s.featStatSep}>&middot;</span><span><strong>{featured.fieldDays}</strong> jours de terrain</span></>
+                )}
+                {featured.interviews && (
+                  <><span className={s.featStatSep}>&middot;</span><span><strong>{featured.interviews}</strong> interviews</span></>
+                )}
+              </div>
+              <span className={s.featCta}>
+                Lire l&rsquo;immersion
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            </footer>
+          </div>
+        </a>
+      </article>
+
+      {/* ═══ Grid — 4 secondary guides ═══ */}
+      <div className={s.grid}>
+        {secondary.map((g) => (
+          <article
+            key={g.id}
+            className={s.card}
+            itemScope
+            itemType="https://schema.org/Article"
+          >
+            <a href={g.href} className={s.cardLink} itemProp="url">
+              <div className={s.cardCover}>
+                <img
+                  src={g.cover}
+                  alt={`${g.headline}${g.headlineEm}`}
+                  className={s.cardImg}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {g.isPaywall && (
+                  <span className={s.lockBadge} aria-label="Réservé aux abonnés">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <rect x="3" y="7" width="10" height="7" rx="1" />
+                      <path d="M5 7V5a3 3 0 0 1 6 0v2" />
+                    </svg>
                   </span>
-                  <span
-                    className={styles.immersionBylineSep}
-                    aria-hidden="true"
-                  >
-                    &middot;
+                )}
+                <span className={s.cardStamp}>{g.num}</span>
+              </div>
+              <div className={s.cardBody}>
+                <div className={s.cardMeta}>
+                  <span className={s.cardChip}>{g.category}</span>
+                  <span className={s.cardFormat}>
+                    {g.format} &middot; {g.readTime}
                   </span>
-                  <time itemProp="datePublished" dateTime="2026-04-18">
-                    Publi&eacute; le 18 avril 2026
-                  </time>
                 </div>
-                <div className={styles.immersionStats}>
-                  <span className={styles.immersionStat}>
-                    <strong>4&nbsp;200</strong> mots
-                  </span>
-                  <span
-                    className={styles.immersionStatSep}
-                    aria-hidden="true"
-                  >
-                    &middot;
-                  </span>
-                  <span className={styles.immersionStat}>
-                    <strong>182</strong> jours de terrain
-                  </span>
-                  <span
-                    className={styles.immersionStatSep}
-                    aria-hidden="true"
-                  >
-                    &middot;
-                  </span>
-                  <span className={styles.immersionStat}>
-                    <strong>12</strong> interviews
-                  </span>
-                </div>
-                <span className={styles.immersionCta}>
-                  <BookmarkIcon />
-                  Lire l&rsquo;immersion
-                  <span
-                    className={styles.immersionCtaArrow}
-                    aria-hidden="true"
-                  >
-                    &rarr;
-                  </span>
+                <h3 className={s.cardH} itemProp="headline">
+                  {g.headline}<em>{g.headlineEm}</em>{g.headlineSuffix}
+                </h3>
+                <p className={s.cardDesc} itemProp="description">
+                  {g.description}
+                </p>
+                <span className={s.cardAuthor} itemProp="author">
+                  Par {g.author}
                 </span>
-              </footer>
-            </div>
-          </a>
-        </article>
-
-        {/* --- Stack: 2 secondary cards --- */}
-        <div className={styles.immersionsStack}>
-          {/* Secondary 1 -- Portrait immersif */}
-          <article
-            className={styles.immersionCard}
-            itemScope
-            itemType="https://schema.org/Article"
-            style={
-              { "--cat-color": "#7B5CD6", "--cat-dark": "#4A2FA8" } as React.CSSProperties
-            }
-          >
-            <a
-              href="/immersions/portrait-esther-mandelstam"
-              className={styles.immersionLink}
-              itemProp="url"
-            >
-              <div className={`${styles.immersionStamp} ${styles.immersionStampSm}`}>
-                <span className={styles.immersionStampNum}>N&deg; 127</span>
-              </div>
-              <div className={`${styles.immersionBody} ${styles.immersionBodySm}`}>
-                <div className={styles.immersionMeta}>
-                  <span className={styles.immersionChip} itemProp="articleSection">
-                    Psychologie
-                  </span>
-                  <span className={styles.immersionFormat}>
-                    Portrait &middot; 22 min
-                  </span>
-                  <span className={`${styles.immersionPaywall} ${styles.immersionPaywallFree}`}>
-                    <StarIcon />
-                    En acc&egrave;s libre
-                  </span>
-                </div>
-                <h3 className={`${styles.immersionH} ${styles.immersionHSm}`} itemProp="headline">
-                  Celle qui a gard&eacute; <em>les lettres de tous</em>.
-                </h3>
-                <p className={styles.immersionDeckSm} itemProp="description">
-                  Esther Mandelstam, 94 ans, vit &agrave; Belleville dans un
-                  appartement rempli de bo&icirc;tes. &Agrave; l&rsquo;int&eacute;rieur&nbsp;: 82 lettres
-                  qui n&rsquo;ont jamais &eacute;t&eacute; envoy&eacute;es.
-                </p>
-                <footer className={styles.immersionFooterSm}>
-                  <span>Par &Eacute;milie Roux</span>
-                  <span
-                    className={styles.immersionBylineSep}
-                    aria-hidden="true"
-                  >
-                    &middot;
-                  </span>
-                  <time dateTime="2026-04-15">15 avril</time>
-                  <span
-                    className={styles.immersionBylineSep}
-                    aria-hidden="true"
-                  >
-                    &middot;
-                  </span>
-                  <span>2&nbsp;800 mots</span>
-                </footer>
               </div>
             </a>
           </article>
-
-          {/* Secondary 2 -- Essai */}
-          <article
-            className={styles.immersionCard}
-            itemScope
-            itemType="https://schema.org/Article"
-            style={
-              { "--cat-color": "#5A66D6", "--cat-dark": "#2A34A0" } as React.CSSProperties
-            }
-          >
-            <a
-              href="/immersions/essai-silence-moderne"
-              className={styles.immersionLink}
-              itemProp="url"
-            >
-              <div className={`${styles.immersionStamp} ${styles.immersionStampSm}`}>
-                <span className={styles.immersionStampNum}>N&deg; 126</span>
-              </div>
-              <div className={`${styles.immersionBody} ${styles.immersionBodySm}`}>
-                <div className={styles.immersionMeta}>
-                  <span className={styles.immersionChip} itemProp="articleSection">
-                    Spiritualit&eacute;
-                  </span>
-                  <span className={styles.immersionFormat}>
-                    Essai &middot; 18 min
-                  </span>
-                  <span className={styles.immersionPaywall}>
-                    <LockIcon />
-                    Abonn&eacute;
-                  </span>
-                </div>
-                <h3 className={`${styles.immersionH} ${styles.immersionHSm}`} itemProp="headline">
-                  Le silence est le dernier <em>luxe collectif</em>.
-                </h3>
-                <p className={styles.immersionDeckSm} itemProp="description">
-                  Nous avons perdu l&rsquo;art de ne rien dire. Essai sur la
-                  disparition d&rsquo;un espace mental &mdash; et sur ceux qui, encore,
-                  r&eacute;sistent.
-                </p>
-                <footer className={styles.immersionFooterSm}>
-                  <span>Par Mathilde Aubry</span>
-                  <span
-                    className={styles.immersionBylineSep}
-                    aria-hidden="true"
-                  >
-                    &middot;
-                  </span>
-                  <time dateTime="2026-04-12">12 avril</time>
-                  <span
-                    className={styles.immersionBylineSep}
-                    aria-hidden="true"
-                  >
-                    &middot;
-                  </span>
-                  <span>2&nbsp;100 mots</span>
-                </footer>
-              </div>
-            </a>
-          </article>
-        </div>
+        ))}
       </div>
 
-      {/* ---- Footer: sub-types + subscribe CTA ---- */}
-      <footer className={styles.immersionsFooter}>
-        <div className={styles.immersionsSubtypes}>
-          <span className={styles.immersionsSubtypesLabel}>
-            Parcourir par type
-          </span>
-          <div className={styles.immersionsSubtypesChips}>
-            <a
-              href="/immersions?type=enquetes"
-              className={styles.immersionsSubtypeChip}
-              style={{ "--chip-color": "#B04E15" } as React.CSSProperties}
-            >
-              <span className={styles.immersionsSubtypeChipDot} />
-              Enqu&ecirc;tes au long cours
-              <span className={styles.immersionsSubtypeChipCount}>18</span>
-            </a>
-            <a
-              href="/immersions?type=portraits"
-              className={styles.immersionsSubtypeChip}
-              style={{ "--chip-color": "#7B5CD6" } as React.CSSProperties}
-            >
-              <span className={styles.immersionsSubtypeChipDot} />
-              Portraits immersifs
-              <span className={styles.immersionsSubtypeChipCount}>24</span>
-            </a>
-            <a
-              href="/immersions?type=essais"
-              className={styles.immersionsSubtypeChip}
-              style={{ "--chip-color": "#5A66D6" } as React.CSSProperties}
-            >
-              <span className={styles.immersionsSubtypeChipDot} />
-              Essais
-              <span className={styles.immersionsSubtypeChipCount}>9</span>
-            </a>
-            <a
-              href="/immersions?type=reportages"
-              className={styles.immersionsSubtypeChip}
-              style={{ "--chip-color": "#2E9B74" } as React.CSSProperties}
-            >
-              <span className={styles.immersionsSubtypeChipDot} />
-              Reportages de terrain
-              <span className={styles.immersionsSubtypeChipCount}>12</span>
-            </a>
+      {/* ═══ Subscribe footer ═══ */}
+      <footer className={s.subscribe}>
+        <div className={s.subscribePitch}>
+          <svg className={s.subscribeIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <rect x="3" y="7" width="18" height="14" rx="1" />
+            <path d="M8 7V5a4 4 0 0 1 8 0v2" />
+          </svg>
+          <div>
+            <p className={s.subscribeText}>
+              Les immersions les plus longues sont <strong>r&eacute;serv&eacute;es aux abonn&eacute;s</strong>.
+              Acc&eacute;dez &agrave; l&rsquo;int&eacute;gralit&eacute; de nos guides, sans limite.
+            </p>
           </div>
         </div>
-
-        <div className={styles.immersionsSubscribe}>
-          <p className={styles.immersionsSubscribePitch}>
-            <LockIconLarge />
-            <span>
-              Les immersions les plus longues sont{" "}
-              <strong>r&eacute;serv&eacute;es aux abonn&eacute;s</strong>.
-            </span>
-          </p>
-          <a href="/abonnement" className={styles.immersionsSubscribeCta}>
-            <span>S&rsquo;abonner &middot; 7&nbsp;&euro;/mois</span>
-            <span
-              className={styles.immersionsSubscribeCtaArrow}
-              aria-hidden="true"
-            >
-              &rarr;
-            </span>
-          </a>
-        </div>
+        <a href="/abonnement" className={s.subscribeCta}>
+          S&rsquo;abonner &middot; 7&nbsp;&euro;/mois
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
       </footer>
     </section>
   );

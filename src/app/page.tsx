@@ -2,21 +2,18 @@ import IntroOverlay from "@/components/IntroOverlay/IntroOverlay";
 import Ticker from "@/components/Ticker/Ticker";
 import SiteHeader from "@/components/SiteHeader/SiteHeader";
 import HeroCarousel from "@/components/HeroCarousel/HeroCarousel";
+import { Interlude1, Interlude2, Interlude3, Interlude4 } from "@/components/Interludes/Interludes";
 import Spotlight from "@/components/Spotlight/Spotlight";
 import Feed from "@/components/Feed/Feed";
 import Triad from "@/components/Triad/Triad";
-import Newsletter from "@/components/Newsletter/Newsletter";
-import Edito from "@/components/Edito/Edito";
 import VideoChannel from "@/components/VideoChannel/VideoChannel";
 import Immersions from "@/components/Immersions/Immersions";
-import WeekCalendar from "@/components/WeekCalendar/WeekCalendar";
-import ShareStory from "@/components/ShareStory/ShareStory";
 import Voix from "@/components/Voix/Voix";
-import Team from "@/components/Team/Team";
 import Recos from "@/components/Recos/Recos";
 import Shop from "@/components/Shop/Shop";
 import Marquee from "@/components/Marquee/Marquee";
 import Footer from "@/components/Footer/Footer";
+import ScrollToTop from "@/components/ScrollToTop/ScrollToTop";
 
 export default function Home() {
   return (
@@ -30,23 +27,23 @@ export default function Home() {
       <main id="main" role="main">
         <div className="container">
           <HeroCarousel />
+          <Interlude1 />
           <Spotlight />
           <Feed />
           <Triad />
-          <Newsletter />
-          <Edito />
+          <Interlude2 />
           <VideoChannel />
           <Immersions />
-          <WeekCalendar />
-          <ShareStory />
+          <Interlude3 />
           <Voix />
-          <Team />
+          <Interlude4 />
           <Recos />
           <Shop />
           <Marquee />
         </div>
       </main>
       <Footer />
+      <ScrollToTop />
     </>
   );
 }
