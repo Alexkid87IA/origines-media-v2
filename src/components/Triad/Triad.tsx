@@ -1,214 +1,133 @@
+import { UNIVERS, getArticlesByUnivers, type UniversId } from "@/data/univers";
 import s from "./Triad.module.css";
 
 /* ------------------------------------------------------------------ */
-/*  Triad — "La selection du jour"                                     */
-/*  Hero full-bleed + 2 sidebar cards (asymmetric magazine spread).    */
+/*  Icons per univers (outline, 18×18)                                 */
+/* ------------------------------------------------------------------ */
+
+const ICONS: Record<UniversId, React.ReactNode> = {
+  esprit: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" className={s.cardSvg}>
+      <path d="M12 2a7 7 0 017 7c0 3-1.5 4.5-3 6-.7.7-1 1.5-1 2.5V19a2 2 0 01-2 2h-2a2 2 0 01-2-2v-1.5c0-1-.3-1.8-1-2.5C6.5 13.5 5 12 5 9a7 7 0 017-7z" />
+      <path d="M9 19h6M10 22h4" />
+      <path d="M12 2v3M8.5 6l1.5 2M15.5 6l-1.5 2" />
+    </svg>
+  ),
+  corps: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" className={s.cardSvg}>
+      <circle cx="12" cy="4" r="2.5" />
+      <path d="M12 8v5M12 13l-4 7M12 13l4 7" />
+      <path d="M8 10l-4 3M16 10l4 3" />
+    </svg>
+  ),
+  liens: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" className={s.cardSvg}>
+      <path d="M17 8a5 5 0 00-10 0c0 4 5 8 5 12 0-4 5-8 5-12z" />
+      <path d="M12 20c0 0-3-2.5-3-5a3 3 0 016 0c0 2.5-3 5-3 5z" />
+    </svg>
+  ),
+  monde: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" className={s.cardSvg}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3.5 9h17M3.5 15h17" />
+      <path d="M12 3c2 2.5 3.2 5.5 3.2 9S14 18.5 12 21c-2-2.5-3.2-5.5-3.2-9S10 5.5 12 3z" />
+    </svg>
+  ),
+  avenir: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" className={s.cardSvg}>
+      <path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7l3-7z" />
+    </svg>
+  ),
+};
+
+/* ------------------------------------------------------------------ */
+/*  Component                                                          */
 /* ------------------------------------------------------------------ */
 
 export default function Triad() {
   return (
-    <section
-      className={s.triad}
-      aria-labelledby="triad-heading"
-    >
-      {/* --- Header --- */}
-      <header className={s.head}>
-        <span className={s.label} id="triad-heading">
-          La s&eacute;lection du jour
-        </span>
-        <span className={s.date}>21 avril 2026</span>
+    <div className={s.categories}>
+      <div className={`${s.chapterMark} mono`}>
+        <span className={s.cNum}>Ch.04</span>
+        <span className={s.cSep}>/</span>
+        <span className={s.cLabel}>Nos univers</span>
+      </div>
+
+      <header className={s.sectionHead}>
+        <div className={s.sectionLabel}>
+          <span className={s.sectionKicker}>
+            <span className={s.sectionKickerDot} aria-hidden="true" />
+            Univers &middot; Exploration
+          </span>
+          <h3 className={s.sectionTitle}>
+            Cinq regards <em>sur le monde.</em>
+          </h3>
+          <p className={s.sectionDeck}>
+            Esprit, Corps, Liens, Monde, Avenir &mdash; cinq univers pour explorer ce qui
+            nous traverse. Chacun avec sa voix, ses auteurs, ses obsessions.
+          </p>
+        </div>
+        <a className={s.sectionAll} href="/univers" aria-label="Tous les univers">
+          Tous les univers
+          <span className={s.sectionAllArrow} aria-hidden="true">&rarr;</span>
+        </a>
       </header>
 
-      {/* --- Grid: hero + sidebar --- */}
       <div className={s.grid}>
-        {/* ===== Hero card ===== */}
-        <article
-          className={s.hero}
-          itemScope
-          itemType="https://schema.org/Article"
-          style={
-            {
-              "--cat-color": "#7B5CD6",
-              "--cat-dark": "#4A2FA8",
-              "--tex-a": "#A78BE8",
-              "--tex-b": "#7B5CD6",
-            } as React.CSSProperties
-          }
-        >
-          <a
-            href="/article/pourquoi-on-remet-toujours-a-demain"
-            className={s.heroLink}
-            itemProp="url"
-          >
-            <figure
-              className={s.heroCover}
-              itemProp="image"
-              itemScope
-              itemType="https://schema.org/ImageObject"
+        {UNIVERS.map((u) => {
+          const articles = getArticlesByUnivers(u.id);
+          const top3 = articles.slice(0, 3);
+          if (top3.length === 0) return null;
+
+          return (
+            <article
+              key={u.id}
+              className={s.card}
+              style={{ "--u-color": u.color } as React.CSSProperties}
             >
-              <div className={s.coverTexture} aria-hidden="true" />
-              <div className={s.heroGradient} aria-hidden="true" />
-              <meta
-                itemProp="caption"
-                content="Illustration — procrastination et motivation"
-              />
-            </figure>
-
-            <span className={s.heroBadge}>&Agrave; lire &middot; 3 min</span>
-
-            <div className={s.heroBody}>
-              <span className={s.chip} itemProp="articleSection">
-                Psychologie
-              </span>
-              <h3 className={s.heroH} itemProp="headline">
-                Pourquoi on <em>remet</em> toujours &agrave; demain.
-              </h3>
-              <footer className={s.heroMeta}>
-                <span
-                  itemProp="author"
-                  itemScope
-                  itemType="https://schema.org/Person"
-                >
-                  <span itemProp="name">&Eacute;milie Roux</span>
-                </span>
-                <span className={s.metaSep} aria-hidden="true">
-                  &middot;
-                </span>
-                <time itemProp="datePublished" dateTime="2026-04-21">
-                  Aujourd&rsquo;hui
-                </time>
-              </footer>
-            </div>
-          </a>
-        </article>
-
-        {/* ===== Sidebar ===== */}
-        <div className={s.sidebar}>
-          {/* --- Sidebar 1: Video (Societe) --- */}
-          <article
-            className={s.side}
-            itemScope
-            itemType="https://schema.org/VideoObject"
-            style={
-              {
-                "--cat-color": "#E67839",
-                "--cat-dark": "#B04E15",
-                "--tex-a": "#F5A878",
-                "--tex-b": "#E67839",
-              } as React.CSSProperties
-            }
-          >
-            <a
-              href="/video/on-dort-mal-short"
-              className={s.sideLink}
-              itemProp="url"
-            >
-              <meta itemProp="uploadDate" content="2026-04-20" />
-              <meta itemProp="duration" content="PT4M12S" />
-              <meta
-                itemProp="name"
-                content="Video — Le grand sommeil francais en 4 minutes"
-              />
-              <figure
-                className={s.sideCover}
-                itemProp="thumbnail"
-                itemScope
-                itemType="https://schema.org/ImageObject"
-              >
-                <div className={s.coverTexture} aria-hidden="true" />
-                <div className={s.sideGradient} aria-hidden="true" />
-                <meta
-                  itemProp="caption"
-                  content="Video verticale — enquete sommeil"
+              <a href={top3[0].href} className={s.cardImgLink} tabIndex={-1}>
+                <img
+                  src={top3[0].imgSrc}
+                  alt={top3[0].imgAlt}
+                  className={s.cardImg}
+                  loading="lazy"
+                  decoding="async"
                 />
-              </figure>
+              </a>
 
-              <span className={s.sideBadge}>
-                &Agrave; regarder &middot; 4 min
-              </span>
+              <div className={s.cardBody}>
+                <div className={s.cardHeader}>
+                  <span className={s.cardDot} />
+                  {ICONS[u.id]}
+                  <h3 className={s.cardName}>{u.name}</h3>
+                </div>
+                <p className={s.cardTagline}>{u.tagline}</p>
 
-              <span className={s.sidePlay} aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M8 5.5v13l11-6.5z" />
-                </svg>
-              </span>
+                <div className={s.cardArticles}>
+                  {top3.map((article) => (
+                    <a key={article.href} href={article.href} className={s.cardLink}>
+                      <h4 className={s.cardTitle}>
+                        {article.headline}
+                        <em>{article.headlineEm}</em>
+                        {article.headlineSuffix}
+                      </h4>
+                    </a>
+                  ))}
+                </div>
 
-              <div className={s.sideBody}>
-                <span className={s.chip} itemProp="about">
-                  Soci&eacute;t&eacute;
-                </span>
-                <h3 className={s.sideH} itemProp="headline">
-                  Le grand sommeil fran&ccedil;ais, <em>en 4 minutes</em>.
-                </h3>
-                <footer className={s.sideMeta}>
-                  <span>Studio Origines</span>
-                  <span className={s.metaSep} aria-hidden="true">
-                    &middot;
-                  </span>
-                  <time dateTime="2026-04-20">Hier</time>
-                </footer>
+                <div className={s.cardFoot}>
+                  <a href={`/${u.id}`} className={s.cardExplore}>
+                    Explorer
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                      <path d="M5 12h14M13 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                </div>
               </div>
-            </a>
-          </article>
-
-          {/* --- Sidebar 2: Histoire communaute (Famille) --- */}
-          <article
-            className={s.side}
-            itemScope
-            itemType="https://schema.org/SocialMediaPosting"
-            style={
-              {
-                "--cat-color": "#C99B1E",
-                "--cat-dark": "#8A6700",
-                "--tex-a": "#E8C872",
-                "--tex-b": "#C99B1E",
-              } as React.CSSProperties
-            }
-          >
-            <a
-              href="/histoire/la-lettre-que-j-ai-jamais-envoyee"
-              className={s.sideLink}
-              itemProp="url"
-            >
-              <figure
-                className={s.sideCover}
-                itemProp="image"
-                itemScope
-                itemType="https://schema.org/ImageObject"
-              >
-                <div className={s.coverTexture} aria-hidden="true" />
-                <div className={s.sideGradient} aria-hidden="true" />
-                <meta
-                  itemProp="caption"
-                  content="Histoire de lecteur — lettre non envoyee"
-                />
-              </figure>
-
-              <span className={s.sideBadge}>
-                &Agrave; &eacute;couter &middot; 7 min
-              </span>
-
-              <div className={s.sideBody}>
-                <span className={s.chip} itemProp="articleSection">
-                  Famille
-                </span>
-                <h3 className={s.sideH} itemProp="headline">
-                  La lettre que je n&rsquo;ai <em>jamais</em> envoy&eacute;e.
-                </h3>
-                <footer className={s.sideMeta}>
-                  <span>Mathilde, 34 ans</span>
-                  <span className={s.metaSep} aria-hidden="true">
-                    &middot;
-                  </span>
-                  <time itemProp="datePublished" dateTime="2026-04-19">
-                    Il y a 2 jours
-                  </time>
-                </footer>
-              </div>
-            </a>
-          </article>
-        </div>
+            </article>
+          );
+        })}
       </div>
-    </section>
+    </div>
   );
 }

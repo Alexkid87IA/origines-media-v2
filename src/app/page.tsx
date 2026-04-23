@@ -1,8 +1,8 @@
 import IntroOverlay from "@/components/IntroOverlay/IntroOverlay";
 import Ticker from "@/components/Ticker/Ticker";
 import SiteHeader from "@/components/SiteHeader/SiteHeader";
-import UniverseNav from "@/components/UniverseNav/UniverseNav";
 import HeroCarousel from "@/components/HeroCarousel/HeroCarousel";
+import Spotlight from "@/components/Spotlight/Spotlight";
 import Feed from "@/components/Feed/Feed";
 import Triad from "@/components/Triad/Triad";
 import Newsletter from "@/components/Newsletter/Newsletter";
@@ -27,10 +27,10 @@ export default function Home() {
       </a>
       <Ticker />
       <SiteHeader />
-      <UniverseNav />
       <main id="main" role="main">
         <div className="container">
           <HeroCarousel />
+          <Spotlight />
           <Feed />
           <Triad />
           <Newsletter />

@@ -10,16 +10,11 @@
   --stone100: #E8E5DE;
   --stone50: #F0EDE6;
 
-  --c-psychologie: #7B5CD6;
-  --c-societe: #E67839;
-  --c-famille: #C99B1E;
-  --c-voyage: #2E9B74;
-  --c-spiritualite: #5A66D6;
-  --c-carriere: #3E7DD6;
-  --c-art: #D64C90;
-  --c-sante: #5AA352;
-  --c-tech: #2E94B5;
-  --c-business: #1EA0A3;
+  --c-esprit: #7B5CD6;
+  --c-corps: #5AA352;
+  --c-liens: #E67839;
+  --c-monde: #2E9B74;
+  --c-avenir: #2E94B5;
 
   --display: var(--font-archivo), 'Arial Black', sans-serif;
   --body: var(--font-inter-tight), 'Helvetica Neue', sans-serif;

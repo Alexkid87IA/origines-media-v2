@@ -1,411 +1,321 @@
-/* ===== Section 03 — "La Selection du Jour" : triad =====
-   Spread magazine asymetrique : hero full-bleed a gauche,
-   2 cartes compactes empilees a droite. */
+/* ===== Ch.04 — Nos univers — Magazine compact ===== */
 
-.triad {
-  margin-top: 88px;
+.categories {
+  margin-top: 72px;
   position: relative;
   z-index: 2;
 }
 
-/* Header — label + date, separes par un filet encre */
-.head {
+/* ----- Chapter mark (unified) ----- */
+
+.chapterMark {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 32px;
-  padding-bottom: 14px;
-  border-bottom: 2px solid var(--ink);
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
+  margin-bottom: 48px;
 }
-.label {
+
+.cNum { letter-spacing: 0.2em; font-weight: 500; }
+.cSep { opacity: 0.3; }
+.cLabel { opacity: 0.75; }
+
+/* ----- Section intro ----- */
+
+.sectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 44px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.sectionLabel { max-width: 62ch; }
+
+.sectionKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--mono);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-weight: 500;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--stone700);
+  margin-bottom: 18px;
 }
-.date {
+
+.sectionKickerDot {
+  width: 6px;
+  height: 6px;
+  background: var(--ink);
+}
+
+.sectionTitle {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.sectionTitle em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.sectionDeck {
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--stone700);
+  margin: 18px 0 0;
+  max-width: 58ch;
+}
+
+.sectionAll {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stone500);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
 }
 
-/* Grille asymetrique : hero 7fr + sidebar 5fr */
+.sectionAll:hover { color: var(--ink); }
+
+.sectionAllArrow {
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.sectionAll:hover .sectionAllArrow { transform: translateX(4px); }
+
+/* ══════ GRID — 5 columns, shared borders ══════ */
+
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 0;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid rgba(10, 10, 10, 0.1);
+  border-left: 1px solid rgba(10, 10, 10, 0.1);
 }
 
-/* ===== Hero card (colonne gauche) ===== */
-.hero {
-  position: relative;
-  overflow: hidden;
-}
-.heroLink {
-  display: block;
-  position: relative;
-  text-decoration: none;
-  color: inherit;
-  aspect-ratio: 3/2;
-}
-.heroCover {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  overflow: hidden;
-  background: var(--stone50);
-}
-
-/* Texture hatching pattern (hero) */
-.hero .coverTexture {
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(
-      135deg,
-      var(--tex-a, var(--stone50)),
-      var(--tex-a, var(--stone50)) 14px,
-      var(--tex-b, var(--stone300)) 14px,
-      var(--tex-b, var(--stone300)) 15px
-    );
-  transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
-}
-.hero:hover .coverTexture {
-  transform: scale(1.03);
-}
-
-.heroGradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(10, 10, 10, 0.7) 0%, transparent 60%);
-  transition: background 0.4s ease;
-}
-.hero:hover .heroGradient {
-  background: linear-gradient(to top, rgba(10, 10, 10, 0.82) 0%, transparent 65%);
-}
-
-/* Badge format top-left */
-.heroBadge {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--paper);
-  background: rgba(10, 10, 10, 0.6);
-  backdrop-filter: blur(4px);
-  padding: 5px 10px;
-  z-index: 3;
-}
-
-/* Category chip (shared with sidebar) */
-.chip {
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--paper);
-  background: var(--cat-color, var(--ink));
-  padding: 4px 9px;
-  align-self: flex-start;
-}
-
-/* Hero body — overlaid at bottom */
-.heroBody {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 28px 24px;
+.card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  z-index: 3;
-}
-.heroH {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 28px;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--paper);
-  margin: 0;
-  text-wrap: balance;
-  position: relative;
-}
-.heroH em {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-}
-/* Animated underline on hover */
-.heroH::after {
-  content: '';
-  position: absolute;
-  bottom: -3px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--cat-color, var(--paper));
-  transition: width 0.4s cubic-bezier(0.3, 0, 0.2, 1);
-}
-.hero:hover .heroH::after {
-  width: 100%;
-}
-
-.heroMeta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(247, 245, 240, 0.7);
-}
-.metaSep {
-  opacity: 0.5;
-}
-
-/* ===== Sidebar (colonne droite) — full-bleed cards ===== */
-.sidebar {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Sidebar card — full-bleed image with text overlay */
-.side {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
-}
-.side + .side {
-  border-top: 1px solid rgba(247, 245, 240, 0.15);
-}
-.sideLink {
-  display: block;
-  position: relative;
-  text-decoration: none;
-  color: inherit;
-  height: 100%;
-}
-
-/* Full-bleed cover */
-.sideCover {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  overflow: hidden;
-  background: var(--stone50);
-}
-
-/* Texture hatching pattern (sidebar) */
-.side .coverTexture {
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(
-      135deg,
-      var(--tex-a, var(--stone50)),
-      var(--tex-a, var(--stone50)) 14px,
-      var(--tex-b, var(--stone300)) 14px,
-      var(--tex-b, var(--stone300)) 15px
-    );
-  transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
-}
-.side:hover .coverTexture {
-  transform: scale(1.04);
-}
-
-/* Gradient overlay bottom */
-.sideGradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(10, 10, 10, 0.75) 0%, rgba(10, 10, 10, 0.2) 45%, transparent 70%);
-  transition: background 0.4s ease;
-}
-.side:hover .sideGradient {
-  background: linear-gradient(to top, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.3) 50%, transparent 75%);
-}
-
-/* Format badge top-left */
-.sideBadge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--paper);
-  background: rgba(10, 10, 10, 0.55);
-  backdrop-filter: blur(4px);
-  padding: 4px 9px;
-  z-index: 3;
-}
-
-/* Play button — centered on card */
-.sidePlay {
-  position: absolute;
-  left: 50%;
-  top: 45%;
-  transform: translate(-50%, -50%);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  border-right: 1px solid rgba(10, 10, 10, 0.1);
+  border-bottom: 1px solid rgba(10, 10, 10, 0.1);
   background: var(--paper);
-  color: var(--cat-dark, var(--ink));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 16px rgba(10, 10, 10, 0.22);
-  transition: transform 0.3s ease;
-  z-index: 3;
-}
-.sidePlay svg {
-  width: 20px;
-  height: 20px;
-  margin-left: 2px;
-}
-.side:hover .sidePlay {
-  transform: translate(-50%, -50%) scale(1.1);
 }
 
-/* Body text — overlaid at bottom */
-.sideBody {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 16px 18px;
+/* ── Image ── */
+
+.cardImgLink {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: var(--stone50);
+}
+
+.cardImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.cardImgLink:hover .cardImg {
+  opacity: 0.85;
+}
+
+/* ── Body ── */
+
+.cardBody {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  z-index: 3;
+  flex: 1;
+  padding: 20px;
 }
-.sideH {
+
+/* ── Header — dot + icon + name ── */
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--u-color, var(--stone400));
+  flex-shrink: 0;
+}
+
+.cardSvg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--ink);
+  opacity: 0.45;
+}
+
+.cardName {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.cardTagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--stone500);
+  margin: 6px 0 0;
+}
+
+/* ── Article list ── */
+
+.cardArticles {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(10, 10, 10, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.cardLink {
+  display: block;
+  text-decoration: none;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.06);
+}
+
+.cardLink:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cardLink:first-child {
+  padding-top: 0;
+}
+
+.cardTitle {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 18px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: 15px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
   margin: 0;
-  text-wrap: balance;
-  color: var(--paper);
-  position: relative;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
 }
-.sideH em {
+
+.cardTitle em {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 500;
 }
-/* Animated underline on hover */
-.sideH::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--cat-color, var(--paper));
-  transition: width 0.35s cubic-bezier(0.3, 0, 0.2, 1);
+
+.cardLink:hover .cardTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
-.side:hover .sideH::after {
-  width: 100%;
-}
-.sideMeta {
+
+/* ── Footer — meta + explore ── */
+
+.cardFoot {
+  margin-top: auto;
+  padding-top: 16px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardExplore {
+  display: inline-flex;
   align-items: center;
-  gap: 4px 8px;
+  gap: 8px;
   font-family: var(--mono);
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(247, 245, 240, 0.65);
+  color: var(--ink);
+  text-decoration: none;
+  transition: gap 0.3s ease;
+  padding-top: 12px;
+  border-top: 1px solid rgba(10, 10, 10, 0.06);
 }
 
-/* ====== RESPONSIVE ====== */
+.cardExplore:hover { gap: 12px; }
+.cardExplore svg { width: 14px; height: 14px; }
 
-/* Narrow laptops (<=1080px) */
+/* ══════════════════════════════════════════════════════════════════════ */
+/*  RESPONSIVE                                                          */
+/* ══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1280px) {
+  .cardBody { padding: 18px; }
+  .cardTitle { font-size: 14px; }
+}
+
 @media (max-width: 1080px) {
-  .heroH { font-size: 24px; }
-  .sideH { font-size: 16px; }
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .cardImgLink { aspect-ratio: 3/2; }
 }
 
-/* Tablets (<=880px) */
 @media (max-width: 880px) {
-  .head { margin-bottom: 24px; padding-bottom: 12px; }
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .heroLink { aspect-ratio: 16/9; }
-  .heroH { font-size: 24px; }
-  .sidebar {
-    flex-direction: row;
-  }
-  .side + .side {
-    border-top: none;
-    border-left: 1px solid rgba(247, 245, 240, 0.15);
-  }
+  .sectionHead { grid-template-columns: 1fr; gap: 20px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .chapterMark { margin-bottom: 36px; }
 }
 
-/* Small phones (<=640px) */
 @media (max-width: 640px) {
-  .triad { margin-top: 56px; }
-  .head { margin-bottom: 20px; padding-bottom: 10px; }
-  .grid { grid-template-columns: 1fr; gap: 0; }
-
-  /* Hero : image + texte separes (pas d'overlay) */
-  .heroLink { aspect-ratio: 4/3; }
-  .heroGradient { display: none; }
-  .heroBadge { top: 12px; left: 12px; }
-  .heroBody {
-    position: relative;
-    padding: 18px 0 20px;
-    background: transparent;
-  }
-  .heroH {
-    font-size: 24px;
-    color: var(--ink);
-  }
-  .heroH::after { background: var(--cat-color, var(--ink)); }
-  .heroMeta { color: var(--stone500); }
-  .hero .chip { margin-top: 0; }
-
-  /* Sidebar — stack vertical */
-  .sidebar { flex-direction: column; }
-  .side { flex: none; aspect-ratio: 16/9; }
-  .side + .side {
-    border-left: none;
-    border-top: 1px solid rgba(247, 245, 240, 0.15);
-  }
-  .sideBody { padding: 14px 16px; }
-  .sideH { font-size: 16px; }
-  .sidePlay { width: 40px; height: 40px; }
-  .sidePlay svg { width: 16px; height: 16px; }
+  .sectionHead { margin-bottom: 28px; }
+  .sectionTitle { font-size: clamp(26px, 6vw, 36px); }
+  .sectionDeck { font-size: 14px; }
+  .categories { margin-top: 56px; }
+  .grid { grid-template-columns: 1fr; }
+  .cardImgLink { aspect-ratio: 16/9; }
+  .chapterMark { margin-bottom: 28px; }
+  .cardTitle { font-size: 16px; }
 }
 
-/* Tiny phones (<=480px) */
 @media (max-width: 480px) {
-  .heroH { font-size: 20px; }
-  .sideH { font-size: 14px; }
-  .sideBody { padding: 12px 14px; gap: 5px; }
-  .sideBadge { font-size: 8px; padding: 3px 7px; }
+  .cardBody { padding: 16px; }
+  .cardTitle { font-size: 14px; }
+  .cardTagline { display: none; }
 }
 
-/* Very small phones (<=360px) */
-@media (max-width: 360px) {
-  /* Inherited from globals: .nlinline-h, .edito-title etc => 20px */
+@media (prefers-reduced-motion: reduce) {
+  .cardImg,
+  .cardExplore {
+    transition: none !important;
+  }
 }

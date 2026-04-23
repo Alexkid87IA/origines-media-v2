@@ -1,52 +1,46 @@
-/* ===== Section 02 — "Dernières publications" =====
-   Grille éditoriale avec mini-vignettes. Pattern flux chronologique tous formats.
-   Brand Bible: pill buttons, Archivo 800 titles, colored accents, stagger reveal. */
+/* ===== Section 03 — "Dernières publications" ===== */
 
 .feed {
-  margin-top: 56px;
-  padding-top: 24px;
-  border-top: 1px solid var(--ink);
+  margin-top: 72px;
   position: relative;
   z-index: 2;
 }
 
-/* Chapter mark — Brand Bible pattern */
-.feedChapter {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: 14px;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+/* ----- Chapter mark (unified with Ch.01 / Ch.02) ----- */
+
+.chapterMark {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
   margin-bottom: 20px;
 }
-.feedChapterNum {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--stone500);
-}
-.feedChapterRule {
-  width: 32px;
-  height: 1px;
-  background: var(--stone300);
+
+.cNum { letter-spacing: 0.2em; font-weight: 500; }
+.cSep { opacity: 0.3; }
+.cLabel {
+  opacity: 0.75;
+  font-size: inherit;
+  font-weight: inherit;
+  margin: 0;
 }
 
-/* Header */
-.feedHead {
+/* ----- Section intro ----- */
+
+.sectionHead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 24px;
-  margin-bottom: 28px;
+  gap: 40px;
+  margin-bottom: 44px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ink);
 }
-.feedLabel {
-  max-width: 60ch;
-}
-.feedKicker {
+
+.sectionLabel { max-width: 62ch; }
+
+.sectionKicker {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -56,39 +50,43 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--stone700);
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
-.feedKickerPulse {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2E9B74;
-  box-shadow: 0 0 0 rgba(46, 155, 116, 0.6);
-  animation: feedPulse 2.4s ease-in-out infinite;
+
+.sectionKickerDot {
+  width: 6px;
+  height: 6px;
+  background: var(--ink);
 }
-@keyframes feedPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(46, 155, 116, 0.55); }
-  50%      { box-shadow: 0 0 0 6px rgba(46, 155, 116, 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .feedKickerPulse { animation: none !important; }
-}
-.feedTitle {
+
+.sectionTitle {
   font-family: var(--display);
   font-weight: 900;
-  font-size: clamp(28px, 3.6vw, 44px);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.035em;
   color: var(--ink);
   margin: 0;
   text-wrap: balance;
 }
-.feedTitle em {
+
+.sectionTitle em {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 500;
+  letter-spacing: -0.015em;
 }
-.feedAll {
+
+.sectionDeck {
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--stone700);
+  margin: 18px 0 0;
+  max-width: 58ch;
+}
+
+.sectionAll {
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -101,193 +99,155 @@
   transition: color 0.2s ease;
   white-space: nowrap;
 }
-.feedAll:hover { color: var(--ink); }
-.feedAllCount {
-  font-family: var(--mono);
-  font-size: 9px;
-  padding: 2px 9px;
-  background: var(--stone100);
-  color: var(--stone700);
-  letter-spacing: 0.08em;
-  border-radius: 999px;
-}
-.feedAllArrow {
-  display: inline-block;
+
+.sectionAll:hover { color: var(--ink); }
+
+.sectionAllArrow {
   transition: transform 0.3s ease;
-}
-.feedAll:hover .feedAllArrow { transform: translateX(4px); }
-
-/* Deck explicatif sous le titre */
-.feedDeck {
-  font-family: var(--body);
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--stone700);
-  margin: 10px 0 0;
-  max-width: 54ch;
+  display: inline-block;
 }
 
-/* Barre de filtres verticales — Brand Bible pill shape (borderRadius: 999) */
+.sectionAll:hover .sectionAllArrow { transform: translateX(4px); }
+
+/* Filtres */
 .feedFilters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid var(--stone100);
+  gap: 6px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.08);
 }
+
 .feedFilter {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  font-family: var(--body);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink);
-  background: var(--pure);
-  border: 1.5px solid var(--chip-color, var(--stone100));
-  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(10, 10, 10, 0.1);
   cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease,
-              transform 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
+
 .feedFilterDot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--chip-color, var(--stone500));
+  background: var(--chip-color, var(--stone400));
   flex-shrink: 0;
-  transition: background 0.25s ease, transform 0.25s ease;
 }
+
 .feedFilterDotAll {
   background: var(--ink);
 }
+
 .feedFilterCount {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--stone500);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--stone400);
   padding-left: 8px;
-  border-left: 1px solid var(--stone100);
+  border-left: 1px solid rgba(10, 10, 10, 0.08);
   margin-left: 2px;
-  transition: color 0.25s ease, border-left-color 0.25s ease;
 }
+
 .feedFilter:hover {
   border-color: var(--chip-color, var(--ink));
   background: var(--stone50);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(10,10,10,0.06);
 }
-.feedFilter:hover .feedFilterDot {
-  transform: scale(1.3);
-}
-.feedFilter:hover .feedFilterCount {
-  color: var(--chip-color, var(--ink));
-  border-left-color: var(--chip-color, var(--ink));
-}
+
 .feedFilterActive {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
+
 .feedFilterActive .feedFilterDot {
   background: var(--chip-color, var(--paper));
 }
+
 .feedFilterActive .feedFilterCount {
-  color: rgba(247,245,240,0.7);
-  border-left-color: rgba(247,245,240,0.3);
+  color: rgba(247, 245, 240, 0.6);
+  border-left-color: rgba(247, 245, 240, 0.2);
 }
 
-/* Toolbar : compteur à gauche + sélecteur tri à droite */
+/* Toolbar : filtre actif + tri */
 .feedToolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--stone100);
+  gap: 16px;
+  margin-bottom: 20px;
 }
-.feedToolbarCount {
+
+.feedToolbarLabel {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stone500);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.feedToolbarCount strong {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.feedToolbarSep {
-  opacity: 0.45;
-}
-.feedFilterLabel {
-  color: var(--ink);
-  font-weight: 500;
+  gap: 8px;
 }
 
-/* Sort selector — Brand Bible pill */
+.feedToolbarSep {
+  opacity: 0.35;
+}
+
+/* Sort selector */
 .feedSort {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
 }
-.feedSortLabel {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--stone500);
-}
+
 .feedSortWrap {
   position: relative;
   display: inline-flex;
   align-items: center;
 }
+
 .feedSortSelect {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  font-family: var(--body);
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--ink);
-  background: var(--pure);
-  border: 1.5px solid var(--stone100);
-  border-radius: 999px;
-  padding: 6px 34px 6px 14px;
+  background: transparent;
+  border: 1px solid rgba(10, 10, 10, 0.1);
+  padding: 6px 30px 6px 12px;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-  min-width: 140px;
+  transition: border-color 0.2s ease;
 }
+
 .feedSortSelect:hover {
   border-color: var(--ink);
-  background: var(--stone50);
 }
+
 .feedSortSelect:focus {
   outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
+
 .feedSortChevron {
   position: absolute;
-  right: 14px;
+  right: 10px;
   pointer-events: none;
   color: var(--stone500);
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease;
 }
+
 .feedSortWrap:hover .feedSortChevron {
   color: var(--ink);
 }
@@ -322,47 +282,145 @@
   text-underline-offset: 3px;
 }
 
-/* Grille 4x4 — 4 colonnes (16 items) */
+/* Grille 2 colonnes */
 .feedGrid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
-  background: var(--stone100);
-  border: 1px solid var(--stone100);
+  background: rgba(10, 10, 10, 0.08);
+  border: 1px solid rgba(10, 10, 10, 0.1);
 }
 
-/* Featured first item — 2 columns, bigger presence. */
-.feedItem:first-child {
-  grid-column: span 2;
+/* Standard item — left column, every even-indexed item */
+
+/* ── Cinematic card — full-bleed photo + text overlay (right column) ── */
+.feedItemCinematic {
+  grid-column: auto;
 }
-.feedItem:first-child .feedLink {
-  grid-template-columns: 160px 1fr;
-  gap: 20px;
-  padding: 22px;
+.feedItemCinematic::before {
+  display: none;
 }
-.feedItem:first-child .feedThumb {
-  width: 160px;
-  height: 160px;
+.feedCineLink {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
 }
-.feedItem:first-child .feedH {
-  font-size: 20px;
-  font-weight: 800;
-  -webkit-line-clamp: 3;
+.feedCineImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.feedItemCinematic:hover .feedCineImg {
+  transform: scale(1.04);
+}
+.feedCineGrad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(10, 10, 10, 0.1) 0%,
+    rgba(10, 10, 10, 0.55) 40%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+.feedCineBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 32px;
+  height: 100%;
+  margin-left: 45%;
+}
+.feedCineBody .feedMeta {
+  color: rgba(247, 245, 240, 0.6);
+}
+.feedCineBody .feedDot {
+  background: var(--cat-color, rgba(247, 245, 240, 0.5));
+}
+.feedCineBody .feedTime {
+  color: rgba(247, 245, 240, 0.8);
+}
+.feedCineBody .feedFormat {
+  color: rgba(247, 245, 240, 0.5);
+}
+.feedCineBody .feedSep {
+  color: rgba(247, 245, 240, 0.3);
+}
+.feedCineH {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1.1;
   letter-spacing: -0.025em;
+  color: var(--paper);
+  margin: 0;
+  text-wrap: balance;
+  transition: color 0.3s ease;
 }
-.feedItem:first-child .feedExcerpt {
-  -webkit-line-clamp: 3;
+.feedCineH em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
 }
-.feedItem:first-child .feedMeta {
-  font-size: 10px;
+.feedCineExcerpt {
+  font-family: var(--body);
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(247, 245, 240, 0.6);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.feedCineFoot {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 240, 0.5);
+  margin-top: 4px;
+}
+.feedCinePlay {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(247, 245, 240, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(247, 245, 240, 0.25);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.feedItemCinematic:hover .feedCinePlay {
+  transform: scale(1.1);
+  background: rgba(247, 245, 240, 0.25);
 }
 
 /* ── In-grid CTA — cassure encre + pastilles univers ── */
 .feedGridCta {
-  grid-column: span 3;
+  grid-column: 1 / -1;
   background: var(--ink);
   position: relative;
   overflow: hidden;
@@ -383,40 +441,43 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-  padding: 48px;
+  gap: 16px;
+  padding: 52px 56px;
   flex-shrink: 0;
-  border-right: 1px solid var(--stone700);
-  min-width: 200px;
+  border-right: 1px solid rgba(247, 245, 240, 0.08);
+  min-width: 220px;
 }
 
 .feedGridCtaNum {
   font-family: var(--display);
   font-weight: 900;
-  font-size: 80px;
-  line-height: 0.85;
-  letter-spacing: -0.05em;
-  color: var(--stone700);
-  transition: color 0.5s cubic-bezier(.2,.7,.2,1),
-              transform 0.5s cubic-bezier(.2,.7,.2,1);
+  font-size: 88px;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: var(--paper);
+  opacity: 0.15;
+  transition: opacity 0.5s cubic-bezier(.2,.7,.2,1),
+              transform 0.5s cubic-bezier(.2,.7,.2,1),
+              letter-spacing 0.5s cubic-bezier(.2,.7,.2,1);
 }
 .feedGridCtaLink:hover .feedGridCtaNum {
-  color: var(--paper);
-  transform: scale(1.04);
+  opacity: 1;
+  transform: scale(1.06);
+  letter-spacing: -0.03em;
 }
 
 .feedGridCtaItalic {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.3;
-  color: var(--stone500);
+  color: rgba(247, 245, 240, 0.35);
   transition: color 0.4s ease;
   white-space: nowrap;
 }
 .feedGridCtaLink:hover .feedGridCtaItalic {
-  color: var(--stone300);
+  color: rgba(247, 245, 240, 0.7);
 }
 
 /* ── Colonne droite : pastilles + action ── */
@@ -451,18 +512,21 @@
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.06em;
-  padding: 5px 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
   border: 1px solid var(--pill);
   color: var(--pill);
-  opacity: 0.55;
+  opacity: 0.5;
   transition: opacity 0.35s ease,
               background 0.35s ease,
-              color 0.35s ease;
+              color 0.35s ease,
+              transform 0.35s ease;
 }
 .feedGridCtaLink:hover .feedGridCtaPill {
   opacity: 1;
   background: var(--pill);
   color: var(--ink);
+  transform: translateY(-1px);
 }
 /* Stagger l'apparition des pastilles au hover */
 .feedGridCtaPill:nth-child(1)  { transition-delay: 0ms; }
@@ -481,11 +545,11 @@
   display: block;
   width: 100%;
   height: 1px;
-  background: var(--stone700);
+  background: rgba(247, 245, 240, 0.08);
   transition: background 0.4s ease;
 }
 .feedGridCtaLink:hover .feedGridCtaRule {
-  background: var(--stone500);
+  background: rgba(247, 245, 240, 0.2);
 }
 
 .feedGridCtaAction {
@@ -498,9 +562,9 @@
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--stone500);
+  color: rgba(247, 245, 240, 0.4);
   transition: color 0.3s ease;
 }
 .feedGridCtaLink:hover .feedGridCtaLabel {
@@ -510,7 +574,7 @@
 .feedGridCtaArrow {
   width: 24px;
   height: 24px;
-  color: var(--stone500);
+  color: rgba(247, 245, 240, 0.3);
   flex-shrink: 0;
   transition: color 0.3s ease,
               transform 0.5s cubic-bezier(.2,.7,.2,1);
@@ -734,7 +798,7 @@
     flex-direction: row;
     padding: 28px 24px;
     border-right: none;
-    border-bottom: 1px solid var(--stone700);
+    border-bottom: 1px solid rgba(247, 245, 240, 0.08);
     min-width: 0;
     gap: 16px;
   }
@@ -762,44 +826,37 @@
   .feedLink { grid-template-columns: 76px 1fr; padding: 14px 14px 14px 12px; gap: 12px; }
   .feedThumb { width: 76px; height: 76px; }
   .feedH { font-size: 14px; }
-  .feedItem:first-child .feedLink { grid-template-columns: 120px 1fr; gap: 16px; padding: 18px; }
-  .feedItem:first-child .feedThumb { width: 120px; height: 120px; }
-  .feedItem:first-child .feedH { font-size: 17px; }
-  .feedGridCtaNum { font-size: 30px; }
+  .feedCineH { font-size: 18px; }
+  .feedGridCtaNum { font-size: 64px; }
 }
 
 /* ── Responsive — tablets (<=880px) ── */
 @media (max-width: 880px) {
-  .feedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .feedItem:first-child { grid-column: span 2; }
-  .feedItem:first-child .feedLink { grid-template-columns: 110px 1fr; gap: 14px; padding: 16px; }
-  .feedItem:first-child .feedThumb { width: 110px; height: 110px; }
-  .feedItem:first-child .feedH { font-size: 16px; -webkit-line-clamp: 2; }
-  .feedGridCta { grid-column: 1 / -1; }
+  .sectionHead { grid-template-columns: 1fr; gap: 20px; }
+  .feedCineBody { padding: 20px; }
+  .feedCineH { font-size: 17px; }
   .feedChapter { margin-bottom: 16px; }
 
-  /* Touch targets */
-  .feedFilter {
-    min-height: 40px;
-  }
-  .feedAll {
-    min-height: 40px;
-  }
-  /* Font-size minimum on mobile */
+  .feedFilter { min-height: 40px; }
+  .feedAll { min-height: 40px; }
   .feedDot, .feedMeta, .feedSep { font-size: 11px !important; }
   .feedAllCount, .feedFilterCount { font-size: 10px; }
 }
 
 /* ── Responsive — small phones (<=640px) ── */
 @media (max-width: 640px) {
+  .sectionHead { margin-bottom: 28px; }
+  .sectionTitle { font-size: clamp(26px, 6vw, 36px); }
+  .sectionDeck { font-size: 14px; }
   .feedGrid { grid-template-columns: 1fr; }
-  .feedItem:first-child { grid-column: span 1; }
-  .feedItem:first-child .feedLink { grid-template-columns: 80px 1fr; gap: 14px; padding: 14px 14px 14px 12px; }
-  .feedItem:first-child .feedThumb { width: 80px; height: 80px; }
-  .feedItem:first-child .feedH { font-size: 15px; -webkit-line-clamp: 2; }
+  .feedItemCinematic { grid-column: span 1; }
+  .feedCineLink { min-height: 200px; }
+  .feedCineH { font-size: 16px; }
+  .feedCineExcerpt { display: none; }
+  .feedCinePlay { left: 16px; bottom: auto; top: 16px; width: 36px; height: 36px; }
   .feedGridCta { grid-column: span 1; }
   .feedGridCtaLink { padding: 14px 16px; gap: 12px; }
-  .feedGridCtaNum { font-size: 24px; }
+  .feedGridCtaNum { font-size: 40px; }
   .feedHead { grid-template-columns: 1fr; align-items: start; gap: 14px; }
   .feedLink { padding: 14px 14px 14px 12px; }
   .feedH { font-size: 14px; }
@@ -818,19 +875,12 @@
   .feedThumb { width: 64px; height: 64px; }
   .feedH { font-size: 13px; }
   .feedExcerpt { font-size: 11.5px; -webkit-line-clamp: 2; }
-  .feedItem:first-child .feedLink,
-  .feedItem:last-child .feedLink { grid-template-columns: 64px 1fr; gap: 10px; padding: 12px; }
-  .feedItem:first-child .feedThumb,
-  .feedItem:last-child .feedThumb { width: 64px; height: 64px; }
-  .feedItem:first-child .feedH,
-  .feedItem:last-child .feedH { font-size: 14px; }
   .feedChapter { font-size: 12px; margin-bottom: 12px; }
   .feedFilter { font-size: 11px; padding: 7px 10px; }
+  .feedGridCtaNum { font-size: 32px; }
 }
 
 /* ── Responsive — très petits mobiles (<=360px) ── */
 @media (max-width: 360px) {
-  .feedTitle {
-    font-size: 20px !important;
-  }
+  .feedTitle { font-size: 20px !important; }
 }

@@ -1,427 +1,376 @@
-/* ===== Section 06 -- "La Chaine" (V4 compact Big Think) ===== */
+/* ===== Ch.05 — Nos programmes ===== */
 
-/* ---- Chapter mark ---- */
+.vc {
+  margin-top: 72px;
+  margin-left: calc(-1 * var(--side));
+  margin-right: calc(-1 * var(--side));
+  padding: 0 var(--side) 44px;
+  background: var(--ink);
+  position: relative;
+  z-index: 2;
+}
+
+/* ----- Chapter mark (paper on dark) ----- */
+
 .chapterMark {
   display: flex;
   align-items: baseline;
   gap: 16px;
-  padding-top: 12px;
-  border-top: 1px solid #f7f5f0;
+  padding-top: 44px;
+  border-top: none;
   margin-bottom: 20px;
-  position: relative;
-  z-index: 2;
-  flex-wrap: wrap;
-}
-.cNum { letter-spacing: 0.2em; font-weight: 500; color: rgba(247, 245, 240, 0.8); }
-.cSep { opacity: 0.3; color: rgba(247, 245, 240, 0.8); }
-.cLabel { opacity: 0.75; color: rgba(247, 245, 240, 0.8); }
-
-/* ---- Section wrapper (dark background) ---- */
-.vc {
-  margin-top: 96px;
-  position: relative;
-  z-index: 2;
-  background: #0e0d12;
-  padding: 72px var(--side) 64px;
-  margin-left: calc(-1 * var(--side));
-  margin-right: calc(-1 * var(--side));
+  color: var(--paper);
 }
 
-/* ---- Header ---- */
-.vcHead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 40px;
-  margin-bottom: 44px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid rgba(247, 245, 240, 0.15);
+.cNum { letter-spacing: 0.2em; font-weight: 500; opacity: 0.6; }
+.cSep { opacity: 0.2; }
+.cLabel {
+  opacity: 0.5;
+  font-size: inherit;
+  font-weight: inherit;
+  margin: 0;
 }
-.vcLabel { max-width: 62ch; }
 
-.vcKicker {
+/* ----- Section intro ----- */
+
+.sectionIntro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+  padding: 40px 0 36px;
+  margin-bottom: 0;
+  border-bottom: 1px solid rgba(247, 245, 240, 0.1);
+}
+
+.introLeft { max-width: 640px; }
+
+.introTag {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(247, 245, 240, 0.5);
-  margin-bottom: 18px;
+  color: rgba(247, 245, 240, 0.45);
+  margin-bottom: 16px;
 }
 
-.vcKickerIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  background: #f7f5f0;
-  color: #0e0d12;
+.introTagDot {
+  width: 8px;
+  height: 8px;
+  background: var(--paper);
   flex-shrink: 0;
 }
-.vcKickerIcon svg { width: 10px; height: 10px; margin-left: 1px; }
 
-.vcTitle {
+.introHeadline {
   font-family: var(--display);
   font-weight: 900;
-  font-size: clamp(30px, 4vw, 52px);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  color: #f7f5f0;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--paper);
   margin: 0;
   text-wrap: balance;
 }
-.vcTitle em {
+
+.introHeadline em {
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  color: #f7f5f0;
+  font-weight: 400;
 }
 
-.vcDeck {
+.introDesc {
   font-family: var(--body);
   font-size: 15px;
-  line-height: 1.55;
-  color: rgba(247, 245, 240, 0.55);
+  line-height: 1.6;
+  color: rgba(247, 245, 240, 0.5);
   margin: 18px 0 0;
-  max-width: 56ch;
+  max-width: 52ch;
 }
 
-.vcAll {
+.introRight {
+  flex-shrink: 0;
+  padding-bottom: 6px;
+}
+
+.introLink {
   font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #f7f5f0;
+  color: rgba(247, 245, 240, 0.4);
   text-decoration: none;
-  white-space: nowrap;
-  padding: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s ease, gap 0.3s ease;
+}
+
+.introLink:hover {
+  color: var(--paper);
+  gap: 12px;
+}
+
+.introLink svg { width: 14px; height: 14px; }
+
+/* ══════ GRID — 3 columns ══════ */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(247, 245, 240, 0.06);
+  border-left: 1px solid rgba(247, 245, 240, 0.06);
+  margin-top: 36px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(247, 245, 240, 0.06);
+  border-bottom: 1px solid rgba(247, 245, 240, 0.06);
+}
+
+/* ── Image ── */
+
+.cardImgLink {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: rgba(247, 245, 240, 0.03);
+}
+
+.cardImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: opacity 0.3s ease;
 }
-.vcAll:hover { opacity: 0.6; }
 
-/* ---- Generic link ---- */
-.vdsLink {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-}
+.cardImgLink:hover .cardImg { opacity: 0.8; }
 
-/* ---- Collection filters ---- */
-.vcFilters {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 32px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding-bottom: 4px;
-}
-.vcFilters::-webkit-scrollbar { display: none; }
-
-.vcFilter {
-  font-family: var(--body);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(247, 245, 240, 0.5);
-  background: transparent;
-  border: 1.5px solid rgba(247, 245, 240, 0.15);
-  border-radius: 999px;
-  padding: 6px 14px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.3s ease;
-}
-.vcFilter:hover {
-  color: #f7f5f0;
-  border-color: rgba(247, 245, 240, 0.4);
-}
-.vcFilter.isActive {
-  color: #0e0d12;
-  background: #f7f5f0;
-  border-color: #f7f5f0;
-}
-
-/* ---- Grid 5x2 ---- */
-.vcGrid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 20px 16px;
-  margin-bottom: 32px;
-}
-
-/* ---- Card ---- */
-.vcCard {
-  background: #16151c;
-  border: 1px solid rgba(247, 245, 240, 0.08);
-  border-radius: 0;
-}
-
-/* Thumbnail */
-.vcCardThumb {
-  position: relative;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-  margin: 0;
-  background: #1a1920;
-}
-.vcCardImg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.3, 0, 0.2, 1);
-}
-.vcCard:hover .vcCardImg { transform: scale(1.04); }
-
-/* Play icon -- bottom-left */
-.vcCardPlay {
+.cardPlay {
   position: absolute;
-  bottom: 14px;
-  left: 14px;
-  width: 28px;
-  height: 28px;
+  bottom: 10px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.35);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 3;
-  color: rgba(247, 245, 240, 0.9);
-  transition: transform 0.3s ease;
-}
-.vcCardPlay svg { width: 16px; height: 16px; }
-.vcCard:hover .vcCardPlay { transform: scale(1.15); }
-
-/* Duration -- bottom-right */
-.vcCardDur {
-  position: absolute;
-  bottom: 16px;
-  right: 14px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: rgba(247, 245, 240, 0.85);
-  z-index: 3;
+  color: var(--paper);
+  z-index: 2;
 }
 
-/* Body -- text below image */
-.vcCardBody { padding: 16px 20px 20px; }
+.cardPlay svg { width: 10px; height: 10px; margin-left: 1px; }
 
-/* Title */
-.vcCardH {
+/* ── Body ── */
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+/* ── Header — dot + name ── */
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--p-color, rgba(247, 245, 240, 0.3));
+  flex-shrink: 0;
+}
+
+.cardName {
   font-family: var(--display);
   font-weight: 800;
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  margin: 0;
+}
+
+.cardTagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(247, 245, 240, 0.35);
+  margin: 6px 0 0;
+}
+
+/* ── Video list ── */
+
+.cardVideos {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(247, 245, 240, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.cardLink {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  text-decoration: none;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(247, 245, 240, 0.06);
+}
+
+.cardLink:last-child { border-bottom: none; padding-bottom: 0; }
+.cardLink:first-child { padding-top: 0; }
+
+.cardTitle {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
   line-height: 1.25;
   letter-spacing: -0.015em;
-  color: #f7f5f0;
-  margin: 0 0 10px;
+  color: rgba(247, 245, 240, 0.85);
+  margin: 0;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  transition: color 0.2s ease;
 }
 
-/* Author */
-.vcCardAuthor {
-  font-family: var(--body);
-  font-size: 13px;
-  font-weight: 700;
-  color: #f7f5f0;
-  margin: 0 0 2px;
+.cardLink:hover .cardTitle {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-/* Role */
-.vcCardRole {
-  font-family: var(--body);
-  font-size: 12px;
-  font-weight: 400;
-  color: rgba(247, 245, 240, 0.5);
-  margin: 0;
-  line-height: 1.4;
-}
-
-/* ---- Collections carousel ---- */
-.vcCollections {
-  margin-top: 48px;
-  padding-top: 40px;
-  border-top: 1px solid rgba(247, 245, 240, 0.12);
-}
-
-.vcCollectionsHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
-.vcCollectionsTitle {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: -0.02em;
-  color: #f7f5f0;
-  margin: 0;
-}
-
-.vcCollectionsNav {
-  display: flex;
-  gap: 8px;
-}
-
-.vcCollNavBtn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: none;
-  background: #f7f5f0;
-  color: #0e0d12;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: opacity 0.25s ease;
-}
-.vcCollNavBtn:hover { opacity: 0.75; }
-.vcCollNavBtn svg { width: 16px; height: 16px; }
-
-.vcCollectionsTrack {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding-bottom: 4px;
-}
-.vcCollectionsTrack::-webkit-scrollbar { display: none; }
-
-.vcCollCard {
-  min-width: 280px;
-  flex: 0 0 calc((100% - 60px) / 4);
-  scroll-snap-align: start;
-  background: #16151c;
-  border: 1px solid rgba(247, 245, 240, 0.08);
-  border-top: 3px solid var(--coll-color, #f7f5f0);
-  transition: border-color 0.3s ease;
-}
-
-.vcCollPosters {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  gap: 2px;
-  aspect-ratio: 1;
-  overflow: hidden;
-}
-
-.vcCollPosterImg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.vcCollBody {
-  padding: 16px;
-}
-
-.vcCollCount {
+.cardDur {
   font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: rgba(247, 245, 240, 0.25);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ── Footer — explore ── */
+
+.cardFoot {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.cardExplore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--coll-color, rgba(247, 245, 240, 0.5));
-  margin-bottom: 6px;
-  display: block;
-}
-
-.vcCollName {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: -0.01em;
-  color: #f7f5f0;
-  margin: 0 0 6px;
-}
-
-.vcCollDesc {
-  font-family: var(--body);
-  font-size: 13px;
-  line-height: 1.45;
   color: rgba(247, 245, 240, 0.5);
-  margin: 0;
+  text-decoration: none;
+  transition: gap 0.3s ease, color 0.3s ease;
+  padding-top: 12px;
+  border-top: 1px solid rgba(247, 245, 240, 0.06);
 }
 
-/* ================================================================ */
-/*  RESPONSIVE                                                       */
-/* ================================================================ */
+.cardExplore:hover { gap: 12px; color: var(--paper); }
+.cardExplore svg { width: 14px; height: 14px; }
 
-/* Laptops (<=1280px) */
+/* ── CTA ── */
+
+.cta {
+  display: flex;
+  justify-content: center;
+  padding-top: 36px;
+}
+
+.ctaLink {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 240, 0.4);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s ease, gap 0.3s ease;
+}
+
+.ctaLink:hover {
+  color: var(--paper);
+  gap: 12px;
+}
+
+.ctaLink svg { width: 14px; height: 14px; }
+
+/* ══════════════════════════════════════════════════════════════════════ */
+/*  RESPONSIVE                                                          */
+/* ══════════════════════════════════════════════════════════════════════ */
+
 @media (max-width: 1280px) {
-  .vcGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; }
-  .vcCardH { font-size: 15px; }
-  .vcTitle { font-size: clamp(26px, 3.5vw, 44px); }
-  .vc { padding: 56px var(--side) 48px; }
-  .vcCollCard { flex: 0 0 calc((100% - 40px) / 3); }
+  .cardBody { padding: 18px; }
+  .cardTitle { font-size: 14px; }
 }
 
-/* Narrow laptops (<=1080px) -- same grid kept */
 @media (max-width: 1080px) {
-  .vcGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; }
-  .vcCardH { font-size: 15px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .cardImgLink { aspect-ratio: 3/2; }
+  .sectionIntro { gap: 32px; }
 }
 
-/* Tablets (<=880px) */
 @media (max-width: 880px) {
-  .vcGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
-  .vcCardH { font-size: 15px; }
-  .vcCardRole { display: none; }
-  .vcHead { grid-template-columns: 1fr; gap: 20px; }
-  .vcFilters { gap: 6px; }
-  .vcCollCard { flex: 0 0 calc((100% - 20px) / 2); }
+  .sectionIntro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .introRight { padding-bottom: 0; }
 }
 
-/* Small phones (<=640px) */
 @media (max-width: 640px) {
-  .vc { margin-top: 0; padding: 48px var(--side) 40px; }
-  .vcGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
-  .vcCardH { font-size: 14px; }
-  .vcCardAuthor { font-size: 12px; }
-  .vcCardRole { display: none; }
-  .vcCardPlay { bottom: 10px; left: 10px; width: 22px; height: 22px; }
-  .vcCardPlay svg { width: 12px; height: 12px; }
-  .vcCardDur { bottom: 12px; right: 10px; font-size: 11px; }
-  .vcCardBody { padding: 10px 2px 6px; }
-  .vcHead { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; padding-bottom: 14px; }
-  .vcAll { display: none; }
-  .vcDeck { display: none; }
-  .vcFilter { font-size: 12px; padding: 6px 14px; }
-  .chapterMark { margin-bottom: 40px; flex-wrap: wrap; }
-  .vcCollCard { flex: 0 0 75%; min-width: 220px; }
-  .vcCollectionsTitle { font-size: 18px; }
-  .vcCollections { margin-top: 32px; padding-top: 28px; }
+  .vc { margin-top: 56px; padding-bottom: 36px; }
+  .chapterMark { padding-top: 36px; }
+  .sectionIntro { padding: 28px 0; }
+  .introHeadline { font-size: clamp(26px, 6vw, 36px); }
+  .introDesc { font-size: 14px; margin-top: 14px; }
+  .grid { grid-template-columns: 1fr; margin-top: 28px; }
+  .cardImgLink { aspect-ratio: 16/9; }
+  .cardTitle { font-size: 16px; }
 }
 
-/* Very small phones (<=480px) */
 @media (max-width: 480px) {
-  .vcCardH { font-size: 13px; }
-  .vcCardAuthor { font-size: 11px; }
-  .chapterMark { font-size: 10px; gap: 8px; }
-  .vcCollCard { flex: 0 0 80%; }
-  .vcCollName { font-size: 15px; }
+  .cardBody { padding: 16px; }
+  .cardTitle { font-size: 14px; }
+  .cardTagline { display: none; }
 }
 
-/* Tiny screens (<=360px) */
-@media (max-width: 360px) {
-  .vcTitle { font-size: 20px !important; }
+@media (prefers-reduced-motion: reduce) {
+  .cardImg,
+  .cardExplore,
+  .ctaLink,
+  .introLink {
+    transition: none !important;
+  }
 }

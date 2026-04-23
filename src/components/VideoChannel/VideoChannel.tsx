@@ -1,365 +1,192 @@
-"use client";
-
-import { useState, useRef, useCallback } from "react";
-import styles from "./VideoChannel.module.css";
+import s from "./VideoChannel.module.css";
 
 /* ------------------------------------------------------------------ */
-/*  Static data — extracted verbatim from homepage-v2.html             */
+/*  Data — 6 programmes, 3 vidéos chacun                               */
 /* ------------------------------------------------------------------ */
 
-type Filter = {
-  slug: string;
-  label: string;
-  color?: string;
-};
-
-const FILTERS: Filter[] = [
-  { slug: "all", label: "Tous" },
-  { slug: "transmission", label: "Transmission", color: "#7B5CD6" },
-  { slug: "etat-d-esprit", label: "\u00C9tat d\u2019esprit", color: "#2E94B5" },
-  { slug: "il-etait-une-fois", label: "Il \u00E9tait une fois", color: "#C99B1E" },
-  { slug: "secrets-pro", label: "Secrets pro.", color: "#3E7DD6" },
-  { slug: "la-lettre", label: "La lettre", color: "#E67839" },
-  { slug: "imagine", label: "Imagine", color: "#D64C90" },
-];
-
-type VideoCard = {
+interface ProgrammeVideo {
   href: string;
-  img: string;
-  duration: string;
   title: string;
-  author: string;
-  role: string;
-  collection: string;
-};
+  duration: string;
+}
 
-const VIDEOS: VideoCard[] = [
-  {
-    href: "/video/sommeil-enquete",
-    img: "/videos/vid-01.jpg",
-    duration: "24 min",
-    title: "Le grand sommeil fran\u00E7ais.",
-    author: "L\u00E9o Marchand",
-    role: "Journaliste \u00B7 Studio Origines",
-    collection: "il-etait-une-fois",
-  },
-  {
-    href: "/video/procrastination-short",
-    img: "/videos/vid-02.jpg",
-    duration: "2 min",
-    title: "Ce que cache la procrastination.",
-    author: "Clara Lef\u00E8vre",
-    role: "Psychologue clinicienne",
-    collection: "etat-d-esprit",
-  },
-  {
-    href: "/video/sens-du-silence",
-    img: "/videos/vid-03.jpg",
-    duration: "32 min",
-    title: "Le sens du silence.",
-    author: "Fr\u00E8re Samuel",
-    role: "Moine b\u00E9n\u00E9dictin \u00B7 Auteur",
-    collection: "transmission",
-  },
-  {
-    href: "/video/ia-lente",
-    img: "/videos/vid-04.jpg",
-    duration: "8 min",
-    title: "Le retour du num\u00E9rique lent.",
-    author: "Nora Belkacem",
-    role: "Designer \u00E9thique \u00B7 Slow Tech Lab",
-    collection: "secrets-pro",
-  },
-  {
-    href: "/video/heritage-silence-short",
-    img: "/videos/vid-05.jpg",
-    duration: "1 min",
-    title: "Un h\u00E9ritage en silence.",
-    author: "Marie Duclos",
-    role: "T\u00E9moignage",
-    collection: "transmission",
-  },
-  {
-    href: "/video/demission-29-ans",
-    img: "/videos/vid-06.jpg",
-    duration: "18 min",
-    title: "J\u2019ai d\u00E9missionn\u00E9 \u00E0 29 ans.",
-    author: "Thomas Renard",
-    role: "Ex-cadre \u00B7 Voyageur",
-    collection: "secrets-pro",
-  },
-  {
-    href: "/video/honte-et-parole",
-    img: "/videos/vid-07.jpg",
-    duration: "14 min",
-    title: "La honte, en nous, sans nous.",
-    author: "Dr. H\u00E9l\u00E8ne Moreau",
-    role: "Psychiatre \u00B7 CHU Lyon",
-    collection: "etat-d-esprit",
-  },
-  {
-    href: "/video/soulages-vitraux",
-    img: "/videos/vid-08.jpg",
-    duration: "9 min",
-    title: "Soulages, la lumi\u00E8re du noir.",
-    author: "Anne-Sophie Vidal",
-    role: "Historienne de l\u2019art",
-    collection: "imagine",
-  },
-  {
-    href: "/video/ennui-modernite",
-    img: "/videos/vid-09.jpg",
-    duration: "11 min",
-    title: "Pourquoi on ne sait plus s\u2019ennuyer.",
-    author: "Dr. Paul Girard",
-    role: "Neuroscientifique \u00B7 CNRS",
-    collection: "etat-d-esprit",
-  },
-  {
-    href: "/video/ecole-du-dehors",
-    img: "/videos/vid-10.jpg",
-    duration: "15 min",
-    title: "L\u2019\u00E9cole du dehors.",
-    author: "Isabelle Peloux",
-    role: "P\u00E9dagogue \u00B7 Fondatrice",
-    collection: "la-lettre",
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/*  Collections data                                                    */
-/* ------------------------------------------------------------------ */
-
-type Collection = {
-  slug: string;
-  label: string;
+interface Programme {
+  id: string;
+  name: string;
+  tagline: string;
   color: string;
-  description: string;
-  episodeCount: number;
-  posters: [string, string, string, string];
-};
+  img: string;
+  videos: ProgrammeVideo[];
+}
 
-const COLLECTIONS: Collection[] = [
+const PROGRAMMES: Programme[] = [
   {
-    slug: "transmission",
-    label: "Transmission",
-    color: "#7B5CD6",
-    description: "Ce qu\u2019on re\u00E7oit, ce qu\u2019on transmet, ce qu\u2019on transforme.",
-    episodeCount: 24,
-    posters: ["/videos/vid-03.jpg", "/videos/vid-05.jpg", "/covers/cover-01.jpg", "/recos/reco_livre.png"],
+    id: "il-etait-une-fois",
+    name: "Il était une fois",
+    tagline: "Grandes enquêtes et documentaires de fond.",
+    color: "#8B7355",
+    img: "/videos/vid-01.jpg",
+    videos: [
+      { href: "/video/sommeil-enquete", title: "Le grand sommeil français.", duration: "24 min" },
+      { href: "/video/village-qui-a-dit-non", title: "Le village qui a dit non.", duration: "28 min" },
+      { href: "/video/riviere-oubliee", title: "La rivière qu'on a oubliée.", duration: "19 min" },
+    ],
   },
   {
-    slug: "etat-d-esprit",
-    label: "\u00C9tat d\u2019esprit",
-    color: "#2E94B5",
-    description: "Explorer les m\u00E9canismes invisibles de notre vie int\u00E9rieure.",
-    episodeCount: 18,
-    posters: ["/videos/vid-02.jpg", "/videos/vid-07.jpg", "/videos/vid-09.jpg", "/recos/reco_podcast.png"],
+    id: "etat-d-esprit",
+    name: "État d'esprit",
+    tagline: "Comprendre ce qui se joue en nous.",
+    color: "#5B7BA5",
+    img: "/videos/vid-02.jpg",
+    videos: [
+      { href: "/video/procrastination-short", title: "Ce que cache la procrastination.", duration: "2 min" },
+      { href: "/video/honte-et-parole", title: "La honte, en nous, sans nous.", duration: "14 min" },
+      { href: "/video/ennui-modernite", title: "Pourquoi on ne sait plus s'ennuyer.", duration: "11 min" },
+    ],
   },
   {
-    slug: "il-etait-une-fois",
-    label: "Il \u00E9tait une fois",
-    color: "#C99B1E",
-    description: "Les histoires oubli\u00E9es qui \u00E9clairent le pr\u00E9sent.",
-    episodeCount: 15,
-    posters: ["/videos/vid-01.jpg", "/covers/cover-02.jpg", "/recos/reco_culture.png", "/recos/reco_film_serie.png"],
+    id: "transmission",
+    name: "Transmission",
+    tagline: "Ce qu'on reçoit, ce qu'on transmet.",
+    color: "#6B8E6B",
+    img: "/videos/vid-03.jpg",
+    videos: [
+      { href: "/video/sens-du-silence", title: "Le sens du silence.", duration: "32 min" },
+      { href: "/video/heritage-silence-short", title: "Un héritage en silence.", duration: "1 min" },
+      { href: "/video/le-corps-invisible", title: "Le corps qu'on ne voit pas.", duration: "20 min" },
+    ],
   },
   {
-    slug: "secrets-pro",
-    label: "Secrets pro.",
-    color: "#3E7DD6",
-    description: "Dans les coulisses des m\u00E9tiers qui fa\u00E7onnent le monde.",
-    episodeCount: 21,
-    posters: ["/videos/vid-04.jpg", "/videos/vid-06.jpg", "/covers/cover-03.jpg", "/recos/reco_produit.png"],
+    id: "secrets-pro",
+    name: "Secrets pro.",
+    tagline: "Ceux qui font autrement racontent comment.",
+    color: "#A07850",
+    img: "/videos/vid-04.jpg",
+    videos: [
+      { href: "/video/ia-lente", title: "Le retour du numérique lent.", duration: "8 min" },
+      { href: "/video/demission-29-ans", title: "J'ai démissionné à 29 ans.", duration: "18 min" },
+      { href: "/video/travailler-moins", title: "Travailler moins pour créer plus.", duration: "7 min" },
+    ],
   },
   {
-    slug: "la-lettre",
-    label: "La lettre",
-    color: "#E67839",
-    description: "Des mots lus \u00E0 voix haute, des lettres qui r\u00E9sonnent.",
-    episodeCount: 12,
-    posters: ["/videos/vid-10.jpg", "/covers/cover-04.jpg", "/recos/reco_musique.png", "/recos/reco_social.png"],
+    id: "imagine",
+    name: "Imagine",
+    tagline: "L'art comme manière de voir le monde.",
+    color: "#9B6B8D",
+    img: "/videos/vid-08.jpg",
+    videos: [
+      { href: "/video/soulages-vitraux", title: "Soulages, la lumière du noir.", duration: "9 min" },
+      { href: "/video/les-mains-qui-pensent", title: "Les mains qui pensent.", duration: "12 min" },
+      { href: "/video/beaute-des-ruines", title: "La beauté des ruines.", duration: "15 min" },
+    ],
   },
   {
-    slug: "imagine",
-    label: "Imagine",
-    color: "#D64C90",
-    description: "L\u2019art, la cr\u00E9ation et le regard qui d\u00E9place.",
-    episodeCount: 9,
-    posters: ["/videos/vid-08.jpg", "/covers/cover-05.jpg", "/recos/reco_activite.png", "/recos/reco_destination.png"],
+    id: "la-lettre",
+    name: "La lettre",
+    tagline: "Écrire, lire, apprendre — autrement.",
+    color: "#7A8B6B",
+    img: "/videos/vid-10.jpg",
+    videos: [
+      { href: "/video/ecole-du-dehors", title: "L'école du dehors.", duration: "15 min" },
+      { href: "/video/ecrire-pour-ne-pas-oublier", title: "Écrire pour ne pas oublier.", duration: "12 min" },
+      { href: "/video/le-mot-juste", title: "Le mot juste.", duration: "6 min" },
+    ],
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/*  Arrow icons for carousel nav                                        */
+/*  Component (server — no "use client")                               */
 /* ------------------------------------------------------------------ */
-const ArrowLeft = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M15 18l-6-6 6-6" />
-  </svg>
-);
-const ArrowRight = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M9 18l6-6-6-6" />
-  </svg>
-);
 
-/* ------------------------------------------------------------------ */
-/*  Play icon SVG (shared)                                             */
-/* ------------------------------------------------------------------ */
-const PlayIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor">
-    <path d="M8 5.5v13l11-6.5z" />
-  </svg>
-);
-
-/* ------------------------------------------------------------------ */
-/*  Component                                                          */
-/* ------------------------------------------------------------------ */
 export default function VideoChannel() {
-  const [activeFilter, setActiveFilter] = useState("all");
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  const scrollCarousel = useCallback((direction: 1 | -1) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const card = track.querySelector<HTMLElement>(`.${styles.vcCollCard}`);
-    if (!card) return;
-    const gap = 20;
-    const scrollAmount = (card.offsetWidth + gap) * direction;
-    track.scrollBy({ left: scrollAmount, behavior: "smooth" });
-  }, []);
-
   return (
-    <section className={styles.vc} aria-labelledby="vc-heading">
-      {/* Chapter mark */}
-      <div className={`${styles.chapterMark} mono`}>
-        <span className={styles.cNum}>Ch.04</span>
-        <span className={styles.cSep}>/</span>
-        <span className={styles.cLabel}>Nos vid&eacute;os</span>
+    <section className={s.vc} aria-labelledby="vc-heading">
+      <div className={`${s.chapterMark} mono`}>
+        <span className={s.cNum}>Ch.05</span>
+        <span className={s.cSep}>/</span>
+        <h2 id="vc-heading" className={s.cLabel}>Nos programmes</h2>
       </div>
 
-      {/* Header */}
-      <header className={styles.vcHead}>
-        <div className={styles.vcLabel}>
-          <span className={styles.vcKicker}>
-            <span className={styles.vcKickerIcon} aria-hidden="true">
-              <PlayIcon />
-            </span>
-            La Cha&icirc;ne &middot; 127 vid&eacute;os &middot; 6 collections
+      <div className={s.sectionIntro}>
+        <div className={s.introLeft}>
+          <span className={s.introTag}>
+            <span className={s.introTagDot} aria-hidden="true" />
+            Programmes &middot; Vid&eacute;o
           </span>
-          <h2 id="vc-heading" className={styles.vcTitle}>
-            Regarder, <em>comprendre</em>.
-          </h2>
-          <p className={styles.vcDeck}>
-            Documentaires, interviews, courts-m&eacute;trages &mdash; des vid&eacute;os qui
-            prennent le temps d&rsquo;aller au fond des choses.
+          <h3 className={s.introHeadline}>
+            Ce qu&rsquo;on a <em>film&eacute; pour vous.</em>
+          </h3>
+          <p className={s.introDesc}>
+            Six programmes originaux, du documentaire d&rsquo;investigation au format
+            court. Des histoires qu&rsquo;on ne raconte pas ailleurs.
           </p>
         </div>
-        <a href="/videos" className={styles.vcAll}>
-          Toute la cha&icirc;ne <span aria-hidden="true">&rarr;</span>
-        </a>
-      </header>
-
-      {/* Collection filters */}
-      <nav className={styles.vcFilters} aria-label="Filtrer par collection">
-        {FILTERS.map((f) => (
-          <button
-            key={f.slug}
-            className={`${styles.vcFilter}${activeFilter === f.slug ? ` ${styles.isActive}` : ""}`}
-            style={f.color ? ({ "--f-color": f.color } as React.CSSProperties) : undefined}
-            onClick={() => setActiveFilter(f.slug)}
-          >
-            {f.label}
-          </button>
-        ))}
-      </nav>
-
-      {/* Video grid 5x2 */}
-      <div className={styles.vcGrid}>
-        {VIDEOS.map((v) => {
-          const visible = activeFilter === "all" || v.collection === activeFilter;
-          return (
-            <article
-              key={v.href}
-              className={styles.vcCard}
-              data-collection={v.collection}
-              style={{ display: visible ? undefined : "none" }}
-            >
-              <a href={v.href} className={styles.vdsLink}>
-                <figure className={styles.vcCardThumb}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={v.img}
-                    alt=""
-                    className={styles.vcCardImg}
-                    loading="lazy"
-                  />
-                  <span className={styles.vcCardPlay} aria-hidden="true">
-                    <PlayIcon />
-                  </span>
-                  <span className={styles.vcCardDur}>{v.duration}</span>
-                </figure>
-                <div className={styles.vcCardBody}>
-                  <h3 className={styles.vcCardH}>{v.title}</h3>
-                  <p className={styles.vcCardAuthor}>{v.author}</p>
-                  <p className={styles.vcCardRole}>{v.role}</p>
-                </div>
-              </a>
-            </article>
-          );
-        })}
+        <div className={s.introRight}>
+          <a href="/programmes" className={s.introLink} aria-label="Tous les programmes">
+            Tous les programmes
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
       </div>
 
-      {/* Collections carousel */}
-      <div className={styles.vcCollections}>
-        <div className={styles.vcCollectionsHead}>
-          <h3 className={styles.vcCollectionsTitle}>Nos collections</h3>
-          <div className={styles.vcCollectionsNav}>
-            <button
-              className={styles.vcCollNavBtn}
-              onClick={() => scrollCarousel(-1)}
-              aria-label="Collection précédente"
-            >
-              <ArrowLeft />
-            </button>
-            <button
-              className={styles.vcCollNavBtn}
-              onClick={() => scrollCarousel(1)}
-              aria-label="Collection suivante"
-            >
-              <ArrowRight />
-            </button>
-          </div>
-        </div>
+      <div className={s.grid}>
+        {PROGRAMMES.map((p) => (
+          <article
+            key={p.id}
+            className={s.card}
+            style={{ "--p-color": p.color } as React.CSSProperties}
+          >
+            <a href={`/programmes/${p.id}`} className={s.cardImgLink} tabIndex={-1}>
+              <img
+                src={p.img}
+                alt={p.name}
+                className={s.cardImg}
+                loading="lazy"
+                decoding="async"
+              />
+              <span className={s.cardPlay} aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.5v13l11-6.5z" />
+                </svg>
+              </span>
+            </a>
 
-        <div className={styles.vcCollectionsTrack} ref={trackRef}>
-          {COLLECTIONS.map((c) => (
-            <article
-              key={c.slug}
-              className={styles.vcCollCard}
-              style={{ "--coll-color": c.color } as React.CSSProperties}
-            >
-              <div className={styles.vcCollPosters}>
-                {c.posters.map((src, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={i}
-                    src={src}
-                    alt=""
-                    className={styles.vcCollPosterImg}
-                    loading="lazy"
-                  />
+            <div className={s.cardBody}>
+              <div className={s.cardHeader}>
+                <span className={s.cardDot} />
+                <h3 className={s.cardName}>{p.name}</h3>
+              </div>
+              <p className={s.cardTagline}>{p.tagline}</p>
+
+              <div className={s.cardVideos}>
+                {p.videos.map((v) => (
+                  <a key={v.href} href={v.href} className={s.cardLink}>
+                    <h4 className={s.cardTitle}>{v.title}</h4>
+                    <span className={s.cardDur}>{v.duration}</span>
+                  </a>
                 ))}
               </div>
-              <div className={styles.vcCollBody}>
-                <span className={styles.vcCollCount}>{c.episodeCount} épisodes</span>
-                <h4 className={styles.vcCollName}>{c.label}</h4>
-                <p className={styles.vcCollDesc}>{c.description}</p>
+
+              <div className={s.cardFoot}>
+                <a href={`/programmes/${p.id}`} className={s.cardExplore}>
+                  Explorer
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
               </div>
-            </article>
-          ))}
-        </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className={s.cta}>
+        <a href="/programmes" className={s.ctaLink}>
+          Tous les programmes
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
       </div>
     </section>
   );
